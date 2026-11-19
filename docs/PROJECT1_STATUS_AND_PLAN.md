@@ -5,7 +5,7 @@
 - 우선순위: **Project 1의 성능·전력·온도 평가 흐름을 먼저 완성**한다.
 - 저장소 내 위치: `docs/PROJECT1_STATUS_AND_PLAN.md`
 - 현재 작업 기준 경로: `/home/seokj/multicore-computing-project/problem1`
-- 증거 범위: 사용자가 공유한 WSL 실행 로그, 준비한 시작 패키지·패치·검증 코드, 과제 안내문을 대조했다. 실행 상태는 공유된 로그의 확인 범위를 뜻한다. 추가 Git 점검 후 사용자 WSL 프로젝트의 Git 초기화와 `origin/main` 연결이 완료됐고, 두 참조가 기존 커밋 `ccf8d07`을 가리키는 실행 결과를 확인했다. 최신 문서·패치·재현 기록의 원격 반영은 후속 작업이다.
+- 증거 범위: 사용자가 공유한 WSL 실행 로그, 준비한 시작 패키지·패치·검증 코드, 과제 안내문을 대조했다. 실행 상태는 공유된 로그의 확인 범위를 뜻한다. M0 문서는 `e46a551`, McPAT·HotSpot 패치 묶음은 `10f75c8`에서 GitHub에 반영됐다. 사용자 로그의 push 성공·동일한 `main`/`origin/main`·변경 사항이 없는 상태와 원격 커밋을 대조했다. 실제 external checkout·실행 파일·빌드 기록의 최종 대조는 남아 있다.[^git-history]
 
 ## 1. 현재 상태와 다음 목표
 
@@ -20,7 +20,8 @@
 | 영역 | 현재 상태 | 완료 또는 미완료의 의미 |
 | --- | --- | --- |
 | 실행 환경 확인 | 완료 | WSL2 Ubuntu, x86_64, 자원과 빌드 도구 확인 |
-| WSL 프로젝트의 Git 연결 | 완료 | `origin` 주소, `main`의 `origin/main` 추적, 기존 커밋 `ccf8d07` 연결 확인; 최신 문서 push는 별도 |
+| WSL 프로젝트의 Git 연결·게시 | 완료 | 원격 추적 설정과 M0 문서·패치 push 확인; 마지막 확인 커밋 `10f75c8` |
+| 패치 보존·검사 | 완료 | HotSpot 묶음 체크섬 13개와 두 패치의 역적용 가능 검사 통과 |
 | 공식 소스와 기준 버전 선택 | 완료 | 세 도구의 출발 소스와 고정 커밋 결정 |
 | gem5 빌드·기본 실행 | 완료 | X86 빌드와 Hello 실행·통계 출력 확인 |
 | McPAT 빌드·기본 실행 | 완료 | 호환성 수정 후 Penryn 예제의 전력·면적 출력 확인 |
@@ -129,7 +130,7 @@ Linux 파일시스템에 표시된 약 1 TB는 가상 디스크의 논리 용량
 
 위 값은 예제 확인용이다. 프로젝트의 공정·주파수나 실제 workload 전력으로 확정한 값이 아니다. 사용자가 공유한 것은 전력·면적 출력이며, 이전 McPAT 실행의 종료 코드 자체는 해당 메시지에 포함되지 않았다. 이후 통합 실행기는 종료 코드와 원시 출력을 함께 기록한다.[^logs]
 
-관련 결과 경로: `problem1/results/smoke_mcpat/mcpat.txt`. McPAT 패치의 사용자 저장소 내 최종 파일 경로·해시는 M0에서 확인한다.
+관련 결과 경로: `problem1/results/smoke_mcpat/mcpat.txt`. 호환성 패치는 `problem1/patches/mcpat-gcc-compat.patch`이며 `10f75c8`에 보존됐다. 정확한 SHA-256과 기준 upstream commit은 `problem1/sources.lock.json`의 `patches`에 기록했다. 사용자 WSL에서 `git apply --reverse --check`가 통과했으며, 실제 checkout HEAD와 패치 외 변경은 별도로 대조한다.[^git-history]
 
 ### 3.5 HotSpot
 
@@ -171,7 +172,7 @@ STEADY_SHA256=1a5b1b8a12a4d76d9784b6e862253d70687dd043eb6c7adf79e0aa22ab001b13
 | McPAT·HotSpot 패치 | 외부 도구의 호환성·경고 처리 |
 | HotSpot 적용·검증 스크립트 | 패치, 빌드, 예제 비교, 온도 요약 |
 
-**아직 없는 핵심 기능:** 실제 O3 ROI 실행 구성, gem5 → McPAT XML 생성, McPAT → HotSpot 입력 생성, 전체 실행·결과 수집. 2026-11-19 M0 문서 정리 착수 시 원격 `main`(`ccf8d0717b8f2150391d88d259d38e196b531929`)의 추적 파일은 `README.md` 하나였다. 이 수정본은 README와 상세 계획을 함께 정리하며, 사용자 WSL의 시작 패키지·패치·검증 기록은 별도로 동기화해야 한다.[^starter]
+**아직 없는 핵심 기능:** 실제 O3 ROI 실행 구성, gem5 → McPAT XML 생성, McPAT → HotSpot 입력 생성, 전체 실행·결과 수집. 문서와 호환성 패치의 게시를 확인했고, 이 변경에는 `problem1/` 아래 소스·패치 목록, 실험 목록, `check_env.py`와 `fetch_sources.py`를 추가한다. 기존 외부 소스·빌드와 원시 결과는 로컬에 유지한다. 환경 점검 스크립트는 패키지 설치나 KVM 동작 검사를 수행하지 않으며, 다운로드 스크립트는 수정된 기존 checkout을 덮어쓰지 않고 중단한다.[^starter][^git-history]
 
 ## 4. 구현 전에 확정할 공통 조건
 
@@ -216,16 +217,22 @@ STEADY_SHA256=1a5b1b8a12a4d76d9784b6e862253d70687dd043eb6c7adf79e0aa22ab001b13
 
 **목적:** 이미 확보한 정상 동작 상태를 팀의 공통 출발점으로 남긴다.
 
-**할 일**
+**완료한 기록**
 
-1. 사용자 저장소에서 기존 준비 파일과 패치가 실제로 어느 경로에 있는지 확인한다.
-2. 세 도구의 upstream commit, 적용한 diff/patch, 컴파일러, 빌드 명령을 기록한다.
-3. McPAT·HotSpot 패치의 파일 해시와 적용 대상 커밋을 기록한다. 패치된 실행 파일의 해시도 결과 추적용으로 보관한다.
-4. 초기 README의 실행 환경·개별 빌드 미완료 문구를 최신 상태로 갱신한다.
-5. Hello·Penryn·EV6 결과를 기본 검증 자료로 구분하고 실제 실험 목록에서 제외한다.
-6. 4장의 공통 조건에 결정할 담당자와 확정 시점을 적는다. 나머지 수치는 실제 구성·모델 검토 후 채운다.
+- M0 문서·`.gitignore` 게시와 원격 추적 설정 확인(`e46a551`).
+- 두 호환성 패치·HotSpot 검증 묶음과 줄바꿈 보존 속성 게시(`10f75c8`).
+- 사용자 WSL에서 HotSpot 체크섬 13개와 두 패치의 역적용 가능 검사 통과.
+- `sources.lock.json`에 패치 경로·기준 upstream commit·SHA-256과 게시 이력 기록.
 
-**산출물 제안:** `docs/environment.md`, `docs/decisions.md`, 보완한 `sources.lock.json`, 패치 목록과 기존 검증 로그 경로.
+**남은 일**
+
+1. 사용자 WSL의 세 external checkout HEAD를 기록한 upstream commit과 대조한다.
+2. 패치 외의 로컬 변경을 확인하고, 재현에 필요한 gem5 Hello 설정 등을 보존한다. 역적용 가능 검사는 다른 변경의 부재나 HEAD 일치를 증명하지 않는다.
+3. 세 실행 파일의 SHA-256, 컴파일러, 검증한 빌드 명령·옵션, 원시 로그 위치를 기록한다.
+4. `check_env.py`로 현재 실행 환경을 기록하고, 공유할 요약과 소스·빌드 근거를 환경 문서에 반영한다. 원시 JSON은 `problem1/results/m0/`에 두어 Git에서 제외한다.
+5. 4장의 공통 조건에 담당자와 확정 시점을 적는다. 나머지 수치는 실제 구성·모델 검토 후 채운다.
+
+**산출물 제안:** `problem1/docs/environment.md`, `problem1/docs/decisions.md`, 보완한 `problem1/sources.lock.json`, 패치 목록과 기존 검증 로그 경로.
 
 **통과 조건:** 같은 upstream 소스에 어떤 패치와 명령을 적용했는지 다른 팀원이 추적할 수 있다. 현재 실행 가능한 checkout을 보존하며, 전체 재설치·초기화를 진행 조건으로 삼지 않는다.
 
@@ -509,10 +516,12 @@ speedup은 검증된 raw time과 sweep별 기준을 이용해 분석 단계에�
 
 | 경로 | 상태 | 역할 |
 | --- | --- | --- |
-| `docs/PROJECT1_STATUS_AND_PLAN.md` | 이번 문서의 권장 배치 위치 | 완료·계획·통과 조건 |
-| `problem1/sources.lock.json` | 초안 준비됨, 갱신 필요 | upstream·패치 기준 |
+| `docs/PROJECT1_STATUS_AND_PLAN.md` | M0 문서 게시 완료; 진행에 맞춰 갱신 | 완료·계획·통과 조건 |
+| `problem1/sources.lock.json` | 이 변경에서 추가·보완 | upstream·패치 기준과 해시 |
 | `problem1/resources.lock.json` | 예정 | 커널·이미지·입력 버전·해시 |
-| `problem1/configs/experiments.json` | 초안 준비됨 | 20개 실험의 설계 목록 |
+| `problem1/configs/experiments.json` | 이 변경에서 추가 | 20개 실험의 설계 목록 |
+| `problem1/scripts/check_env.py` | 이 변경에서 추가 | 실행 호스트의 환경 JSON 기록 |
+| `problem1/scripts/fetch_sources.py` | 이 변경에서 추가 | 새 환경에서 고정 upstream 소스 확보 |
 | `problem1/configs/baseline.json` | 예정 | 공통 하드웨어·전력·열 조건 |
 | `problem1/configs/run_parsec.py` | 예정 | 실제 gem5 O3·PARSEC 실행 구성 |
 | `problem1/configs/mcpat/base.xml` | 예정 | 검토한 전력 모델 템플릿 |
@@ -527,7 +536,7 @@ speedup은 검증된 raw time과 sweep별 기준을 이용해 분석 단계에�
 | `problem1/docs/mapping.md` | 예정 | 통계·전력·열 블록 매핑과 근사 |
 | `problem1/docs/environment.md` | 예정 | 환경·패치·빌드·실행 검증 기록 |
 | `problem1/docs/decisions.md` | 예정 | 공통 조건과 변경 이유 |
-| `problem1/patches/` | HotSpot 실제 적용 확인 | 패치와 적용 기준 보관 |
+| `problem1/patches/` | McPAT·HotSpot 검사 및 게시 완료 | 패치와 HotSpot 검증 묶음 보관 |
 | `problem1/results/` | 기본 검증 결과 존재 | 실제 실험 결과는 별도 하위 경로에 생성 |
 
 **실행별 결과 경로 제안:** `problem1/results/<benchmark>/<config_id>/<run_id>/`
@@ -609,13 +618,17 @@ speedup은 검증된 raw time과 sweep별 기준을 이용해 분석 단계에�
 - [x] HotSpot 경고 수정·사용자 WSL 재빌드·예제 결과 동일 확인.
 - [x] 5개 구성 × 4개 workload의 실험 목록 초안 준비.
 - [x] WSL 프로젝트의 Git 초기화·원격 주소 등록·기존 `main` 이력 연결 확인.
+- [x] M0 문서 게시(`e46a551`)와 호환성 패치 보존(`10f75c8`) 확인.
+- [x] HotSpot 체크섬 13개·두 패치 역적용 가능 검사 통과.
 
 ### 지금 착수할 항목
 
 - [x] 실제 완료 상태를 반영한 README·상세 계획 수정본을 준비했다.
-- [ ] README·상세 계획의 GitHub 반영을 확인하고 A/B/C 담당자를 정한다.
+- [x] README·상세 계획과 호환성 패치의 GitHub 반영을 확인했다.
+- [x] 소스·패치 목록, 실험 목록과 두 준비 스크립트를 저장소에 추가할 변경을 준비했다.
+- [ ] A/B/C 담당자를 정한다.
 - [ ] 실제 WSL 파일에 근거한 환경·소스·패치 기록을 보완한다.
-- [ ] 실제 패치 경로·해시·적용 커밋·빌드 옵션을 기록한다.
+- [ ] 실제 checkout HEAD·추가 diff·실행 파일 해시·빌드 옵션을 최종 대조한다.
 - [ ] PARSEC 커널·이미지·입력 후보를 실제로 확보·검증한다.
 - [ ] 실제 부팅 방식과 KVM 사용 여부를 확인한다.
 - [ ] 기준 O3 구성과 고정 파라미터를 확정한다.
@@ -653,9 +666,11 @@ speedup은 검증된 raw time과 sweep별 기준을 이용해 분석 단계에�
 
 [^assignment]: 수업에서 제공한 `Project.pdf`, p.2–5 및 p.8. Project 1 연결 목표·glue code 제출, PARSEC·sweep·지표, 분석 요구, P1+P2 보고서 6페이지·AI 사용 정책을 확인했다. p.4의 고정 4-wide/4-core는 예시이며 정상상태 온도의 집계 방식을 최고값으로 강제하지 않는다.
 
-[^logs]: 대화에서 사용자가 제공한 WSL 환경 출력, gem5 빌드·`--build-info`·Hello/통계 출력, McPAT Penryn 출력, HotSpot 패치 적용·재빌드·원본/수정본 비교 로그. 기록 시점의 값이며 현재 가용 자원이나 GitHub 반영 상태를 실시간으로 조사한 결과는 아니다.
+[^logs]: 대화에서 사용자가 제공한 WSL 환경 출력, gem5 빌드·`--build-info`·Hello/통계 출력, McPAT Penryn 출력, HotSpot 패치 적용·재빌드·원본/수정본 비교 로그. 기록 시점의 값이며 현재 가용 자원을 실시간으로 조사한 결과는 아니다. Git 게시 근거는 아래 게시 이력에서 별도로 확인했다.
 
-[^starter]: 앞서 준비한 `project1-starter/README.md`, `sources.lock.json`, `configs/experiments.json`, `check_env.py`, `fetch_sources.py` 및 초기 저장소 README. 실험 목록은 실행 가능한 gem5 구성과 구분했다.
+[^git-history]: 사용자 WSL의 push·상태·체크섬·`git apply --reverse --check` 출력과 원격 `main`을 대조했다. [M0 문서 — e46a551](https://github.com/seokjun4321/multicore-computing-project/commit/e46a55178ef056e5cd7d6693a5b7c68ec8796893), [패치 보존 — 10f75c8](https://github.com/seokjun4321/multicore-computing-project/commit/10f75c861472c8613be89dc4780ff7dd05f51e1e). 이 문서에서 원격 게시를 완료로 표시한 범위는 해당 두 커밋이다.
+
+[^starter]: 앞서 준비한 시작 패키지에서 `sources.lock.json`, `configs/experiments.json`, `check_env.py`, `fetch_sources.py`를 `problem1/`에 배치했다. 소스·실험 메타데이터를 갱신했으며 두 스크립트의 동작은 유지했다. 실험 목록의 `result_directory`는 구성별 기본 경로이고, 향후 실행기는 그 아래에 고유 `run_id`를 붙여 각 시도의 원시 결과를 보존한다. 목록은 실행 가능한 gem5 구성과 구분한다.
 
 [^hotspot-check]: 앞서 전달한 `hotspot-warning-fix.zip`의 README·패치·검증 기록. 사용자 실행 기록은 `problem1/results/hotspot-warning-fix-crDqTBns/`에 저장됐다. 지원 환경의 별도 경계값 검사와 사용자 WSL의 적용·기본 예제 검증을 구분했다.
 

@@ -1,0 +1,384 @@
+{
+  "status": "Proposed experiment matrix; not an executable gem5 configuration.",
+  "suite": "PARSEC 3.0",
+  "measurement_region": "complete ROI",
+  "first_run": "blackscholes_c1_w4",
+  "second_run": "blackscholes_c4_w4",
+  "configuration_count": 5,
+  "unique_run_count": 20,
+  "normalization": {
+    "core": {
+      "baseline": "c1_w4",
+      "formula": "baseline_roi_seconds / candidate_roi_seconds"
+    },
+    "width": {
+      "baseline": "c4_w2",
+      "formula": "baseline_roi_seconds / candidate_roi_seconds"
+    }
+  },
+  "temperature_metric": "Maximum steady-state temperature over silicon blocks, degrees Celsius; proposed team convention.",
+  "unresolved_before_full_sweep": [
+    "current KVM access and actual guest boot/CPU switching; O3 pilot memory use and elapsed host time",
+    "kernel and disk-image versions/checksums",
+    "clock and remaining O3 parameters",
+    "cache/memory/interconnect model",
+    "McPAT technology/voltage/leakage assumptions",
+    "floorplan and cooling conditions"
+  ],
+  "configurations": [
+    {
+      "id": "c1_w4",
+      "cores": 1,
+      "width": 4,
+      "workers": 1,
+      "sweeps": [
+        "core"
+      ]
+    },
+    {
+      "id": "c4_w4",
+      "cores": 4,
+      "width": 4,
+      "workers": 4,
+      "sweeps": [
+        "core",
+        "width"
+      ]
+    },
+    {
+      "id": "c8_w4",
+      "cores": 8,
+      "width": 4,
+      "workers": 8,
+      "sweeps": [
+        "core"
+      ]
+    },
+    {
+      "id": "c4_w2",
+      "cores": 4,
+      "width": 2,
+      "workers": 4,
+      "sweeps": [
+        "width"
+      ]
+    },
+    {
+      "id": "c4_w8",
+      "cores": 4,
+      "width": 8,
+      "workers": 4,
+      "sweeps": [
+        "width"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "id": "blackscholes_c1_w4",
+      "benchmark": "blackscholes",
+      "input": "simsmall",
+      "cpu_model": "O3",
+      "cores": 1,
+      "fetch_width": 4,
+      "issue_width": 4,
+      "commit_width": 4,
+      "workers": 1,
+      "sweeps": [
+        "core"
+      ],
+      "result_directory": "results/blackscholes/c1_w4"
+    },
+    {
+      "id": "blackscholes_c4_w4",
+      "benchmark": "blackscholes",
+      "input": "simsmall",
+      "cpu_model": "O3",
+      "cores": 4,
+      "fetch_width": 4,
+      "issue_width": 4,
+      "commit_width": 4,
+      "workers": 4,
+      "sweeps": [
+        "core",
+        "width"
+      ],
+      "result_directory": "results/blackscholes/c4_w4"
+    },
+    {
+      "id": "blackscholes_c8_w4",
+      "benchmark": "blackscholes",
+      "input": "simsmall",
+      "cpu_model": "O3",
+      "cores": 8,
+      "fetch_width": 4,
+      "issue_width": 4,
+      "commit_width": 4,
+      "workers": 8,
+      "sweeps": [
+        "core"
+      ],
+      "result_directory": "results/blackscholes/c8_w4"
+    },
+    {
+      "id": "blackscholes_c4_w2",
+      "benchmark": "blackscholes",
+      "input": "simsmall",
+      "cpu_model": "O3",
+      "cores": 4,
+      "fetch_width": 2,
+      "issue_width": 2,
+      "commit_width": 2,
+      "workers": 4,
+      "sweeps": [
+        "width"
+      ],
+      "result_directory": "results/blackscholes/c4_w2"
+    },
+    {
+      "id": "blackscholes_c4_w8",
+      "benchmark": "blackscholes",
+      "input": "simsmall",
+      "cpu_model": "O3",
+      "cores": 4,
+      "fetch_width": 8,
+      "issue_width": 8,
+      "commit_width": 8,
+      "workers": 4,
+      "sweeps": [
+        "width"
+      ],
+      "result_directory": "results/blackscholes/c4_w8"
+    },
+    {
+      "id": "canneal_c1_w4",
+      "benchmark": "canneal",
+      "input": "simsmall",
+      "cpu_model": "O3",
+      "cores": 1,
+      "fetch_width": 4,
+      "issue_width": 4,
+      "commit_width": 4,
+      "workers": 1,
+      "sweeps": [
+        "core"
+      ],
+      "result_directory": "results/canneal/c1_w4"
+    },
+    {
+      "id": "canneal_c4_w4",
+      "benchmark": "canneal",
+      "input": "simsmall",
+      "cpu_model": "O3",
+      "cores": 4,
+      "fetch_width": 4,
+      "issue_width": 4,
+      "commit_width": 4,
+      "workers": 4,
+      "sweeps": [
+        "core",
+        "width"
+      ],
+      "result_directory": "results/canneal/c4_w4"
+    },
+    {
+      "id": "canneal_c8_w4",
+      "benchmark": "canneal",
+      "input": "simsmall",
+      "cpu_model": "O3",
+      "cores": 8,
+      "fetch_width": 4,
+      "issue_width": 4,
+      "commit_width": 4,
+      "workers": 8,
+      "sweeps": [
+        "core"
+      ],
+      "result_directory": "results/canneal/c8_w4"
+    },
+    {
+      "id": "canneal_c4_w2",
+      "benchmark": "canneal",
+      "input": "simsmall",
+      "cpu_model": "O3",
+      "cores": 4,
+      "fetch_width": 2,
+      "issue_width": 2,
+      "commit_width": 2,
+      "workers": 4,
+      "sweeps": [
+        "width"
+      ],
+      "result_directory": "results/canneal/c4_w2"
+    },
+    {
+      "id": "canneal_c4_w8",
+      "benchmark": "canneal",
+      "input": "simsmall",
+      "cpu_model": "O3",
+      "cores": 4,
+      "fetch_width": 8,
+      "issue_width": 8,
+      "commit_width": 8,
+      "workers": 4,
+      "sweeps": [
+        "width"
+      ],
+      "result_directory": "results/canneal/c4_w8"
+    },
+    {
+      "id": "freqmine_c1_w4",
+      "benchmark": "freqmine",
+      "input": "simsmall",
+      "cpu_model": "O3",
+      "cores": 1,
+      "fetch_width": 4,
+      "issue_width": 4,
+      "commit_width": 4,
+      "workers": 1,
+      "sweeps": [
+        "core"
+      ],
+      "result_directory": "results/freqmine/c1_w4"
+    },
+    {
+      "id": "freqmine_c4_w4",
+      "benchmark": "freqmine",
+      "input": "simsmall",
+      "cpu_model": "O3",
+      "cores": 4,
+      "fetch_width": 4,
+      "issue_width": 4,
+      "commit_width": 4,
+      "workers": 4,
+      "sweeps": [
+        "core",
+        "width"
+      ],
+      "result_directory": "results/freqmine/c4_w4"
+    },
+    {
+      "id": "freqmine_c8_w4",
+      "benchmark": "freqmine",
+      "input": "simsmall",
+      "cpu_model": "O3",
+      "cores": 8,
+      "fetch_width": 4,
+      "issue_width": 4,
+      "commit_width": 4,
+      "workers": 8,
+      "sweeps": [
+        "core"
+      ],
+      "result_directory": "results/freqmine/c8_w4"
+    },
+    {
+      "id": "freqmine_c4_w2",
+      "benchmark": "freqmine",
+      "input": "simsmall",
+      "cpu_model": "O3",
+      "cores": 4,
+      "fetch_width": 2,
+      "issue_width": 2,
+      "commit_width": 2,
+      "workers": 4,
+      "sweeps": [
+        "width"
+      ],
+      "result_directory": "results/freqmine/c4_w2"
+    },
+    {
+      "id": "freqmine_c4_w8",
+      "benchmark": "freqmine",
+      "input": "simsmall",
+      "cpu_model": "O3",
+      "cores": 4,
+      "fetch_width": 8,
+      "issue_width": 8,
+      "commit_width": 8,
+      "workers": 4,
+      "sweeps": [
+        "width"
+      ],
+      "result_directory": "results/freqmine/c4_w8"
+    },
+    {
+      "id": "streamcluster_c1_w4",
+      "benchmark": "streamcluster",
+      "input": "simsmall",
+      "cpu_model": "O3",
+      "cores": 1,
+      "fetch_width": 4,
+      "issue_width": 4,
+      "commit_width": 4,
+      "workers": 1,
+      "sweeps": [
+        "core"
+      ],
+      "result_directory": "results/streamcluster/c1_w4"
+    },
+    {
+      "id": "streamcluster_c4_w4",
+      "benchmark": "streamcluster",
+      "input": "simsmall",
+      "cpu_model": "O3",
+      "cores": 4,
+      "fetch_width": 4,
+      "issue_width": 4,
+      "commit_width": 4,
+      "workers": 4,
+      "sweeps": [
+        "core",
+        "width"
+      ],
+      "result_directory": "results/streamcluster/c4_w4"
+    },
+    {
+      "id": "streamcluster_c8_w4",
+      "benchmark": "streamcluster",
+      "input": "simsmall",
+      "cpu_model": "O3",
+      "cores": 8,
+      "fetch_width": 4,
+      "issue_width": 4,
+      "commit_width": 4,
+      "workers": 8,
+      "sweeps": [
+        "core"
+      ],
+      "result_directory": "results/streamcluster/c8_w4"
+    },
+    {
+      "id": "streamcluster_c4_w2",
+      "benchmark": "streamcluster",
+      "input": "simsmall",
+      "cpu_model": "O3",
+      "cores": 4,
+      "fetch_width": 2,
+      "issue_width": 2,
+      "commit_width": 2,
+      "workers": 4,
+      "sweeps": [
+        "width"
+      ],
+      "result_directory": "results/streamcluster/c4_w2"
+    },
+    {
+      "id": "streamcluster_c4_w8",
+      "benchmark": "streamcluster",
+      "input": "simsmall",
+      "cpu_model": "O3",
+      "cores": 4,
+      "fetch_width": 8,
+      "issue_width": 8,
+      "commit_width": 8,
+      "workers": 4,
+      "sweeps": [
+        "width"
+      ],
+      "result_directory": "results/streamcluster/c4_w8"
+    }
+  ],
+  "updated_on": "2026-11-19",
+  "result_directory_note": "Each result_directory is a case base relative to problem1/. The future runner must append a unique run_id for each attempt and preserve earlier raw outputs."
+}

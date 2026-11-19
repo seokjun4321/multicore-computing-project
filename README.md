@@ -12,16 +12,17 @@
 
 ## M0. 실행 환경과 재현 기준 정리
 
-기준일: **2026-11-19 (한국 시간)**. 아래 완료 상태는 사용자가 공유한 WSL 실행 로그를 근거로 한다. 초기 Git 점검 후 사용자 WSL의 `~/multicore-computing-project`에 Git을 초기화하고 원격 이력을 연결했다. 사용자 실행 결과에서 `main`의 `origin/main` 추적과 두 참조의 동일 커밋(`ccf8d07`)을 확인했다. 소스·패치·빌드 기록 정리와 최신 문서의 GitHub 반영 확인은 남아 있으므로 M0 전체는 진행 중으로 유지한다.
+기준일: **2026-11-19 (한국 시간)**. 아래 실행 상태는 사용자가 공유한 WSL 로그를 근거로 한다. README·상세 계획·`.gitignore`는 `e46a551`에서, McPAT·HotSpot 패치와 검증 자료는 `10f75c8`에서 GitHub `main`에 반영됐다. 후자의 push 이후 사용자 로그에서 `HEAD = main = origin/main`과 변경 사항이 없는 상태를 확인했고, 원격 커밋도 대조했다. 실제 external checkout·실행 파일·빌드 기록의 최종 대조는 남아 있으므로 M0 전체는 진행 중으로 유지한다.
 
-**M0 정리 착수 시점의 원격 기준:** `main`의 commit은 `ccf8d0717b8f2150391d88d259d38e196b531929`이며 추적 파일은 `README.md` 하나였다. 사용자가 WSL에서 빌드한 `problem1/` 트리와 준비한 스크립트·패치의 원격 반영 여부는 별도로 확인한다.
+**확인한 게시 이력:** [M0 문서 반영 — e46a551](https://github.com/seokjun4321/multicore-computing-project/commit/e46a55178ef056e5cd7d6693a5b7c68ec8796893), [호환성 패치 보존 — 10f75c8](https://github.com/seokjun4321/multicore-computing-project/commit/10f75c861472c8613be89dc4780ff7dd05f51e1e). 이 변경에는 소스·패치 목록, 실험 목록, 환경 점검·소스 다운로드 스크립트도 함께 추가한다.
 
 ### 현재 완료한 범위
 
 | 항목 | 확인한 내용 | 상태 |
 | --- | --- | --- |
 | 실행 환경 | WSL2 Ubuntu 24.04.4, x86_64, Python 3.12.3, g++ 13.3.0, SCons 4.5.2 | 확인 완료 |
-| Git 연결 | 프로젝트 최상위 초기화, `origin` 등록, `main` → `origin/main` 추적과 기존 커밋 연결 | 연결 완료; 최신 문서 push 전 |
+| Git 연결·게시 | `main`의 원격 추적, M0 문서와 호환성 패치 push | `10f75c8`까지 반영 확인 |
+| 패치 보존 | HotSpot 체크섬 13개 통과, 두 패치의 역적용 가능 검사 통과, 원본 바이트 보존 속성 설정 | 저장소에 보존 완료 |
 | gem5 | X86 빌드, `--build-info`, Hello 실행과 설정·통계 출력 | 기본 검증 완료 |
 | McPAT | 호환성 수정 진행 후 Penryn 예제의 면적·전력 출력 | 기본 출력 확인 완료 |
 | HotSpot | 패치 적용, 전체 재빌드, 경고 0, 수정 전후 예제 온도 파일 동일 | 기본 검증 완료 |
@@ -45,13 +46,13 @@ gem5 Hello, McPAT Penryn, HotSpot EV6/gcc는 서로 다른 독립 예제다. 해
 
 ### 적용 변경과 기록 위치
 
-아래 경로는 사용자 WSL의 저장소 최상위 `~/multicore-computing-project` 기준이다. 파일이 로컬에 존재한다는 것과 GitHub에 커밋됐다는 것은 별도로 확인한다.
+아래 경로는 사용자 WSL의 저장소 최상위 `~/multicore-computing-project` 기준이다. `patches/`의 두 패치와 HotSpot 검증 묶음은 Git에 보존했다. `external/`의 소스·빌드와 `results/`의 사용자 실행 결과는 `.gitignore`로 제외해 로컬에 유지한다.
 
 | 항목 | 변경·증거 | 경로 또는 확인할 기록 |
 | --- | --- | --- |
 | gem5 Hello 설정 | `simple_checked.py`의 용량 일치 및 시각화 준비; 본실험 메모리 모델과 구분 | `problem1/external/gem5/configs/learning_gem5/part1/simple_checked.py` |
 | gem5 검증 출력 | Hello 정상 종료와 config/stats 생성 | `problem1/results/smoke_hello_checked/` |
-| McPAT 호환성 수정 | `compute_penalty()` 반환형 정리, 불필요한 `Wire wreset();` 선언 제거 | 최종 패치 파일의 실제 위치·diff·해시는 추가 확인 |
+| McPAT 호환성 수정 | `compute_penalty()` 반환형 정리, 불필요한 `Wire wreset();` 선언 제거 | `problem1/patches/mcpat-gcc-compat.patch` |
 | McPAT 예제 출력 | Penryn 2코어, Runtime Dynamic 36.1433 W, Total Leakage 9.27425 W | `problem1/results/smoke_mcpat/mcpat.txt` |
 | HotSpot 경고 수정 | 입력 읽기 결과·문자열 길이 검사 및 관련 경계 처리 | `problem1/patches/hotspot-warning-fix/hotspot-input-validation.patch` |
 | HotSpot 적용 기록 | 원본/수정본 예제, 재빌드 로그, 요약 | `problem1/results/hotspot-warning-fix-crDqTBns/` |
@@ -75,14 +76,16 @@ HotSpot은 `SUPERLU=0`, `-O3`, `-D_FORTIFY_SOURCE=2`와 `-Werror=unused-result`,
 
 ### M0에서 남은 확인
 
-- [x] 사용자 WSL 프로젝트 최상위가 Git 저장소로 초기화되지 않은 상태임을 확인했다.
-- [x] Git 초기화, `origin/main` 이력·추적 관계 연결, branch/HEAD와 로컬 변경 상태를 확인했다. 연결 직후 `.gitignore`와 `problem1/`은 미추적 상태였다.
+- [x] 사용자 WSL 프로젝트의 Git 초기화와 `origin/main` 추적을 완료했다.
+- [x] M0 문서를 `e46a551`, 호환성 패치를 `10f75c8`로 push하고 동기화 상태를 확인했다.
+- [x] HotSpot 묶음의 체크섬 13개와 두 패치의 `git apply --reverse --check`가 통과했다.
+- [x] 두 패치의 경로·기준 upstream commit·SHA-256을 `problem1/sources.lock.json`에 기록했다.
 - [ ] 실제 external checkout의 HEAD와 위 upstream 기준을 대조한다.
-- [ ] McPAT 패치의 실제 경로·내용·적용 대상 commit·SHA-256을 기록한다.
-- [ ] HotSpot 패치와 세 실행 파일의 SHA-256을 실제 WSL 파일에서 계산해 기록한다.
+- [ ] 패치 외의 로컬 변경과 Hello 설정을 확인하고, 재현에 필요한 변경을 보존한다.
+- [ ] 세 실행 파일의 SHA-256을 실제 WSL 파일에서 계산해 기록한다.
 - [ ] 세 도구의 검증한 빌드 명령·옵션·컴파일러와 원시 로그 위치를 기록한다.
 - [x] README 수정본에 실제 환경·개별 도구 검증 결과를 반영한다.
-- [ ] 환경 기록, 소스·패치 기준, 검증 로그 경로가 GitHub에 반영됐는지 확인한다.
+- [ ] 남은 실제 환경·빌드 기록을 정리해 저장소에 반영한다.
 
 아래는 **사용자 WSL의 저장소 최상위에서 실행할 읽기 전용 확인 예시**다. 원격 설정이나 소스를 변경하지 않는다.
 
@@ -93,12 +96,13 @@ git rev-parse HEAD
 for tool in gem5 mcpat hotspot; do
   git -C "problem1/external/$tool" rev-parse HEAD
 done
-sha256sum problem1/patches/hotspot-warning-fix/hotspot-input-validation.patch
+sha256sum problem1/patches/mcpat-gcc-compat.patch \
+  problem1/patches/hotspot-warning-fix/hotspot-input-validation.patch
 sha256sum problem1/external/gem5/build/X86/gem5.opt \
   problem1/external/mcpat/mcpat problem1/external/hotspot/hotspot
 ```
 
-McPAT 패치의 해시는 실제 파일 위치를 확인한 후 추가한다. `fetch_sources.py`는 소스 다운로드 전용이며 현재 패치·빌드된 checkout을 초기화하는 명령으로 사용하지 않는다.
+게시한 패치의 해시는 [sources.lock.json](problem1/sources.lock.json)의 `patches`에 기록했다. 역적용 가능 검사는 현재 소스에 패치가 대응함을 확인하지만, 다른 수정이 없거나 HEAD가 기준 commit과 같다는 보장은 아니다. `.gitattributes`의 `-text`는 패치와 HotSpot 묶음의 줄바꿈 자동 변환을 막아 체크섬을 유지한다. `fetch_sources.py`는 새 환경의 소스 준비용이며, 기존 checkout에 로컬 변경이 있으면 수정 없이 중단한다.
 
 **M0 완료 기준:** 다른 팀원이 어떤 공식 소스에 어떤 패치와 빌드 옵션을 적용했는지 추적할 수 있고, 로컬 실행 증거와 GitHub에 남긴 기록의 관계가 확인돼 있다.
 
@@ -144,7 +148,7 @@ McPAT 패치의 해시는 실제 파일 위치를 확인한 후 추가한다. `f
 | HotSpot | [uvahotspot/HotSpot](https://github.com/uvahotspot/HotSpot) | 7.0 계열 |
 | gem5 Resources | [gem5/gem5-resources](https://github.com/gem5/gem5-resources) | 이미지 제작 방법·자원 참고용 |
 
-시작 패키지의 `sources.lock.json`에 아래 commit을 기록했습니다. **각 도구의 개별 예제는 확인했으며, 같은 PARSEC 실행을 연결한 통합 호환성은 검증 예정입니다.** 사용자 WSL의 실제 checkout과 패치 상태는 M0에서 이 기준과 대조합니다.
+[problem1/sources.lock.json](problem1/sources.lock.json)에 아래 commit과 적용할 패치를 기록했습니다. **각 도구의 개별 예제는 확인했으며, 같은 PARSEC 실행을 연결한 통합 호환성은 검증 예정입니다.** 사용자 WSL의 실제 checkout과 패치 상태는 M0에서 이 기준과 대조합니다.
 
 | 도구 | 고정할 commit |
 |---|---|
@@ -192,17 +196,19 @@ x86은 여기서 선택한 **시뮬레이션 대상**입니다. 과제 문서가
 
 ## 5. 저장소 구성 계획
 
-아래는 현재 문서와 프로젝트의 목표 구조입니다. **이번 문서 수정 대상은 `README.md`와 `docs/PROJECT1_STATUS_AND_PLAN.md`입니다.** `problem1/` 아래 항목은 사용자 WSL에 준비한 파일 또는 앞으로 구현할 경로이며, GitHub에 반영됐는지는 별도 확인합니다.
+문서·호환성 패치와 함께 소스 목록·실험 목록·두 준비 스크립트를 관리합니다. 아래 표의 구성·변환 코드와 실험 결과 생성은 후속 작업입니다.
 
 | 경로 | 용도 |
 |---|---|
 | `README.md` | 프로젝트 소개, M0 증거와 남은 작업, 협업·실행 안내 |
 | `docs/PROJECT1_STATUS_AND_PLAN.md` | 완료 현황, M0–M8 상세 계획, 입출력 계약과 검증 기준 |
-| `problem1/README.md` | 시작 패키지의 상세 안내 |
 | `problem1/sources.lock.json` | 도구 소스 버전 및 자원 후보 |
 | `problem1/configs/experiments.json` | 20개 실험의 설계 목록; 실행 가능한 gem5 설정 파일은 아님 |
 | `problem1/configs/` | gem5·McPAT·HotSpot 설정 추가 예정 |
-| `problem1/scripts/` | 환경 점검·소스 다운로드 스크립트, 변환·실험·분석 코드 추가 예정 |
+| `problem1/scripts/check_env.py` | 현재 실행 환경을 JSON으로 기록 |
+| `problem1/scripts/fetch_sources.py` | 새 환경에서 고정한 upstream 소스 확보 |
+| `problem1/scripts/` | 변환·실험·분석 코드 추가 예정 |
+| `problem1/patches/` | McPAT·HotSpot 호환성 패치와 HotSpot 검증 자료 |
 | `problem1/external/` | 내려받은 외부 도구 소스 |
 | `problem1/results/` | 실행별 설정, 원시 로그, 전력·온도 출력 |
 | `problem1/figures/` | 보고서에 사용할 비교 그래프 |
@@ -213,21 +219,22 @@ x86은 여기서 선택한 **시뮬레이션 대상**입니다. 과제 문서가
 
 ## 6. 시작하기
 
-**이미 세 도구를 빌드한 환경:** M0의 소스·패치·결과 기록을 먼저 정리하고 M1의 PARSEC 자원 검증으로 진행합니다. 아래 초기 배치·다운로드 안내는 새 팀원이나 새 환경을 위한 절차입니다. 준비된 `problem1/scripts/` 파일의 실제 존재를 확인한 뒤 실행합니다.
+**이미 세 도구를 빌드한 환경:** 남은 소스·실행 파일·빌드 기록을 정리하면서 M1의 PARSEC 자원 검증으로 진행합니다. 아래 소스 다운로드 절차는 새 팀원이나 새 환경을 위한 안내입니다.
 
-### 시작 패키지 배치
+### 저장소 준비
 
-별도로 준비한 `project1-starter.zip`을 풀고, **`project1-starter/` 안의 파일과 하위 폴더를 `problem1/`에 복사**합니다. `.gitignore`도 함께 배치합니다. 이 문서는 저장소 최상위 `README.md`로 사용합니다.
+새 팀원은 이 저장소를 clone하면 `problem1/sources.lock.json`, 실험 목록과 두 준비 스크립트를 함께 받습니다. 기존 시작 ZIP을 다시 복사할 필요는 없습니다. `external/`과 `results/`는 Git에 포함하지 않으므로 각 실행 환경에서 준비합니다.
 
-아래 명령은 해당 파일 배치를 마친 뒤 **저장소 최상위 디렉터리의 Linux 터미널**에서 실행합니다. 시작 패키지 실행에는 **Python 3.8 이상과 Git**이 필요합니다. gem5 등 각 도구의 빌드 의존성은 선택한 버전에 맞춰 별도로 준비합니다.
+아래 명령은 **저장소 최상위 디렉터리의 Linux 터미널**에서 실행합니다. 두 준비 스크립트에는 **Python 3.8 이상과 Git**이 필요합니다. gem5 등 각 도구의 빌드 의존성은 선택한 버전에 맞춰 별도로 준비합니다.
 
 ### 환경 점검
 
 ```bash
-python3 problem1/scripts/check_env.py --output problem1/envcheck.json
+mkdir -p problem1/results/m0
+python3 problem1/scripts/check_env.py --output problem1/results/m0/envcheck.json
 ```
 
-실제 실험에 사용할 머신에서 실행합니다. 기존 출력 파일을 갱신할 때는 `--overwrite`를 추가합니다. 이 점검 결과는 KVM을 이용한 gem5 실행 성공을 보장하지 않으므로, 실제 부팅과 ROI 실행으로 추가 확인합니다.
+실제 실험에 사용할 머신에서 실행합니다. 기존 출력 파일을 갱신할 때는 `--overwrite`를 추가합니다. 이 JSON은 Git에서 제외되는 로컬 기록이며, 팀 공유용 요약은 환경 문서에 반영합니다. 디스크 값은 명령을 실행한 파일시스템의 용량이므로 WSL에서는 Windows 물리 디스크의 여유 공간도 별도로 확인합니다. KVM 항목은 접근 권한 점검이며 실제 부팅·ROI 성공 여부는 M1·M2에서 확인합니다.
 
 ### 소스 다운로드
 
@@ -258,7 +265,7 @@ python3 problem1/scripts/fetch_sources.py --only hotspot
 
 기본 다운로드 경로는 `problem1/external/`입니다. gem5 Resources가 필요하면 `--only gem5-resources`로 별도 다운로드합니다.
 
-이 스크립트는 기록된 commit의 소스를 가져오는 용도이며, 도구 빌드나 커널·이미지 다운로드, 변환 코드 실행은 수행하지 않습니다. 기존에 패치·빌드한 checkout을 초기화하는 용도로 사용하지 않습니다. 현재 개별 검증 결과는 M0에 정리했고, 과제용 실험 명령은 M1·M2에서 확정합니다.
+이 스크립트는 기록된 commit의 소스를 가져옵니다. 빌드와 호환성 패치 적용은 별도 단계이며, 커널·이미지 다운로드와 변환 코드 실행도 후속 작업입니다. 기존 checkout의 HEAD가 기준과 다르거나 수정·미추적 파일이 있으면 중단합니다. 현재 패치·빌드된 사용자 환경에서는 이 다운로드 명령을 다시 실행할 필요가 없습니다. 현재 개별 검증 결과는 M0에 정리했고, 과제용 실험 명령은 M1·M2에서 확정합니다.
 
 ## 7. Project 1 실험 설계
 
@@ -322,13 +329,14 @@ worker 수를 코어 수에 맞추는 것은 팀의 제안된 실험 정책입�
 ## 9. 진행 순서와 완료 기준
 
 - [x] 공개 소스 후보와 초기 실험 목록 정리
-- [x] 환경 점검·소스 다운로드 스크립트를 시작 패키지로 준비
+- [x] 소스·패치 목록, 실험 목록과 환경 점검·소스 다운로드 스크립트 준비
 - [x] 공통 실행 머신의 WSL·CPU·메모리·빌드 환경 확인
 - [x] gem5 X86 빌드·Hello 정상 실행 확인
 - [x] McPAT 호환성 수정 후 Penryn 전력·면적 출력 확인
 - [x] HotSpot 경고 수정·재빌드·수정 전후 예제 결과 동일 확인
 - [x] 사용자 WSL 프로젝트의 Git 초기화와 기존 원격 `main` 이력 연결
-- [ ] M0: 실제 소스·패치·빌드 기록을 정리하고 최신 문서·재현 기록을 GitHub에 반영
+- [x] M0 문서와 McPAT·HotSpot 패치를 GitHub `main`에 반영
+- [ ] M0: 실제 checkout·실행 파일·빌드 기록을 최종 대조해 남은 재현 기록 보완
 - [ ] M1: PARSEC 커널·디스크 이미지·입력 확보와 실제 부팅 검증
 - [ ] `blackscholes / simsmall / c1_w4`의 O3 ROI 실행
 - [ ] 같은 실행의 성능 → 전력 → 온도 연결

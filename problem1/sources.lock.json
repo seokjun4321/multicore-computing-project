@@ -1,0 +1,90 @@
+{
+  "recorded_on": "2026-11-04",
+  "status": "Pinned upstream sources and published compatibility patches. Individual WSL build/example evidence is recorded; current checkout/binary fingerprints and integrated PARSEC/O3 compatibility remain to be verified.",
+  "repositories": [
+    {
+      "name": "gem5",
+      "url": "https://github.com/gem5/gem5.git",
+      "reference": "v24.1.0.3",
+      "commit": "b9da2bfe1e21f6efa2730edd4e80e58c5d965458",
+      "default": true,
+      "owner": "A"
+    },
+    {
+      "name": "mcpat",
+      "url": "https://github.com/HewlettPackard/mcpat.git",
+      "reference": "master, recorded 2026-11-04; README identifies version 1.3",
+      "commit": "74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c",
+      "default": true,
+      "owner": "B"
+    },
+    {
+      "name": "hotspot",
+      "url": "https://github.com/uvahotspot/HotSpot.git",
+      "reference": "master, recorded 2026-11-04; repository identifies version 7.0",
+      "commit": "f18831e48cef5d62580585cca0d7fab6c71bc3cc",
+      "default": true,
+      "owner": "C"
+    },
+    {
+      "name": "gem5-resources",
+      "url": "https://github.com/gem5/gem5-resources.git",
+      "reference": "stable, recorded 2026-11-04; resource recipes, not a tested matching image",
+      "commit": "672d04917020934d452b2e767e97875c34693dee",
+      "default": false,
+      "owner": "A"
+    }
+  ],
+  "workload": {
+    "suite": "PARSEC 3.0",
+    "input": "simsmall",
+    "benchmarks": [
+      "blackscholes",
+      "canneal",
+      "freqmine",
+      "streamcluster"
+    ],
+    "resource_instructions": "https://github.com/gem5/gem5-resources/tree/stable/src/parsec",
+    "source_reference": "https://github.com/darchr/parsec-benchmark",
+    "source_note": "The official gem5 tutorial uses this ROI-annotated fork; its README identifies a 3.0-beta-20150206 base. Source alone does not include all input data.",
+    "disk_image_status": "Select, download and verify on the actual execution host; record resource version and checksum.",
+    "kernel_status": "Select a compatible kernel and record resource version and checksum.",
+    "candidate_resources_from_selected_gem5_example": {
+      "kernel": {
+        "id": "x86-linux-kernel-4.19.83",
+        "resource_version": "1.0.0"
+      },
+      "disk_image": {
+        "id": "x86-parsec",
+        "resource_version": "1.0.0"
+      },
+      "source": "https://github.com/gem5/gem5/blob/v24.1.0.3/configs/example/gem5_library/x86-parsec-benchmarks.py",
+      "verification": "Identifiers and versions read from the selected tag; images not downloaded and O3 execution not tested."
+    }
+  },
+  "updated_on": "2026-11-19",
+  "patch_paths_relative_to": "The directory containing this file (problem1/).",
+  "patches": [
+    {
+      "repository": "mcpat",
+      "base_commit": "74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c",
+      "path": "patches/mcpat-gcc-compat.patch",
+      "sha256": "ee34b9acbdbf1fdfefbadf0443b56095895593b0a962a4a568241e01e7bf48a6",
+      "published_in_project_commit": "10f75c861472c8613be89dc4780ff7dd05f51e1e",
+      "user_wsl_reverse_check": "Passed git apply --reverse --check on 2026-11-19. This verifies the patch can be reversed, not that it covers all local changes or that HEAD matches base_commit."
+    },
+    {
+      "repository": "hotspot",
+      "base_commit": "f18831e48cef5d62580585cca0d7fab6c71bc3cc",
+      "path": "patches/hotspot-warning-fix/hotspot-input-validation.patch",
+      "sha256": "eece90bb45703a9e83aadbd1f7f91f5fab541c19b4d275bd6a6046e994f76d79",
+      "published_in_project_commit": "10f75c861472c8613be89dc4780ff7dd05f51e1e",
+      "user_wsl_reverse_check": "Passed git apply --reverse --check on 2026-11-19. This verifies the patch can be reversed, not that it covers all local changes or that HEAD matches base_commit.",
+      "package_checksums": {
+        "path": "patches/hotspot-warning-fix/SHA256SUMS",
+        "sha256": "bb7b718d3e104db78c403696f98b4c111a89a8d5b6903a876ecfb450fdb6e1d3",
+        "user_wsl_verification": "All 13 listed payload files passed sha256sum -c on 2026-11-19."
+      }
+    }
+  ]
+}
