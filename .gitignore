@@ -1,0 +1,8 @@
+
+# Local simulator sources, builds, and generated results
+/problem1/external/
+/problem1/results/
+/problem2/external/
+/problem2/results/
+__pycache__/
+*.pyc
