@@ -1,0 +1,98 @@
+{
+  "compiler_command": [
+    "gcc",
+    "-O2",
+    "-D_FORTIFY_SOURCE=2",
+    "-DVERBOSE=1",
+    "-DMATHACCEL=0",
+    "-DSUPERLU=0",
+    "-I",
+    "/workspace/scratch/92834c5e1455/tmp/hotspot-warning-fix-20261119",
+    "/workspace/scratch/92834c5e1455/tmp/hotspot-warning-tests-20261119/name_network_cases.c",
+    "/workspace/scratch/92834c5e1455/tmp/hotspot-warning-fix-20261119/libhotspot.a",
+    "-lm",
+    "-o",
+    "/workspace/scratch/92834c5e1455/tmp/hotspot-warning-tests-20261119/name_network_cases"
+  ],
+  "results": [
+    {
+      "case": "path supported boundary",
+      "passed": true,
+      "returncode": 0,
+      "stdout": "PASS path-boundary\n",
+      "stderr": ""
+    },
+    {
+      "case": "path oversized rejection",
+      "passed": true,
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "error: formatted string exceeds buffer capacity\n"
+    },
+    {
+      "case": "grid supported boundary",
+      "passed": true,
+      "returncode": 0,
+      "stdout": "PASS grid-boundary\n",
+      "stderr": ""
+    },
+    {
+      "case": "grid oversized rejection",
+      "passed": true,
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "error: formatted string exceeds buffer capacity\n"
+    },
+    {
+      "case": "rim supported boundary",
+      "passed": true,
+      "returncode": 0,
+      "stdout": "PASS rim-boundary\n",
+      "stderr": ""
+    },
+    {
+      "case": "rim oversized rejection",
+      "passed": true,
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "error: formatted string exceeds buffer capacity\n"
+    },
+    {
+      "case": "full 511-char missing block diagnostic",
+      "passed": true,
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "error: block xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx not found\n"
+    },
+    {
+      "case": "full 511-char missing description diagnostic",
+      "passed": true,
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "error: block xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx not found\n"
+    },
+    {
+      "case": "microchannel rejects second column",
+      "passed": true,
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "error: Microchannel row 0 has more cells than num_columns(1)\n"
+    },
+    {
+      "case": "microchannel rejects second row",
+      "passed": true,
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "error: Microchannel has more rows than num_rows(1)\n"
+    },
+    {
+      "case": "microchannel 1x1 final line without newline",
+      "passed": true,
+      "returncode": 0,
+      "stdout": "Creating pressure circuit...\nSolving pressure circuit...\nPASS network\n",
+      "stderr": ""
+    }
+  ],
+  "passed": 11,
+  "total": 11
+}

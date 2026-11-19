@@ -1,0 +1,497 @@
+diff --git a/flp.c b/flp.c
+index 4188de6..d1cc4da 100644
+--- a/flp.c
++++ b/flp.c
+@@ -545,7 +545,8 @@ flp_t *flp_create_grid(flp_t *flp, int ***map)
+ 					}
+ 				}
+ 				if(!found) {
+-					sprintf(grid->units[count].name, "%s_%d", flp->units[i].name, grid_num);
++					snprintf_checked(grid->units[count].name, sizeof(grid->units[count].name),
++					                 "%s_%d", flp->units[i].name, grid_num);
+ 					grid->units[count].leftx = ptr1[0];
+ 					grid->units[count].bottomy = ptr2[0];
+ 					grid->units[count].width = ptr1[1]-ptr1[0];
+@@ -719,7 +720,7 @@ int flp_wrap_rim(flp_t *flp, double rim_thickness)
+ 
+ 		/* block is on the western border	*/
+ 		if (eq(unit->leftx, rim_thickness)) {
+-			sprintf(flp->units[n+j].name, "%s_%s",
++			snprintf_checked(flp->units[n+j].name, sizeof(flp->units[n+j].name), "%s_%s",
+ 					RIM_LEFT_STR, unit->name);
+ 			flp->units[n+j].width = rim_thickness;
+ 			flp->units[n+j].height = unit->height;
+@@ -733,7 +734,7 @@ int flp_wrap_rim(flp_t *flp, double rim_thickness)
+ 
+ 		/* block is on the eastern border	*/
+ 		if (eq(unit->leftx + unit->width, width-rim_thickness)) {
+-			sprintf(flp->units[n+j].name, "%s_%s",
++			snprintf_checked(flp->units[n+j].name, sizeof(flp->units[n+j].name), "%s_%s",
+ 					RIM_RIGHT_STR, unit->name);
+ 			flp->units[n+j].width = rim_thickness;
+ 			flp->units[n+j].height = unit->height;
+@@ -749,7 +750,7 @@ int flp_wrap_rim(flp_t *flp, double rim_thickness)
+ 
+ 		/* block is on the northern border 	*/
+ 		if (eq(unit->bottomy + unit->height, height-rim_thickness)) {
+-			sprintf(flp->units[n+j].name, "%s_%s",
++			snprintf_checked(flp->units[n+j].name, sizeof(flp->units[n+j].name), "%s_%s",
+ 					RIM_TOP_STR, unit->name);
+ 			flp->units[n+j].width = unit->width;
+ 			flp->units[n+j].height = rim_thickness;
+@@ -763,7 +764,7 @@ int flp_wrap_rim(flp_t *flp, double rim_thickness)
+ 
+ 		/* block is on the southern border	*/
+ 		if (eq(unit->bottomy, rim_thickness)) {
+-			sprintf(flp->units[n+j].name, "%s_%s",
++			snprintf_checked(flp->units[n+j].name, sizeof(flp->units[n+j].name), "%s_%s",
+ 					RIM_BOTTOM_STR, unit->name);
+ 			flp->units[n+j].width = unit->width;
+ 			flp->units[n+j].height = rim_thickness;
+@@ -1012,8 +1013,7 @@ int flp_count_units(FILE *fp)
+ 
+ 	fseek(fp, 0, SEEK_SET);
+ 	while(!feof(fp)) {
+-		fgets(str1, LINE_SIZE, fp);
+-		if (feof(fp))
++		if (!fgets_checked(str1, LINE_SIZE, fp))
+ 			break;
+ 		strcpy(str2, str1);
+ 
+@@ -1067,8 +1067,7 @@ void flp_populate_blks(flp_t *flp, FILE *fp)
+ 
+ 	fseek(fp, 0, SEEK_SET);
+ 	while(!feof(fp)) {		/* second pass	*/
+-		fgets(str, LINE_SIZE, fp);
+-		if (feof(fp))
++		if (!fgets_checked(str, LINE_SIZE, fp))
+ 			break;
+ 		strcpy(copy, str);
+ 
+@@ -1135,8 +1134,7 @@ void flp_populate_connects(flp_t *flp, FILE *fp)
+ 
+ 	fseek(fp, 0, SEEK_SET);
+ 	while(!feof(fp)) {
+-		fgets(str1, LINE_SIZE, fp);
+-		if (feof(fp))
++		if (!fgets_checked(str1, LINE_SIZE, fp))
+ 			break;
+ 		strcpy(str2, str1);
+ 
+@@ -1385,7 +1383,7 @@ void print_flp_stats(flp_t *flp, RC_model_t *model,
+ int get_blk_index(flp_t *flp, char *name)
+ {
+ 	int i;
+-	char msg[STR_SIZE];
++	char msg[STR_SIZE + sizeof("block  not found\n")];
+ 
+ 	if (!flp)
+ 		fatal("null pointer in get_blk_index\n");
+@@ -1396,7 +1394,7 @@ int get_blk_index(flp_t *flp, char *name)
+ 		}
+ 	}
+ 
+-	sprintf(msg, "block %s not found\n", name);
++	snprintf_checked(msg, sizeof(msg), "block %s not found\n", name);
+ 	fatal(msg);
+ 	return -1;
+ }
+diff --git a/flp_desc.c b/flp_desc.c
+index a4289ab..fb71a0e 100644
+--- a/flp_desc.c
++++ b/flp_desc.c
+@@ -16,7 +16,7 @@
+ int desc_get_blk_index(flp_desc_t *flp_desc, char *name)
+ {
+ 	int i;
+-	char msg[STR_SIZE];
++	char msg[STR_SIZE + sizeof("block  not found\n")];
+ 
+ 	if (!flp_desc)
+ 		fatal("null pointer in get_desc_blk_index\n");
+@@ -27,7 +27,7 @@ int desc_get_blk_index(flp_desc_t *flp_desc, char *name)
+ 		}
+ 	}
+ 
+-	sprintf(msg, "block %s not found\n", name);
++	snprintf_checked(msg, sizeof(msg), "block %s not found\n", name);
+ 	fatal(msg);
+ 	return -1;
+ }
+@@ -48,8 +48,7 @@ int desc_count_units(FILE *fp)
+ 
+ 	fseek(fp, 0, SEEK_SET);
+ 	while(!feof(fp)) {
+-		fgets(str1, LINE_SIZE, fp);
+-		if (feof(fp))
++		if (!fgets_checked(str1, LINE_SIZE, fp))
+ 			break;
+ 		strcpy(str2, str1);
+ 
+@@ -100,8 +99,7 @@ void desc_populate_blks(flp_desc_t *flp_desc, FILE *fp)
+ 
+ 	fseek(fp, 0, SEEK_SET);
+ 	while(!feof(fp)) {
+-		fgets(str1, LINE_SIZE, fp);
+-		if (feof(fp))
++		if (!fgets_checked(str1, LINE_SIZE, fp))
+ 			break;
+ 		strcpy(str2, str1);
+ 
+@@ -152,8 +150,7 @@ void desc_populate_connects(flp_desc_t *flp_desc, FILE *fp)
+ 
+ 	fseek(fp, 0, SEEK_SET);
+ 	while(!feof(fp)) {
+-		fgets(str1, LINE_SIZE, fp);
+-		if (feof(fp))
++		if (!fgets_checked(str1, LINE_SIZE, fp))
+ 			break;
+ 		strcpy(str2, str1);
+ 
+diff --git a/hotspot.c b/hotspot.c
+index 9a8ba56..c8f042b 100644
+--- a/hotspot.c
++++ b/hotspot.c
+@@ -187,8 +187,7 @@ int read_names(FILE *fp, char **names)
+   /* skip empty lines	*/
+   do {
+       /* read the entire line	*/
+-      fgets(line, LINE_SIZE, fp);
+-      if (feof(fp))
++      if (!fgets_checked(line, LINE_SIZE, fp))
+         fatal("not enough names in trace file\n");
+       strcpy(temp, line);
+       src = strtok(temp, " \r\t\n");
+@@ -221,8 +220,7 @@ int read_vals(FILE *fp, double *vals)
+   /* skip empty lines	*/
+   do {
+       /* read the entire line	*/
+-      fgets(line, LINE_SIZE, fp);
+-      if (feof(fp))
++      if (!fgets_checked(line, LINE_SIZE, fp))
+         return 0;
+       strcpy(temp, line);
+       src = strtok(temp, " \r\t\n");
+diff --git a/materials.c b/materials.c
+index 38401aa..20eda94 100644
+--- a/materials.c
++++ b/materials.c
+@@ -27,10 +27,7 @@ void materials_add_from_file(materials_list_t *materials_list, char *materials_f
+   double dval;
+ 
+   // first pass: count number of entries
+-  while(!feof(fp)) {
+-    fgets(line, LINE_SIZE, fp);
+-    if(feof(fp))
+-      break;
++  while (fgets_checked(line, LINE_SIZE, fp)) {
+ 
+     // skip comments and empty lines
+     char *ptr = strtok(line, " \r\t\n");
+@@ -70,6 +67,9 @@ void materials_add_from_file(materials_list_t *materials_list, char *materials_f
+     }
+   }
+ 
++  if (field != MATERIAL_NAME)
++    fatal("incomplete material record\n");
++
+   materials_list->size = number_materials;
+   materials_list->names = calloc(number_materials, sizeof(char *));
+   materials_list->material_properties = calloc(number_materials, sizeof(material_t));
+@@ -78,10 +78,7 @@ void materials_add_from_file(materials_list_t *materials_list, char *materials_f
+   // second pass: fill in material properties
+   field = MATERIAL_NAME;
+   int i = 0;
+-  while(!feof(fp)) {
+-    fgets(line, LINE_SIZE, fp);
+-    if(feof(fp))
+-      break;
++  while (fgets_checked(line, LINE_SIZE, fp)) {
+ 
+     // skip comments and empty lines
+     char *ptr = strtok(line, " \r\t\n");
+diff --git a/microchannel.c b/microchannel.c
+index 0b898cb..50f17eb 100644
+--- a/microchannel.c
++++ b/microchannel.c
+@@ -147,7 +147,7 @@ int microchannel_config_to_strs(microchannel_config_t *config, str_pair *table,
+   sprintf(table[10].value, "%e", config->wall_res);
+   sprintf(table[11].value, "%e", config->htc);
+   sprintf(table[12].value, "%s", config->network_file);
+-  sprintf(table[13].value, "%s", config->floorplan_file);
++  snprintf_checked(table[13].value, sizeof(table[13].value), "%s", config->floorplan_file);
+   sprintf(table[14].value, "%d", config->num_rows);
+   sprintf(table[15].value, "%d", config->num_columns);
+   sprintf(table[16].value, "%d", config->n_fluid_cells);
+@@ -293,35 +293,32 @@ void microchannel_build_network(microchannel_config_t *config) {
+ 
+   // parse network file to build cell_types array
+   i = j = 0;
+-  fgets(line, MAX_LINE_SIZE, fp);
+-  while(!feof(fp)) {
++  while(fgets_checked(line, MAX_LINE_SIZE, fp)) {
++    /* Validate indices before writing to the cell array. */
++    if(i >= nr) {
++      fclose(fp);
++      snprintf_checked(str, sizeof(str), "Microchannel has more rows than num_rows(%d)\n", nr);
++      fatal(str);
++    }
++
+     cell = strtok(line, " ,\n");
+     while(cell != NULL) {
++      if(j >= nc) {
++        fclose(fp);
++        snprintf_checked(str, sizeof(str), "Microchannel row %d has more cells than num_columns(%d)\n", i, nc);
++        fatal(str);
++      }
++
+       cell_type = atoi(cell);
+       config->cell_types[i][j] = cell_type;
+       if(DEBUG)
+         fprintf(stderr, "Adding cell %d, %d; type = %d\n", i, j, config->cell_types[i][j]);
+       j++;
+ 
+-
+-      if(j > nc) {
+-        fclose(fp);
+-        sprintf(str, "Microchannel row %d has more cells than num_columns(%d)\n", i, nc);
+-        fatal(str);
+-      }
+-
+       cell = strtok(NULL, " ,\n");
+     }
+ 
+     i++; j = 0;
+-
+-    if(i > nr) {
+-      fclose(fp);
+-      sprintf(str, "Microchannel has more rows than num_rows(%d)\n", nr);
+-      fatal(str);
+-    }
+-
+-    fgets(line, MAX_LINE_SIZE, fp);
+   }
+ 
+   fclose(fp);
+diff --git a/temperature_block.c b/temperature_block.c
+index 6515584..74de4c8 100644
+--- a/temperature_block.c
++++ b/temperature_block.c
+@@ -628,8 +628,7 @@ void read_temp_block(block_model_t *model, double *temp, char *file, int clip)
+ 					break;
+ 		}
+ 		for (i=0; i < flp->n_units; i++) {
+-			fgets(str1, LINE_SIZE, fp);
+-			if (feof(fp))
++			if (!fgets_checked(str1, LINE_SIZE, fp))
+ 				fatal("not enough lines in temperature file\n");
+ 			strcpy(str2, str1);
+ 
+@@ -656,8 +655,7 @@ void read_temp_block(block_model_t *model, double *temp, char *file, int clip)
+ 
+ 	/* internal node temperatures	*/
+ 	for (i=0; i < EXTRA; i++) {
+-		fgets(str1, LINE_SIZE, fp);
+-		if (feof(fp))
++		if (!fgets_checked(str1, LINE_SIZE, fp))
+ 			fatal("not enough lines in temperature file\n");
+ 		strcpy(str2, str1);
+ 		/* ignore comments and empty lines	*/
+@@ -674,8 +672,7 @@ void read_temp_block(block_model_t *model, double *temp, char *file, int clip)
+ 		temp[i+NL*flp->n_units] = val;
+ 	}
+ 
+-	fgets(str1, LINE_SIZE, fp);
+-	if (!feof(fp))
++	if (fgets_checked(str1, LINE_SIZE, fp))
+ 		fatal("too many lines in temperature file\n");
+ 
+ 	if(fp != stdin)
+@@ -740,10 +737,7 @@ void read_power_block (block_model_t *model, double *power, char *file)
+ 		sprintf (str1,"error: %s could not be opened for reading\n", file);
+ 		fatal(str1);
+ 	}
+-	while(!feof(fp)) {
+-		fgets(str1, LINE_SIZE, fp);
+-		if (feof(fp))
+-			break;
++	while (fgets_checked(str1, LINE_SIZE, fp)) {
+ 		strcpy(str2, str1);
+ 
+ 		/* ignore comments and empty lines	*/
+diff --git a/temperature_grid.c b/temperature_grid.c
+index e06e738..5234911 100644
+--- a/temperature_grid.c
++++ b/temperature_grid.c
+@@ -627,10 +627,7 @@ void parse_layer_file(grid_model_t *model, FILE *fp, materials_list_t *materials
+ 
+   fseek(fp, 0, SEEK_SET);
+   count = 0;
+-  while (!feof(fp)) {
+-      fgets(line, LINE_SIZE, fp);
+-      if (feof(fp))
+-        break;
++  while (fgets_checked(line, LINE_SIZE, fp)) {
+ 
+       /* ignore comments and empty lines	*/
+       ptr = strtok(line, " \r\t\n");
+@@ -766,10 +763,7 @@ int count_num_layers(FILE *fp) {
+   double dval;
+ 
+   fseek(fp, 0, SEEK_SET);
+-  while (!feof(fp)) {
+-      fgets(line, LINE_SIZE, fp);
+-      if (feof(fp))
+-        break;
++  while (fgets_checked(line, LINE_SIZE, fp)) {
+ 
+       /* ignore comments and empty lines	*/
+       ptr = strtok(line, " \r\t\n");
+@@ -826,6 +820,8 @@ int count_num_layers(FILE *fp) {
+           break;
+     }
+   }
++  if (field != LCF_SNO)
++    fatal("incomplete layer configuration record\n");
+   return number_layers;
+ }
+ 
+@@ -1570,8 +1566,7 @@ void read_temp_grid(grid_model_t *model, double *temp, char *file, int clip)
+       }
+ 
+       for (i=0; i < model->layers[n].flp->n_units; i++) {
+-          fgets(str1, LINE_SIZE, fp);
+-          if (feof(fp))
++          if (!fgets_checked(str1, LINE_SIZE, fp))
+             fatal("not enough lines in temperature file\n");
+           strcpy(str2, str1);
+           /* ignore comments and empty lines	*/
+@@ -1602,8 +1597,7 @@ void read_temp_grid(grid_model_t *model, double *temp, char *file, int clip)
+ 
+   /* internal node temperatures	*/
+   for (i=0; i < extra_nodes; i++) {
+-      fgets(str1, LINE_SIZE, fp);
+-      if (feof(fp))
++      if (!fgets_checked(str1, LINE_SIZE, fp))
+         fatal("not enough lines in temperature file\n");
+       strcpy(str2, str1);
+       /* ignore comments and empty lines	*/
+@@ -1620,8 +1614,7 @@ void read_temp_grid(grid_model_t *model, double *temp, char *file, int clip)
+       temp[base+i] = val;
+   }
+ 
+-  fgets(str1, LINE_SIZE, fp);
+-  if (!feof(fp))
++  if (fgets_checked(str1, LINE_SIZE, fp))
+     fatal("too many lines in temperature file\n");
+ 
+   if(fp != stdin)
+@@ -1706,8 +1699,7 @@ void read_power_grid(grid_model_t *model, double *power, char *file)
+       for(n=0; n < model->n_layers; n++) {
+           if (model->layers[n].has_power)
+             for(i=0; i < model->layers[n].flp->n_units; i++) {
+-                fgets(str1, LINE_SIZE, fp);
+-                if (feof(fp))
++                if (!fgets_checked(str1, LINE_SIZE, fp))
+                   fatal("not enough lines in power file\n");
+                 strcpy(str2, str1);
+ 
+@@ -1730,18 +1722,14 @@ void read_power_grid(grid_model_t *model, double *power, char *file)
+             }
+           base += model->layers[n].flp->n_units;
+       }
+-      fgets(str1, LINE_SIZE, fp);
+-      if (!feof(fp))
++      if (fgets_checked(str1, LINE_SIZE, fp))
+         fatal("too many lines in power file\n");
+       /* default layer configuration. so only one layer
+        * has power dissipation. units with zero power
+        * can be omitted in the power file
+        */
+   } else {
+-      while(!feof(fp)) {
+-          fgets(str1, LINE_SIZE, fp);
+-          if (feof(fp))
+-            break;
++      while (fgets_checked(str1, LINE_SIZE, fp)) {
+           strcpy(str2, str1);
+ 
+           /* ignore comments and empty lines	*/
+diff --git a/util.c b/util.c
+index dfd9e6c..6eedcb5 100644
+--- a/util.c
++++ b/util.c
+@@ -1,4 +1,5 @@
+ #include <stdio.h>
++#include <stdarg.h>
+ #include <stdlib.h>
+ #include <math.h>
+ #include <string.h>
+@@ -40,6 +41,28 @@ void warning(char *s)
+ 	fprintf(stderr, "warning: %s", s);
+ }
+ 
++char *fgets_checked(char *buffer, int size, FILE *stream)
++{
++    char *result = fgets(buffer, size, stream);
++    if (ferror(stream))
++        fatal("failed to read input file\n");
++    return result;
++}
++
++void snprintf_checked(char *buffer, size_t size, const char *format, ...)
++{
++    int written;
++    va_list args;
++
++    va_start(args, format);
++    written = vsnprintf(buffer, size, format, args);
++    va_end(args);
++    if (written < 0)
++        fatal("failed to format string\n");
++    if ((size_t)written >= size)
++        fatal("formatted string exceeds buffer capacity\n");
++}
++
+ void swap_ival (int *a, int *b)
+ {
+ 	int t = *a;
+@@ -331,8 +354,7 @@ int read_str_pairs(str_pair *table, int max_entries, char *file)
+ 		fatal(str);
+ 	}
+ 	while(i < max_entries) {
+-		fgets(str, LINE_SIZE, fp);
+-		if (feof(fp))
++		if (!fgets_checked(str, LINE_SIZE, fp))
+ 			break;
+ 		strcpy(copy, str);
+ 
+@@ -537,8 +559,7 @@ int count_significant_lines(FILE *fp)
+ 
+ 	fseek(fp, 0, SEEK_SET);
+ 	while(!feof(fp)) {
+-		fgets(str, LINE_SIZE, fp);
+-		if (feof(fp))
++		if (!fgets_checked(str, LINE_SIZE, fp))
+ 			break;
+ 
+ 		/* ignore comments and empty lines	*/
+diff --git a/util.h b/util.h
+index 6901e33..2aabab8 100644
+--- a/util.h
++++ b/util.h
+@@ -34,6 +34,14 @@ int le(double x, double y);
+ int ge(double x, double y);
+ void fatal (char *s);
+ void warning (char *s);
++/* Return NULL only at normal EOF; stop on an input I/O error. */
++char *fgets_checked(char *buffer, int size, FILE *stream);
++/* Reject formatting errors and truncation, including overlong block names. */
++void snprintf_checked(char *buffer, size_t size, const char *format, ...)
++#if defined(__GNUC__) || defined(__clang__)
++    __attribute__((format(printf, 3, 4)))
++#endif
++    ;
+ void swap_ival (int *a, int *b);
+ void swap_dval (double *a, double *b);
+ int tolerant_ceil(double val);

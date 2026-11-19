@@ -1,0 +1,86 @@
+{
+  "checks": [
+    {
+      "name": "block_example1",
+      "passed": true,
+      "exit": 0,
+      "expected_exit": 0,
+      "expected_message": null
+    },
+    {
+      "name": "baseline_byte_identical",
+      "passed": true,
+      "sha256": "1a5b1b8a12a4d76d9784b6e862253d70687dd043eb6c7adf79e0aa22ab001b13"
+    },
+    {
+      "name": "materials_no_final_newline",
+      "passed": true,
+      "exit": 0,
+      "expected_exit": 0,
+      "expected_message": null
+    },
+    {
+      "name": "floorplan_no_final_newline",
+      "passed": true,
+      "exit": 0,
+      "expected_exit": 0,
+      "expected_message": null
+    },
+    {
+      "name": "incomplete_material",
+      "passed": true,
+      "exit": 1,
+      "expected_exit": 1,
+      "expected_message": "incomplete material record"
+    },
+    {
+      "name": "incomplete_layer",
+      "passed": true,
+      "exit": 1,
+      "expected_exit": 1,
+      "expected_message": "incomplete layer configuration record"
+    },
+    {
+      "name": "input_io_error",
+      "passed": true,
+      "exit": 1,
+      "expected_exit": 1,
+      "expected_message": "failed to read input file"
+    },
+    {
+      "name": "missing_trace_header",
+      "passed": true,
+      "exit": 1,
+      "expected_exit": 1,
+      "expected_message": "not enough names in trace file"
+    },
+    {
+      "name": "missing_temperature_row",
+      "passed": true,
+      "exit": 1,
+      "expected_exit": 1,
+      "expected_message": "not enough lines in temperature file"
+    },
+    {
+      "name": "extra_temperature_row_without_newline",
+      "passed": true,
+      "exit": 1,
+      "expected_exit": 1,
+      "expected_message": "too many lines in temperature file"
+    },
+    {
+      "name": "valid_temperature_without_final_newline",
+      "passed": true,
+      "exit": 0,
+      "expected_exit": 0,
+      "expected_message": null
+    }
+  ],
+  "passed": 11,
+  "failed": 0,
+  "silicon_blocks": 30,
+  "steady_rows": 132,
+  "hottest_block": "IntReg_1",
+  "maximum_kelvin": 343.01,
+  "maximum_celsius": 69.86
+}

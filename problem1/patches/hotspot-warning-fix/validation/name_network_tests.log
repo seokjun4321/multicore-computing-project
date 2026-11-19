@@ -1,0 +1,12 @@
+PASS path supported boundary (exit=0)
+PASS path oversized rejection (exit=1)
+PASS grid supported boundary (exit=0)
+PASS grid oversized rejection (exit=1)
+PASS rim supported boundary (exit=0)
+PASS rim oversized rejection (exit=1)
+PASS full 511-char missing block diagnostic (exit=1)
+PASS full 511-char missing description diagnostic (exit=1)
+PASS microchannel rejects second column (exit=1)
+PASS microchannel rejects second row (exit=1)
+PASS microchannel 1x1 final line without newline (exit=0)
+11/11 passed

@@ -1,0 +1,50 @@
+diff --git a/cacti/crossbar.cc b/cacti/crossbar.cc
+index d7386a8..5572ec9 100644
+--- a/cacti/crossbar.cc
++++ b/cacti/crossbar.cc
+@@ -143,7 +143,6 @@ void Crossbar::compute_power()
+   double cap = g_tp.wire_outside_mat.C_per_um * (area.w + area.h) + n_out*tri_inp_cap + n_inp*tri_out_cap;
+   delay = horowitz(w1.signal_rise_time(), res*cap, deviceType->Vth/deviceType->Vdd, deviceType->Vth/deviceType->Vdd, RISE);
+ 
+-  Wire wreset();
+ }
+ 
+ void Crossbar::print_crossbar()
+diff --git a/cacti/powergating.cc b/cacti/powergating.cc
+index 8141927..a6e7c93 100644
+--- a/cacti/powergating.cc
++++ b/cacti/powergating.cc
+@@ -110,7 +110,7 @@ Sleep_tx::Sleep_tx(
+ 
+ }
+ 
+-double Sleep_tx::compute_penalty()
++void Sleep_tx::compute_penalty()
+ {
+ 	//V_delta = VDD - VCCmin nothing to do with threshold of sleep tx. Although it might be OK to use sleep tx to control the V_delta
+ 	double c_load;
+diff --git a/cacti/powergating.h b/cacti/powergating.h
+index 9c8ee36..fb4a2cf 100644
+--- a/cacti/powergating.h
++++ b/cacti/powergating.h
+@@ -73,7 +73,7 @@ public:
+ 
+ 
+ //	void   compute_area();
+-	double compute_penalty();  // return outrisetime
++	void compute_penalty();
+ 
+ 	void leakage_feedback(double temperature){};
+ 	~Sleep_tx(){};
+diff --git a/interconnect.cc b/interconnect.cc
+index affe59b..1067b48 100644
+--- a/interconnect.cc
++++ b/interconnect.cc
+@@ -175,7 +175,6 @@ interconnect::interconnect(
+   if (pipelinable)//Only global wires has the option to choose whether routing over or not
+ 	  area.set_area(area.get_area()*route_over_perc + no_device_under_wire_area.get_area()*(1-route_over_perc));
+ 
+-  Wire wreset();
+ }
+ 
+ 

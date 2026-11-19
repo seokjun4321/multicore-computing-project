@@ -1,0 +1,3 @@
+
+/problem1/patches/hotspot-warning-fix/** -text
+/problem1/patches/mcpat-gcc-compat.patch -text

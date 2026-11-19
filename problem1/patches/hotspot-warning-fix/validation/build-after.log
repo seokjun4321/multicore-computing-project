@@ -1,0 +1,48 @@
+gcc -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 -c hotspot.c
+gcc -MM -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 hotspot.c > hotspot.d
+gcc -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 -c microchannel.c
+gcc -MM -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 microchannel.c > microchannel.d
+gcc -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 -c materials.c
+gcc -MM -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 materials.c > materials.d
+gcc -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 -c temperature.c
+gcc -MM -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 temperature.c > temperature.d
+gcc -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 -c RCutil.c
+gcc -MM -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 RCutil.c > RCutil.d
+gcc -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 -c package.c
+gcc -MM -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 package.c > package.d
+gcc -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 -c temperature_block.c
+gcc -MM -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 temperature_block.c > temperature_block.d
+gcc -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 -c temperature_grid.c
+gcc -MM -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 temperature_grid.c > temperature_grid.d
+gcc -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 -c flp.c
+gcc -MM -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 flp.c > flp.d
+gcc -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 -c flp_desc.c
+gcc -MM -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 flp_desc.c > flp_desc.d
+gcc -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 -c npe.c
+gcc -MM -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 npe.c > npe.d
+gcc -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 -c shape.c
+gcc -MM -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 shape.c > shape.d
+gcc -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 -c util.c
+gcc -MM -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 util.c > util.d
+gcc -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 -c wire.c
+gcc -MM -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 wire.c > wire.d
+gcc -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 -o hotspot hotspot.o microchannel.o materials.o temperature.o RCutil.o package.o temperature_block.o temperature_grid.o flp.o flp_desc.o npe.o shape.o util.o wire.o -lm
+gcc -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 -c hotfloorplan.c
+gcc -MM -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 hotfloorplan.c > hotfloorplan.d
+gcc -O3 -D_FORTIFY_SOURCE=2 -Werror=unused-result -Werror=format-overflow -Werror=format-truncation   -DVERBOSE=1 -DMATHACCEL=0 -DSUPERLU=0 -o hotfloorplan hotfloorplan.o microchannel.o materials.o temperature.o RCutil.o package.o temperature_block.o temperature_grid.o flp.o flp_desc.o npe.o shape.o util.o wire.o -lm
+rm -f libhotspot.a
+ar qcv libhotspot.a microchannel.o materials.o temperature.o RCutil.o package.o temperature_block.o temperature_grid.o flp.o flp_desc.o npe.o shape.o util.o wire.o
+a - microchannel.o
+a - materials.o
+a - temperature.o
+a - RCutil.o
+a - package.o
+a - temperature_block.o
+a - temperature_grid.o
+a - flp.o
+a - flp_desc.o
+a - npe.o
+a - shape.o
+a - util.o
+a - wire.o
+ranlib libhotspot.a
