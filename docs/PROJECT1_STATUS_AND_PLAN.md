@@ -5,7 +5,7 @@
 - 우선순위: **Project 1의 성능·전력·온도 평가 흐름을 먼저 완성**한다.
 - 저장소 내 위치: `docs/PROJECT1_STATUS_AND_PLAN.md`
 - 현재 작업 기준 경로: `/home/seokj/multicore-computing-project/problem1`
-- 증거 범위: 사용자가 공유한 WSL 실행 로그, 준비한 시작 패키지·패치·검증 코드, 과제 안내문을 대조했다. 실행 상태는 공유된 로그의 확인 범위를 뜻한다. M0 문서는 `e46a551`, McPAT·HotSpot 패치 묶음은 `10f75c8`에서 GitHub에 반영됐다. 사용자 로그의 push 성공·동일한 `main`/`origin/main`·변경 사항이 없는 상태와 원격 커밋을 대조했다. 실제 external checkout·실행 파일·빌드 기록의 최종 대조는 남아 있다.[^git-history]
+- 증거 범위: 사용자가 공유한 WSL 실행 로그, 준비한 시작 패키지·패치·검증 코드, 과제 안내문을 대조했다. M0 문서는 `e46a551`, 호환성 패치는 `10f75c8`, 소스·실험 기본 파일은 `94d194a`에서 GitHub에 반영됐다. 사용자 로그와 원격 커밋을 대조했다. 추가 WSL 점검에서 세 external checkout HEAD의 기준 일치와 KVM 접근·API 버전 12·빈 VM 생성 성공을 확인했다. 실행 파일·추가 변경·빌드 기록의 최종 대조와 실제 guest 부팅은 남아 있다.[^git-history]
 
 ## 1. 현재 상태와 다음 목표
 
@@ -20,7 +20,7 @@
 | 영역 | 현재 상태 | 완료 또는 미완료의 의미 |
 | --- | --- | --- |
 | 실행 환경 확인 | 완료 | WSL2 Ubuntu, x86_64, 자원과 빌드 도구 확인 |
-| WSL 프로젝트의 Git 연결·게시 | 완료 | 원격 추적 설정과 M0 문서·패치 push 확인; 마지막 확인 커밋 `10f75c8` |
+| WSL 프로젝트의 Git 연결·게시 | 완료 | 원격 추적 설정과 문서·패치·소스/실험 기본 파일 push 확인; 마지막 확인 커밋 `94d194a` |
 | 패치 보존·검사 | 완료 | HotSpot 묶음 체크섬 13개와 두 패치의 역적용 가능 검사 통과 |
 | 공식 소스와 기준 버전 선택 | 완료 | 세 도구의 출발 소스와 고정 커밋 결정 |
 | gem5 빌드·기본 실행 | 완료 | X86 빌드와 Hello 실행·통계 출력 확인 |
@@ -88,7 +88,7 @@
 
 Linux 파일시스템에 표시된 약 1 TB는 가상 디스크의 논리 용량이므로 실제 Windows 디스크의 여유 공간과 구분한다. VirtualBox는 현재 선택한 실행 경로의 필수 요소가 아니다. WSL에서 개별 도구가 실행된 것은 확인했으며, 8코어 O3 본실험의 메모리·소요 시간은 첫 실험들에서 측정해야 한다.[^logs]
 
-`/dev/kvm` 존재와 gem5의 KVM 지원 빌드는 확인했다. 실제 접근 권한의 최신 상태와 gem5의 KVM 부팅·전환은 아직 검증하지 않았다.
+추가 WSL 점검에서 `/dev/kvm` 읽기·쓰기 가능, `KVM_API_VERSION=12`, `KVM_CREATE_VM=OK`를 확인했다. 당시 가용 RAM은 약 5.36 GiB, C: 여유 공간은 약 366G였다. 환경 JSON은 `problem1/results/m1-check-0mMg6qr2/environment.json`에 있다. 이 기본 검사는 실제 Linux 부팅이나 gem5 CPU 전환을 수행하지 않았다.
 
 ### 3.2 소스 기준
 
@@ -172,11 +172,13 @@ STEADY_SHA256=1a5b1b8a12a4d76d9784b6e862253d70687dd043eb6c7adf79e0aa22ab001b13
 | McPAT·HotSpot 패치 | 외부 도구의 호환성·경고 처리 |
 | HotSpot 적용·검증 스크립트 | 패치, 빌드, 예제 비교, 온도 요약 |
 
-**아직 없는 핵심 기능:** 실제 O3 ROI 실행 구성, gem5 → McPAT XML 생성, McPAT → HotSpot 입력 생성, 전체 실행·결과 수집. 문서와 호환성 패치의 게시를 확인했고, 이 변경에는 `problem1/` 아래 소스·패치 목록, 실험 목록, `check_env.py`와 `fetch_sources.py`를 추가한다. 기존 외부 소스·빌드와 원시 결과는 로컬에 유지한다. 환경 점검 스크립트는 패키지 설치나 KVM 동작 검사를 수행하지 않으며, 다운로드 스크립트는 수정된 기존 checkout을 덮어쓰지 않고 중단한다.[^starter][^git-history]
+**아직 없는 핵심 기능:** 실제 O3 ROI 실행 구성, gem5 → McPAT XML 생성, McPAT → HotSpot 입력 생성, 전체 실행·결과 수집. 문서와 호환성 패치에 이어 `problem1/` 아래 소스·패치 목록, 실험 목록, `check_env.py`와 `fetch_sources.py`의 게시도 확인했다. 기존 외부 소스·빌드와 원시 결과는 로컬에 유지한다. 환경 점검 스크립트는 패키지 설치나 KVM 동작 검사를 수행하지 않으며, 다운로드 스크립트는 수정된 기존 checkout을 덮어쓰지 않고 중단한다.[^starter][^git-history]
 
 ## 4. 구현 전에 확정할 공통 조건
 
 한 사람이 조건을 임의 변경하지 않도록 기준 파일과 변경 기록을 관리한다. 아래 미확정 값은 M2 또는 해당 모델 연결 전에 선택하고 기록한다.
+
+**사용자 요청 — 아키텍처 파라미터 안내:** CPU 코어 수·폭·버퍼·캐시·메모리·클록 등을 입력하거나 바꾸기 전에 **「아키텍처 파라미터 설정 단계」**라고 명시한다. 각 값의 의미·단위·선택 근거, 비교 중 고정/변경 여부, 부팅 확인용 임시 설정/본실험 기준을 설명한다. 이 원칙은 **M1의 첫 부팅 구성부터** 적용한다. 전력·열 모델의 수치를 정할 때도 모델 입력임을 구분해 알린다. 호스트 자원 점검과 파일 다운로드 옵션은 별도의 환경 정보다.
 
 | 항목 | 현재 판단 | 확정 시점·책임 |
 | --- | --- | --- |
@@ -223,14 +225,14 @@ STEADY_SHA256=1a5b1b8a12a4d76d9784b6e862253d70687dd043eb6c7adf79e0aa22ab001b13
 - 두 호환성 패치·HotSpot 검증 묶음과 줄바꿈 보존 속성 게시(`10f75c8`).
 - 사용자 WSL에서 HotSpot 체크섬 13개와 두 패치의 역적용 가능 검사 통과.
 - `sources.lock.json`에 패치 경로·기준 upstream commit·SHA-256과 게시 이력 기록.
+- 사용자 WSL의 세 external checkout HEAD와 기록한 upstream commit의 일치 확인.
 
 **남은 일**
 
-1. 사용자 WSL의 세 external checkout HEAD를 기록한 upstream commit과 대조한다.
-2. 패치 외의 로컬 변경을 확인하고, 재현에 필요한 gem5 Hello 설정 등을 보존한다. 역적용 가능 검사는 다른 변경의 부재나 HEAD 일치를 증명하지 않는다.
-3. 세 실행 파일의 SHA-256, 컴파일러, 검증한 빌드 명령·옵션, 원시 로그 위치를 기록한다.
-4. `check_env.py`로 현재 실행 환경을 기록하고, 공유할 요약과 소스·빌드 근거를 환경 문서에 반영한다. 원시 JSON은 `problem1/results/m0/`에 두어 Git에서 제외한다.
-5. 4장의 공통 조건에 담당자와 확정 시점을 적는다. 나머지 수치는 실제 구성·모델 검토 후 채운다.
+1. 패치 외의 로컬 변경을 확인하고, 재현에 필요한 gem5 Hello 설정 등을 보존한다. 역적용 가능 검사는 다른 변경의 부재나 HEAD 일치를 증명하지 않는다.
+2. 세 실행 파일의 SHA-256, 컴파일러, 검증한 빌드 명령·옵션, 원시 로그 위치를 기록한다.
+3. 확보한 환경 JSON의 요약과 소스·빌드 근거를 환경 문서에 반영한다. 원시 JSON은 `problem1/results/` 아래에 두어 Git에서 제외한다.
+4. 4장의 공통 조건에 담당자와 확정 시점을 적는다. 나머지 수치는 실제 구성·모델 검토 후 채운다.
 
 **산출물 제안:** `problem1/docs/environment.md`, `problem1/docs/decisions.md`, 보완한 `problem1/sources.lock.json`, 패치 목록과 기존 검증 로그 경로.
 
@@ -249,6 +251,8 @@ STEADY_SHA256=1a5b1b8a12a4d76d9784b6e862253d70687dd043eb6c7adf79e0aa22ab001b13
 
 이는 선택한 gem5 태그의 PARSEC 예제에서 확인한 후보이며, 다운로드·부팅·O3 호환성 확인이 끝난 자원이 아니다. 레시피의 소스 저장소만 clone하면 `simsmall` 입력과 실행 이미지까지 준비된다고 가정하지 않는다.[^parsec]
 
+**2026-11-19 자원 조회 경로 확인:** gem5 v24.1.0.3의 기본 자원 서비스가 HTTP 410을 반환했다. 이에 고정한 공식 `gem5-resources` 커밋의 이전 `resources.json`(목록 버전 `22.1`)에서 URL·MD5를 추출해 직접 확보하는 경로를 준비했다. 현대식 자원 버전 `1.0.0`을 검증했다고 주장하지 않으며, gem5는 기존 `24.1.0.3` 빌드를 사용한다. [M1 실행 안내](../problem1/docs/M1_RESOURCE_PREPARATION.md)와 `problem1/configs/m1-resources.json`에 근거와 한계를 기록했다.
+
 **할 일**
 
 1. 선택한 버전의 공식 PARSEC 예제와 자원 설명을 확인하고, 실제 다운로드 경로·크기·로컬 저장 위치를 기록한다.
@@ -257,6 +261,8 @@ STEADY_SHA256=1a5b1b8a12a4d76d9784b6e862253d70687dd043eb6c7adf79e0aa22ab001b13
 4. 프로그램별 worker 지정 방식과 실제 실행 명령을 기록한다. 추가 보조 thread와 요청한 worker 수를 구분한다.
 5. KVM을 사용할 경우 현재 세션의 접근 권한과 실제 guest 부팅을 확인한다. 부팅·종료 이벤트와 로그를 보관한다.
 6. KVM 경로가 막히면 원인을 분리하고 검증 가능한 다른 부팅 경로나 팀의 Linux 머신을 선택한다. KVM 자체를 과제의 필수 완료 조건으로 삼지 않는다.
+
+파일 확보만 수행하는 `problem1/scripts/prepare_parsec_resources.py`는 아키텍처 설정을 생성하지 않는다. 실제 부팅 코드에서 필요한 CPU·캐시·메모리·주파수는 먼저 설명하고, 임시 부팅용 설정과 M2의 본실험 설정을 구분한다.
 
 **산출물 제안:** `resources.lock.json`, `docs/workloads.md`, 부팅 로그와 실행 명령 기록.
 
@@ -517,11 +523,14 @@ speedup은 검증된 raw time과 sweep별 기준을 이용해 분석 단계에�
 | 경로 | 상태 | 역할 |
 | --- | --- | --- |
 | `docs/PROJECT1_STATUS_AND_PLAN.md` | M0 문서 게시 완료; 진행에 맞춰 갱신 | 완료·계획·통과 조건 |
-| `problem1/sources.lock.json` | 이 변경에서 추가·보완 | upstream·패치 기준과 해시 |
+| `problem1/sources.lock.json` | `94d194a`에 포함 | upstream·패치 기준과 해시 |
 | `problem1/resources.lock.json` | 예정 | 커널·이미지·입력 버전·해시 |
-| `problem1/configs/experiments.json` | 이 변경에서 추가 | 20개 실험의 설계 목록 |
-| `problem1/scripts/check_env.py` | 이 변경에서 추가 | 실행 호스트의 환경 JSON 기록 |
-| `problem1/scripts/fetch_sources.py` | 이 변경에서 추가 | 새 환경에서 고정 upstream 소스 확보 |
+| `problem1/configs/experiments.json` | `94d194a`에 포함 | 20개 실험의 설계 목록 |
+| `problem1/scripts/check_env.py` | `94d194a`에 포함 | 실행 호스트의 환경 JSON 기록 |
+| `problem1/scripts/fetch_sources.py` | `94d194a`에 포함 | 새 환경에서 고정 upstream 소스 확보 |
+| `problem1/configs/m1-resources.json` | 이번 M1 변경에서 추가 | 공식 배포 URL·최종 MD5·목록 출처 |
+| `problem1/scripts/prepare_parsec_resources.py` | 이번 M1 변경에서 추가 | 커널·이미지 이어받기 및 무결성 확인 |
+| `problem1/docs/M1_RESOURCE_PREPARATION.md` | 이번 M1 변경에서 추가 | 환경 점검 근거·파일 확보·파라미터 안내 원칙 |
 | `problem1/configs/baseline.json` | 예정 | 공통 하드웨어·전력·열 조건 |
 | `problem1/configs/run_parsec.py` | 예정 | 실제 gem5 O3·PARSEC 실행 구성 |
 | `problem1/configs/mcpat/base.xml` | 예정 | 검토한 전력 모델 템플릿 |
@@ -630,7 +639,8 @@ speedup은 검증된 raw time과 sweep별 기준을 이용해 분석 단계에�
 - [ ] 실제 WSL 파일에 근거한 환경·소스·패치 기록을 보완한다.
 - [ ] 실제 checkout HEAD·추가 diff·실행 파일 해시·빌드 옵션을 최종 대조한다.
 - [ ] PARSEC 커널·이미지·입력 후보를 실제로 확보·검증한다.
-- [ ] 실제 부팅 방식과 KVM 사용 여부를 확인한다.
+- [x] KVM 접근·API 버전 확인·빈 VM 생성이 가능한지 점검했다.
+- [ ] 실제 guest 부팅 방식과 gem5의 KVM 실행을 검증한다.
 - [ ] 기준 O3 구성과 고정 파라미터를 확정한다.
 - [ ] `blackscholes_c1_w4`의 실제 config·ROI stats를 확보한다.
 - [ ] 팀원 간 ROI·전력·온도 스키마와 필수 검사 항목을 합의한다.
@@ -668,7 +678,7 @@ speedup은 검증된 raw time과 sweep별 기준을 이용해 분석 단계에�
 
 [^logs]: 대화에서 사용자가 제공한 WSL 환경 출력, gem5 빌드·`--build-info`·Hello/통계 출력, McPAT Penryn 출력, HotSpot 패치 적용·재빌드·원본/수정본 비교 로그. 기록 시점의 값이며 현재 가용 자원을 실시간으로 조사한 결과는 아니다. Git 게시 근거는 아래 게시 이력에서 별도로 확인했다.
 
-[^git-history]: 사용자 WSL의 push·상태·체크섬·`git apply --reverse --check` 출력과 원격 `main`을 대조했다. [M0 문서 — e46a551](https://github.com/seokjun4321/multicore-computing-project/commit/e46a55178ef056e5cd7d6693a5b7c68ec8796893), [패치 보존 — 10f75c8](https://github.com/seokjun4321/multicore-computing-project/commit/10f75c861472c8613be89dc4780ff7dd05f51e1e). 이 문서에서 원격 게시를 완료로 표시한 범위는 해당 두 커밋이다.
+[^git-history]: 사용자 WSL의 push·상태·체크섬·`git apply --reverse --check` 출력과 원격 `main`을 대조했다. [M0 문서 — e46a551](https://github.com/seokjun4321/multicore-computing-project/commit/e46a55178ef056e5cd7d6693a5b7c68ec8796893), [패치 보존 — 10f75c8](https://github.com/seokjun4321/multicore-computing-project/commit/10f75c861472c8613be89dc4780ff7dd05f51e1e), [소스·실험 기본 파일 — 94d194a](https://github.com/seokjun4321/multicore-computing-project/commit/94d194a3133c9db03933a57d776205388511d52e). 이 문서에서 원격 게시를 완료로 표시한 범위는 해당 세 커밋이다.
 
 [^starter]: 앞서 준비한 시작 패키지에서 `sources.lock.json`, `configs/experiments.json`, `check_env.py`, `fetch_sources.py`를 `problem1/`에 배치했다. 소스·실험 메타데이터를 갱신했으며 두 스크립트의 동작은 유지했다. 실험 목록의 `result_directory`는 구성별 기본 경로이고, 향후 실행기는 그 아래에 고유 `run_id`를 붙여 각 시도의 원시 결과를 보존한다. 목록은 실행 가능한 gem5 구성과 구분한다.
 

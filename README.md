@@ -4,7 +4,7 @@
 
 현재는 **Project 1의 평가 흐름을 먼저 완성하는 것**을 우선 목표로 진행합니다.
 
-> **진행 상태 — 2026-11-19: 세 도구의 개별 준비 완료, M0 재현 기록 정리 중**
+> **진행 상태 — 2026-11-19: 세 도구의 개별 준비 완료, M1 자원 확보 착수**
 >
 > 사용자 WSL에서 gem5 빌드·Hello 실행, McPAT Penryn 출력, HotSpot 경고 수정·재빌드·예제 결과 동일 확인까지 진행했습니다. PARSEC O3 실행, gem5 → McPAT / McPAT → HotSpot glue code와 통합 실험은 아직 구현·검증 전입니다.
 
@@ -12,16 +12,16 @@
 
 ## M0. 실행 환경과 재현 기준 정리
 
-기준일: **2026-11-19 (한국 시간)**. 아래 실행 상태는 사용자가 공유한 WSL 로그를 근거로 한다. README·상세 계획·`.gitignore`는 `e46a551`에서, McPAT·HotSpot 패치와 검증 자료는 `10f75c8`에서 GitHub `main`에 반영됐다. 후자의 push 이후 사용자 로그에서 `HEAD = main = origin/main`과 변경 사항이 없는 상태를 확인했고, 원격 커밋도 대조했다. 실제 external checkout·실행 파일·빌드 기록의 최종 대조는 남아 있으므로 M0 전체는 진행 중으로 유지한다.
+기준일: **2026-11-19 (한국 시간)**. 아래 실행 상태는 사용자가 공유한 WSL 로그를 근거로 한다. README·상세 계획·`.gitignore`는 `e46a551`에서, McPAT·HotSpot 패치와 검증 자료는 `10f75c8`에서, 소스·실험 목록과 준비 스크립트는 `94d194a`에서 GitHub `main`에 반영됐다. 사용자 로그와 원격 커밋을 대조했고, 추가 WSL 점검에서 세 external checkout의 HEAD도 기준과 일치했다. 실행 파일·추가 변경·빌드 기록을 보완하면서 M1 자원 확보를 진행한다.
 
-**확인한 게시 이력:** [M0 문서 반영 — e46a551](https://github.com/seokjun4321/multicore-computing-project/commit/e46a55178ef056e5cd7d6693a5b7c68ec8796893), [호환성 패치 보존 — 10f75c8](https://github.com/seokjun4321/multicore-computing-project/commit/10f75c861472c8613be89dc4780ff7dd05f51e1e). 이 변경에는 소스·패치 목록, 실험 목록, 환경 점검·소스 다운로드 스크립트도 함께 추가한다.
+**확인한 게시 이력:** [M0 문서 — e46a551](https://github.com/seokjun4321/multicore-computing-project/commit/e46a55178ef056e5cd7d6693a5b7c68ec8796893), [호환성 패치 — 10f75c8](https://github.com/seokjun4321/multicore-computing-project/commit/10f75c861472c8613be89dc4780ff7dd05f51e1e), [소스·실험 기본 파일 — 94d194a](https://github.com/seokjun4321/multicore-computing-project/commit/94d194a3133c9db03933a57d776205388511d52e).
 
 ### 현재 완료한 범위
 
 | 항목 | 확인한 내용 | 상태 |
 | --- | --- | --- |
 | 실행 환경 | WSL2 Ubuntu 24.04.4, x86_64, Python 3.12.3, g++ 13.3.0, SCons 4.5.2 | 확인 완료 |
-| Git 연결·게시 | `main`의 원격 추적, M0 문서와 호환성 패치 push | `10f75c8`까지 반영 확인 |
+| Git 연결·게시 | `main`의 원격 추적, M0 문서·패치·소스/실험 기본 파일 push | `94d194a`까지 반영 확인 |
 | 패치 보존 | HotSpot 체크섬 13개 통과, 두 패치의 역적용 가능 검사 통과, 원본 바이트 보존 속성 설정 | 저장소에 보존 완료 |
 | gem5 | X86 빌드, `--build-info`, Hello 실행과 설정·통계 출력 | 기본 검증 완료 |
 | McPAT | 호환성 수정 진행 후 Penryn 예제의 면적·전력 출력 | 기본 출력 확인 완료 |
@@ -31,7 +31,7 @@
 
 gem5 Hello, McPAT Penryn, HotSpot EV6/gcc는 서로 다른 독립 예제다. 해당 예제의 시간·전력·온도를 하나의 프로젝트 실험 결과로 합쳐 해석하지 않는다. `experiments.json`도 실행 가능한 gem5 구성 파일이 아닌 실험 목록이다.
 
-`/dev/kvm` 존재와 gem5의 KVM 지원 빌드는 확인했다. 현재 접근 권한과 실제 guest 부팅·CPU 전환은 아직 검증하지 않았다. 기존 빌드·기본 예제 검사는 완료로 유지하고, 새 변경이나 오류가 생겼을 때 필요한 범위만 다시 확인한다.
+사용자 WSL에서 `/dev/kvm` 읽기·쓰기, `KVM_API_VERSION=12`, `KVM_CREATE_VM=OK`를 확인했다. 이는 기본 KVM 요청의 성공이며 실제 guest 부팅·CPU 전환은 후속 검증 대상이다. 환경 기록은 `problem1/results/m1-check-0mMg6qr2/environment.json`에 저장됐다. 기존 빌드·기본 예제 검사는 완료로 유지하고, 새 변경이나 오류가 생겼을 때 필요한 범위만 다시 확인한다.
 
 ### 재현할 upstream 기준
 
@@ -80,7 +80,7 @@ HotSpot은 `SUPERLU=0`, `-O3`, `-D_FORTIFY_SOURCE=2`와 `-Werror=unused-result`,
 - [x] M0 문서를 `e46a551`, 호환성 패치를 `10f75c8`로 push하고 동기화 상태를 확인했다.
 - [x] HotSpot 묶음의 체크섬 13개와 두 패치의 `git apply --reverse --check`가 통과했다.
 - [x] 두 패치의 경로·기준 upstream commit·SHA-256을 `problem1/sources.lock.json`에 기록했다.
-- [ ] 실제 external checkout의 HEAD와 위 upstream 기준을 대조한다.
+- [x] 실제 gem5·McPAT·HotSpot checkout HEAD가 위 upstream 기준과 일치함을 확인했다.
 - [ ] 패치 외의 로컬 변경과 Hello 설정을 확인하고, 재현에 필요한 변경을 보존한다.
 - [ ] 세 실행 파일의 SHA-256을 실제 WSL 파일에서 계산해 기록한다.
 - [ ] 세 도구의 검증한 빌드 명령·옵션·컴파일러와 원시 로그 위치를 기록한다.
@@ -112,6 +112,10 @@ sha256sum problem1/external/gem5/build/X86/gem5.opt \
 | --- | --- | --- |
 | M1 | PARSEC 커널·이미지·입력 확보, 버전·SHA-256 기록, 부팅·ROI 지원 확인 | 실제 실행 자원과 네 workload의 `simsmall`·ROI 지원을 확인 |
 | M2 | `blackscholes / simsmall / c1_w4 / worker 1`의 과제용 O3 구성·실행 | 전체 ROI의 실제 config, stats, 실행 로그, simulated time 확보 |
+
+**현재 실행 안내:** [M1 커널·PARSEC 이미지 확보](problem1/docs/M1_RESOURCE_PREPARATION.md). 기본 자원 조회 서비스의 HTTP 410에 대응해 고정한 공식 이전 자원 목록의 배포 파일을 직접 확보하고, 최종 MD5와 SHA-256을 확인하는 스크립트를 추가했다. 자원 확보 완료와 실제 부팅 검증은 별도로 기록한다.
+
+**아키텍처 파라미터 안내 원칙:** 첫 부팅 구성을 포함해 CPU·폭·캐시·메모리·클록 값을 입력하거나 바꾸기 전에 「아키텍처 파라미터 설정 단계」라고 명시한다. 값·단위·선택 이유·고정/변경 여부와 부팅용 임시값/본실험값을 설명한다. 이번 자원 확보 스크립트가 처리하는 값은 다운로드 URL·저장 경로·파일 크기·체크섬이다.
 
 기록된 자원 후보는 `x86-linux-kernel-4.19.83` v1.0.0과 `x86-parsec` v1.0.0이며, 실제 다운로드·부팅·O3 호환성은 확인해야 한다. M2 산출물을 기준으로 gem5 → McPAT XML 변환과 McPAT → HotSpot 전력·floorplan 변환을 구현한다.
 

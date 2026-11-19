@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "kind": "project1-parsec-resource-acquisition",
+  "status": "acquisition_only",
+  "source_catalog": {
+    "repository": "https://github.com/gem5/gem5-resources",
+    "commit": "672d04917020934d452b2e767e97875c34693dee",
+    "url": "https://raw.githubusercontent.com/gem5/gem5-resources/672d04917020934d452b2e767e97875c34693dee/resources.json",
+    "catalog_version": "22.1",
+    "sha256": "470493489a0a5f09d87f5abb251b237590d7461efab37bd6d2511ee8cfdc40ef",
+    "live_copy_checked": "https://resources.gem5.org/resources.json",
+    "live_copy_byte_identical_on": "2026-11-19"
+  },
+  "cache_directory": "external/resources",
+  "resources": [
+    {
+      "role": "disk",
+      "id": "x86-parsec",
+      "url": "https://dist.gem5.org/dist/v22-1/images/x86/ubuntu-18-04/parsec.img.gz",
+      "filename": "parsec.img",
+      "compression": "gzip",
+      "download_size_bytes": 8084838113,
+      "expected_md5": "19131e62c5b10f137948ec5975391477",
+      "catalog_description": "A disk image containing the PARSEC benchmark suite, compiled to X86, built on top of Ubuntu 18.04.",
+      "modern_resource_version": null,
+      "root_partition": "1",
+      "size_bytes": 25769803776,
+      "md5": "19131e62c5b10f137948ec5975391477",
+      "sha256": "581f15b067019245377fa0a03ead430b9ce6cbc9674148aa9fbd5c091e3489b5",
+      "local_path": "external/resources/parsec.img",
+      "verified_at_utc": "2026-11-19T05:32:52.060767+00:00"
+    },
+    {
+      "role": "kernel",
+      "id": "x86-linux-kernel-4.19.83",
+      "url": "https://dist.gem5.org/dist/v22-1/kernels/x86/static/vmlinux-4.19.83",
+      "filename": "vmlinux-4.19.83",
+      "compression": "none",
+      "download_size_bytes": 24487616,
+      "expected_md5": "28228eac2eea81ee3ce36305b7641c18",
+      "catalog_description": "The linux kernel (v4.19.83), compiled to X86.",
+      "modern_resource_version": null,
+      "size_bytes": 24487616,
+      "md5": "28228eac2eea81ee3ce36305b7641c18",
+      "sha256": "f1a296c98297e5b04b621ca0ad0eeddd2a916153613ffd5e5fd629deff5dcfc2",
+      "local_path": "external/resources/vmlinux-4.19.83",
+      "verified_at_utc": "2026-11-19T04:54:10.791338+00:00"
+    }
+  ],
+  "not_verified": [
+    "guest_boot",
+    "PARSEC_version",
+    "requested_workloads_and_simsmall_inputs",
+    "PARSEC_ROI",
+    "O3_measurement"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-19",
+  "purpose": "M1 software-resource acquisition only; no architecture configuration or simulation.",
+  "source_catalog": {
+    "repository": "https://github.com/gem5/gem5-resources",
+    "commit": "672d04917020934d452b2e767e97875c34693dee",
+    "url": "https://raw.githubusercontent.com/gem5/gem5-resources/672d04917020934d452b2e767e97875c34693dee/resources.json",
+    "catalog_version": "22.1",
+    "sha256": "470493489a0a5f09d87f5abb251b237590d7461efab37bd6d2511ee8cfdc40ef",
+    "live_copy_checked": "https://resources.gem5.org/resources.json",
+    "live_copy_byte_identical_on": "2026-11-19"
+  },
+  "selection_note": "The v24.1.0.3 default metadata authentication endpoint returned HTTP 410. These entries come from the pinned official legacy catalog, not verified modern resource_version=1.0.0 records. Catalog release 22.1 is not the gem5 binary version or a demonstrated compatibility result.",
+  "verification_scope": "Payload URLs were checked with HEAD only. Actual download checksums, guest boot, PARSEC suite version, four requested simsmall inputs, ROI support and O3 execution must be verified on the execution host.",
+  "checksum_note": "expected_md5 is the official catalog checksum of the final uncompressed file. SHA-256 is calculated locally after acquisition. download_size_bytes is the HTTPS HEAD size observed on 2026-11-19; the unpacked disk size is unknown.",
+  "resources": [
+    {
+      "role": "kernel",
+      "id": "x86-linux-kernel-4.19.83",
+      "url": "https://dist.gem5.org/dist/v22-1/kernels/x86/static/vmlinux-4.19.83",
+      "filename": "vmlinux-4.19.83",
+      "compression": "none",
+      "download_size_bytes": 24487616,
+      "expected_md5": "28228eac2eea81ee3ce36305b7641c18",
+      "catalog_description": "The linux kernel (v4.19.83), compiled to X86.",
+      "modern_resource_version": null
+    },
+    {
+      "role": "disk",
+      "id": "x86-parsec",
+      "url": "https://dist.gem5.org/dist/v22-1/images/x86/ubuntu-18-04/parsec.img.gz",
+      "filename": "parsec.img",
+      "compression": "gzip",
+      "download_size_bytes": 8084838113,
+      "expected_md5": "19131e62c5b10f137948ec5975391477",
+      "catalog_description": "A disk image containing the PARSEC benchmark suite, compiled to X86, built on top of Ubuntu 18.04.",
+      "modern_resource_version": null,
+      "root_partition": "1"
+    }
+  ]
+}
