@@ -1,0 +1,414 @@
+McPAT (version 1.3 of Feb, 2015) is computing the target processor...
+ 
+Warning: L2cache array structure cannot satisfy latency constraint.
+
+McPAT (version 1.3 of Feb, 2015) results  (current print level is 5)
+*****************************************************************************************
+  Technology 45 nm
+  Interconnect metal projection= conservative interconnect technology projection
+  Core clock Rate(MHz) 3003
+
+*****************************************************************************************
+Processor: 
+  Area = 156.301 mm^2
+  Peak Power = 255.197 W
+  Total Leakage = 20.3156 W
+  Peak Dynamic = 234.881 W
+  Subthreshold Leakage = 19.038 W
+  Gate Leakage = 1.2776 W
+  Runtime Dynamic = 23.0008 W
+
+  Total Cores: 1 cores 
+  Device Type= ITRS high performance device type
+    Area = 93.0816 mm^2
+    Peak Dynamic = 193.791 W
+    Subthreshold Leakage = 11.5863 W
+    Gate Leakage = 0.751394 W
+    Runtime Dynamic = 22.6558 W
+
+  Total L2s: 
+  Device Type= ITRS high performance device type
+    Area = 37.0606 mm^2
+    Peak Dynamic = 8.80593 W
+    Subthreshold Leakage = 5.18469 W
+    Gate Leakage = 0.379471 W
+    Runtime Dynamic = 0.0122453 W
+
+  Total First Level Directory: 
+  Device Type= ITRS high performance device type
+    Area = 2.45284 mm^2
+    Peak Dynamic = 0.612798 W
+    Subthreshold Leakage = 0.628314 W
+    Gate Leakage = 0.0263099 W
+    Runtime Dynamic = 0.00547911 W
+
+  Total NoCs (Network/Bus): 
+  Device Type= ITRS high performance device type
+    Area = 19.8118 mm^2
+    Peak Dynamic = 28.9515 W
+    Subthreshold Leakage = 1.46486 W
+    Gate Leakage = 0.10881 W
+    Runtime Dynamic = 0.0526423 W
+
+  Total MCs: 1 Memory Controllers 
+  Device Type= ITRS high performance device type
+    Area = 3.8945 mm^2
+    Peak Dynamic = 2.72013 W
+    Subthreshold Leakage = 0.173809 W
+    Gate Leakage = 0.0116126 W
+    Runtime Dynamic = 0.274627 W
+
+*****************************************************************************************
+Core:
+      Area = 93.0816 mm^2
+      Peak Dynamic = 193.791 W
+      Subthreshold Leakage = 11.5863 W
+      Gate Leakage = 0.751394 W
+      Runtime Dynamic = 22.6558 W
+
+      Instruction Fetch Unit:
+        Area = 8.3957 mm^2
+        Peak Dynamic = 8.83138 W
+        Subthreshold Leakage = 0.824319 W
+        Gate Leakage = 0.048912 W
+        Runtime Dynamic = 1.66172 W
+
+          Instruction Cache:
+            Area = 3.55385 mm^2
+            Peak Dynamic = 6.09906 W
+            Subthreshold Leakage = 0.319752 W
+            Gate Leakage = 0.0241017 W
+            Runtime Dynamic = 0.54858 W
+
+          Branch Target Buffer:
+            Area = 1.06624 mm^2
+            Peak Dynamic = 0.21074 W
+            Subthreshold Leakage = 0.101819 W
+            Gate Leakage = 0.00374736 W
+            Runtime Dynamic = 0.0246837 W
+
+          Branch Predictor:
+            Area = 0.0101662 mm^2
+            Peak Dynamic = 0.00819555 W
+            Subthreshold Leakage = 0.000834892 W
+            Gate Leakage = 6.15914e-05 W
+            Runtime Dynamic = 0.000459476 W
+
+              Global Predictor:
+                Area = 0.00168325 mm^2
+                Peak Dynamic = 0.000938236 W
+                Subthreshold Leakage = 0.000162091 W
+                Gate Leakage = 1.32437e-05 W
+                Runtime Dynamic = 6.4192e-05 W
+
+              Local Predictor:
+              L1_Local Predictor:
+                Area = 0.00168325 mm^2
+                Peak Dynamic = 0.000938236 W
+                Subthreshold Leakage = 0.000162091 W
+                Gate Leakage = 1.32437e-05 W
+                Runtime Dynamic = 6.4192e-05 W
+
+              L2_Local Predictor:
+                Area = 0.00168325 mm^2
+                Peak Dynamic = 0.000938236 W
+                Subthreshold Leakage = 0.000162091 W
+                Gate Leakage = 1.32437e-05 W
+                Runtime Dynamic = 6.4192e-05 W
+
+              Chooser:
+                Area = 0.00168325 mm^2
+                Peak Dynamic = 0.000938236 W
+                Subthreshold Leakage = 0.000162091 W
+                Gate Leakage = 1.32437e-05 W
+                Runtime Dynamic = 6.4192e-05 W
+
+              RAS:
+                Area = 0.00343315 mm^2
+                Peak Dynamic = 0.00444261 W
+                Subthreshold Leakage = 0.000186528 W
+                Gate Leakage = 8.61641e-06 W
+                Runtime Dynamic = 0.000202708 W
+
+          Instruction Buffer:
+            Area = 0.00716867 mm^2
+            Peak Dynamic = 0.140461 W
+            Subthreshold Leakage = 0.000502888 W
+            Gate Leakage = 2.27951e-05 W
+            Runtime Dynamic = 0.100354 W
+
+          Instruction Decoder:
+            Area = 3.71876 mm^2
+            Peak Dynamic = 2.15517 W
+            Subthreshold Leakage = 0.386154 W
+            Gate Leakage = 0.0185562 W
+            Runtime Dynamic = 0.769891 W
+
+      Renaming Unit:
+        Area = 0.41358 mm^2
+        Peak Dynamic = 5.68599 W
+        Subthreshold Leakage = 0.0203791 W
+        Gate Leakage = 0.00268448 W
+        Runtime Dynamic = 1.18877 W
+
+          Int Front End RAT with 0 internal checkpoints:
+            Area = 0.0882945 mm^2
+            Peak Dynamic = 3.46829 W
+            Subthreshold Leakage = 0.000863482 W
+            Gate Leakage = 4.68793e-05 W
+            Runtime Dynamic = 0.27762 W
+
+          FP Front End RAT with 0 internal checkpoints:
+            Area = 0.0260422 mm^2
+            Peak Dynamic = 1.71187 W
+            Subthreshold Leakage = 0.000399653 W
+            Gate Leakage = 2.33299e-05 W
+            Runtime Dynamic = 0.616656 W
+
+          Free List:
+            Area = 0.164831 mm^2
+            Peak Dynamic = 0.140502 W
+            Subthreshold Leakage = 0.00189888 W
+            Gate Leakage = 8.62636e-05 W
+            Runtime Dynamic = 0.0246863 W
+
+          Int Retire RAT: 
+            Area = 0.0171418 mm^2
+            Peak Dynamic = 0.0215636 W
+            Subthreshold Leakage = 0.000340913 W
+            Gate Leakage = 2.53681e-05 W
+            Runtime Dynamic = 0.00416574 W
+
+          FP Retire RAT:
+            Area = 0.0135596 mm^2
+            Peak Dynamic = 0.0259651 W
+            Subthreshold Leakage = 0.000357769 W
+            Gate Leakage = 1.93396e-05 W
+            Runtime Dynamic = 0.010157 W
+
+          FP Free List:
+            Area = 0.0641928 mm^2
+            Peak Dynamic = 0.100041 W
+            Subthreshold Leakage = 0.0012627 W
+            Gate Leakage = 6.10214e-05 W
+            Runtime Dynamic = 0.0377231 W
+
+      Load Store Unit:
+        Area = 53.6026 mm^2
+        Peak Dynamic = 153.899 W
+        Subthreshold Leakage = 3.92547 W
+        Gate Leakage = 0.267516 W
+        Runtime Dynamic = 11.9656 W
+
+          Data Cache:
+            Area = 46.9943 mm^2
+            Peak Dynamic = 150.065 W
+            Subthreshold Leakage = 3.78583 W
+            Gate Leakage = 0.257286 W
+            Runtime Dynamic = 11.0204 W
+
+          LoadQ:
+            Area = 0.849699 mm^2
+            Peak Dynamic = 1.80816 W
+            Subthreshold Leakage = 0.0621942 W
+            Gate Leakage = 0.00390374 W
+            Runtime Dynamic = 0.242496 W
+
+          StoreQ:
+            Area = 0.849699 mm^2
+            Peak Dynamic = 1.80816 W
+            Subthreshold Leakage = 0.0621942 W
+            Gate Leakage = 0.00390374 W
+            Runtime Dynamic = 0.484992 W
+
+      Memory Management Unit:
+        Area = 0.489825 mm^2
+        Peak Dynamic = 0.623589 W
+        Subthreshold Leakage = 0.0470495 W
+        Runtime Dynamic = 0.274223 W
+
+          Itlb:
+            Area = 0.0371199 mm^2
+            Peak Dynamic = 0.0417437 W
+            Subthreshold Leakage = 0.00407304 W
+            Gate Leakage = 0.00023604 W
+            Runtime Dynamic = 0.00762625 W
+
+          Dtlb:
+            Area = 0.413188 mm^2
+            Peak Dynamic = 0.364088 W
+            Subthreshold Leakage = 0.0277208 W
+            Gate Leakage = 0.00169437 W
+            Runtime Dynamic = 0.0488396 W
+
+      Execution Unit:
+        Area = 26.0798 mm^2
+        Peak Dynamic = 24.751 W
+        Subthreshold Leakage = 5.24354 W
+        Runtime Dynamic = 7.56545 W
+
+          Register Files:
+            Area = 1.29873 mm^2
+            Peak Dynamic = 2.75642 W
+            Subthreshold Leakage = 0.0260724 W
+            Gate Leakage = 0.00115688 W
+            Runtime Dynamic = 0.475853 W
+
+              Integer RF:
+                Area = 0.649364 mm^2
+                Peak Dynamic = 1.81725 W
+                Subthreshold Leakage = 0.0130362 W
+                Gate Leakage = 0.000578438 W
+                Runtime Dynamic = 0.150379 W
+
+              Floating Point RF:
+                Area = 0.649364 mm^2
+                Peak Dynamic = 0.93917 W
+                Subthreshold Leakage = 0.0130362 W
+                Gate Leakage = 0.000578438 W
+                Runtime Dynamic = 0.325474 W
+
+          Instruction Scheduler:
+            Area = 0.435918 mm^2
+            Peak Dynamic = 1.04036 W
+            Subthreshold Leakage = 0.0214908 W
+            Gate Leakage = 0.00123156 W
+            Runtime Dynamic = 0.847548 W
+
+              Instruction Window:
+                Area = 0.0535314 mm^2
+                Peak Dynamic = 0.184274 W
+                Subthreshold Leakage = 0.00305051 W
+                Gate Leakage = 0.000208227 W
+                Runtime Dynamic = 0.090676 W
+
+              FP Instruction Window:
+                Area = 0.1839 mm^2
+                Peak Dynamic = 0.466448 W
+                Subthreshold Leakage = 0.0120747 W
+                Gate Leakage = 0.0007753 W
+                Runtime Dynamic = 0.274847 W
+
+              ROB:
+                Area = 0.198487 mm^2
+                Peak Dynamic = 0.389636 W
+                Subthreshold Leakage = 0.00636564 W
+                Gate Leakage = 0.00024803 W
+                Runtime Dynamic = 0.482026 W
+
+          Integer ALUs (Count: 6 ):
+            Area = 0.47087 mm^2
+            Peak Dynamic = 1.81555 W
+            Subthreshold Leakage = 0.350396 W
+            Gate Leakage = 0.0221076 W
+            Runtime Dynamic = 0.365948 W
+
+          Floating Point Units (FPUs) (Count: 10 ):
+            Area = 23.2925 mm^2
+            Peak Dynamic = 8.93697 W
+            Subthreshold Leakage = 4.33325 W
+            Gate Leakage = 0.273398 W
+            Runtime Dynamic = 1.33715 W
+
+          Complex ALUs (Mul/Div) (Count: 2 ):
+            Area = 0.47087 mm^2
+            Peak Dynamic = 1.3042 W
+            Subthreshold Leakage = 0.350396 W
+            Gate Leakage = 0.0221076 W
+            Runtime Dynamic = 0.14078 W
+
+          Results Broadcast Bus:
+            Area Overhead = 0.0714291 mm^2
+            Peak Dynamic = 8.67975 W
+            Subthreshold Leakage = 0.146675 W
+            Gate Leakage = 0.0092542 W
+            Runtime Dynamic = 4.18042 W
+
+*****************************************************************************************
+L2
+      Area = 37.0606 mm^2
+      Peak Dynamic = 8.80593 W
+      Subthreshold Leakage = 5.18469 W
+      Gate Leakage = 0.379471 W
+      Runtime Dynamic = 0.0122453 W
+
+*****************************************************************************************
+First Level Directory
+      Area = 2.45284 mm^2
+      Peak Dynamic = 0.612798 W
+      Subthreshold Leakage = 0.628314 W
+      Gate Leakage = 0.0263099 W
+      Runtime Dynamic = 0.00547911 W
+
+*****************************************************************************************
+Memory Controller:
+      Area = 3.8945 mm^2
+      Peak Dynamic = 2.72013 W
+      Subthreshold Leakage = 0.173809 W
+      Gate Leakage = 0.0116126 W
+      Runtime Dynamic = 0.274627 W
+
+      Front End Engine:
+        Area = 0.288737 mm^2
+        Peak Dynamic = 0.313333 W
+        Subthreshold Leakage = 0.0262328 W
+        Gate Leakage = 0.00230154 W
+        Runtime Dynamic = 0.0314853 W
+
+      Transaction Engine:
+        Area = 1.19319 mm^2
+        Peak Dynamic = 0.395474 W
+        Subthreshold Leakage = 0.0488347 W
+        Gate Leakage = 0.00308113 W
+        Runtime Dynamic = 0.0399136 W
+
+      PHY:
+        Area = 2.41257 mm^2
+        Peak Dynamic = 2.01133 W
+        Subthreshold Leakage = 0.0987418 W
+        Gate Leakage = 0.00622993 W
+        Runtime Dynamic = 0.203228 W
+
+*****************************************************************************************
+NOC
+      Area = 19.8118 mm^2
+      Peak Dynamic = 28.9515 W
+      Subthreshold Leakage = 1.46486 W
+      Gate Leakage = 0.10881 W
+      Runtime Dynamic = 0.0526423 W
+
+      Router: 
+        Area = 3.54299 mm^2
+        Peak Dynamic = 4.06546 W
+        Subthreshold Leakage = 0.234679 W
+        Gate Leakage = 0.0180841 W
+        Runtime Dynamic = 0.0343993 W
+
+            Virtual Channel Buffer:
+              Area = 2.68541 mm^2
+              Peak Dynamic = 2.91113 W
+              Subthreshold Leakage = 0.0773899 W
+              Gate Leakage = 0.00456194 W
+              Runtime Dynamic = 0.0246321 W
+
+            Crossbar:
+              Area = 0.118299 mm^2
+              Peak Dynamic = 1.12726 W
+              Subthreshold Leakage = 0.15728 W
+              Gate Leakage = 0.0135216 W
+              Runtime Dynamic = 0.00953818 W
+
+            Arbiter:
+              Peak Dynamic = 0.0270715 W
+              Subthreshold Leakage = 8.4755e-06 W
+              Gate Leakage = 5.57551e-07 W
+              Runtime Dynamic = 0.000229061 W
+
+      Per Router Links: 
+        Area = 0.419362 mm^2
+        Peak Dynamic = 1.72483 W
+        Subthreshold Leakage = 0.0582942 W
+        Gate Leakage = 0.00367797 W
+        Runtime Dynamic = 0.018243 W
+
+*****************************************************************************************

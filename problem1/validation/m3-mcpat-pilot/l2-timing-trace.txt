@@ -1,0 +1,155 @@
+ARRAY_TRACE_BEGIN name=icache cache_sz=32768 line_sz=64 assoc=8 banks=1 out_w=512 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=0 is_cache=1 pure_ram=0 pure_cam=0 tag_w=41
+ARRAY_TRACE_END name=icache
+ARRAY_TRACE_BEGIN name=icacheMissBuffer cache_sz=1152 line_sz=72 assoc=0 banks=1 out_w=576 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=icacheMissBuffer
+ARRAY_TRACE_BEGIN name=icacheFillBuffer cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=512 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=icacheFillBuffer
+ARRAY_TRACE_BEGIN name=icacheprefetchBuffer cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=512 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=icacheprefetchBuffer
+ARRAY_TRACE_BEGIN name=InstBuffer cache_sz=256 line_sz=16 assoc=1 banks=1 out_w=128 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=0 is_cache=0 pure_ram=1 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=InstBuffer
+ARRAY_TRACE_BEGIN name=Branch Target Buffer cache_sz=32768 line_sz=8 assoc=1 banks=1 out_w=64 rw_ports=1 rd_ports=1 wr_ports=1 search_ports=0 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=Branch Target Buffer
+ARRAY_TRACE_BEGIN name=Global Predictor cache_sz=64 line_sz=1 assoc=1 banks=1 out_w=8 rw_ports=0 rd_ports=1 wr_ports=1 search_ports=0 is_cache=0 pure_ram=1 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=Global Predictor
+ARRAY_TRACE_BEGIN name=L1 local Predictor cache_sz=64 line_sz=1 assoc=1 banks=1 out_w=8 rw_ports=0 rd_ports=1 wr_ports=1 search_ports=0 is_cache=0 pure_ram=1 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L1 local Predictor
+ARRAY_TRACE_BEGIN name=L2 local Predictor cache_sz=64 line_sz=1 assoc=1 banks=1 out_w=8 rw_ports=0 rd_ports=1 wr_ports=1 search_ports=0 is_cache=0 pure_ram=1 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2 local Predictor
+ARRAY_TRACE_BEGIN name=Predictor Chooser cache_sz=64 line_sz=1 assoc=1 banks=1 out_w=8 rw_ports=0 rd_ports=1 wr_ports=1 search_ports=0 is_cache=0 pure_ram=1 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=Predictor Chooser
+ARRAY_TRACE_BEGIN name=RAS cache_sz=96 line_sz=6 assoc=1 banks=1 out_w=48 rw_ports=0 rd_ports=1 wr_ports=1 search_ports=0 is_cache=0 pure_ram=1 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=RAS
+ARRAY_TRACE_BEGIN name=dcache cache_sz=32768 line_sz=64 assoc=8 banks=1 out_w=512 rw_ports=4 rd_ports=0 wr_ports=0 search_ports=0 is_cache=1 pure_ram=0 pure_cam=0 tag_w=41
+ARRAY_TRACE_END name=dcache
+ARRAY_TRACE_BEGIN name=dcacheMissBuffer cache_sz=1152 line_sz=72 assoc=0 banks=1 out_w=576 rw_ports=4 rd_ports=0 wr_ports=0 search_ports=4 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=dcacheMissBuffer
+ARRAY_TRACE_BEGIN name=dcacheFillBuffer cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=512 rw_ports=4 rd_ports=0 wr_ports=0 search_ports=4 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=dcacheFillBuffer
+ARRAY_TRACE_BEGIN name=dcacheprefetchBuffer cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=512 rw_ports=4 rd_ports=0 wr_ports=0 search_ports=4 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=dcacheprefetchBuffer
+ARRAY_TRACE_BEGIN name=dcacheWBB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=512 rw_ports=4 rd_ports=0 wr_ports=0 search_ports=4 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=dcacheWBB
+ARRAY_TRACE_BEGIN name=Load(Store)Queue cache_sz=256 line_sz=8 assoc=0 banks=1 out_w=64 rw_ports=0 rd_ports=4 wr_ports=4 search_ports=4 is_cache=1 pure_ram=0 pure_cam=0 tag_w=69
+ARRAY_TRACE_END name=Load(Store)Queue
+ARRAY_TRACE_BEGIN name=LoadQueue cache_sz=256 line_sz=8 assoc=0 banks=1 out_w=64 rw_ports=0 rd_ports=4 wr_ports=4 search_ports=4 is_cache=1 pure_ram=0 pure_cam=0 tag_w=69
+ARRAY_TRACE_END name=LoadQueue
+ARRAY_TRACE_BEGIN name=ITLB cache_sz=320 line_sz=5 assoc=0 banks=1 out_w=40 rw_ports=0 rd_ports=1 wr_ports=1 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=41
+ARRAY_TRACE_END name=ITLB
+ARRAY_TRACE_BEGIN name=DTLB cache_sz=320 line_sz=5 assoc=0 banks=1 out_w=40 rw_ports=0 rd_ports=4 wr_ports=4 search_ports=4 is_cache=1 pure_ram=0 pure_cam=0 tag_w=41
+ARRAY_TRACE_END name=DTLB
+ARRAY_TRACE_BEGIN name=Integer Register File cache_sz=2048 line_sz=8 assoc=1 banks=1 out_w=64 rw_ports=1 rd_ports=8 wr_ports=4 search_ports=0 is_cache=0 pure_ram=1 pure_cam=0 tag_w=64
+ARRAY_TRACE_END name=Integer Register File
+ARRAY_TRACE_BEGIN name=Floating point Register File cache_sz=2048 line_sz=8 assoc=1 banks=1 out_w=64 rw_ports=1 rd_ports=8 wr_ports=4 search_ports=0 is_cache=0 pure_ram=1 pure_cam=0 tag_w=64
+ARRAY_TRACE_END name=Floating point Register File
+ARRAY_TRACE_BEGIN name=InstIssueQueue cache_sz=64 line_sz=2 assoc=0 banks=1 out_w=16 rw_ports=0 rd_ports=4 wr_ports=4 search_ports=4 is_cache=1 pure_ram=0 pure_cam=0 tag_w=8
+ARRAY_TRACE_END name=InstIssueQueue
+ARRAY_TRACE_BEGIN name=FPIssueQueue cache_sz=160 line_sz=5 assoc=0 banks=1 out_w=40 rw_ports=0 rd_ports=4 wr_ports=4 search_ports=4 is_cache=1 pure_ram=0 pure_cam=0 tag_w=16
+ARRAY_TRACE_END name=FPIssueQueue
+ARRAY_TRACE_BEGIN name=ReorderBuffer cache_sz=1728 line_sz=9 assoc=1 banks=1 out_w=72 rw_ports=0 rd_ports=4 wr_ports=4 search_ports=0 is_cache=0 pure_ram=1 pure_cam=0 tag_w=16
+ARRAY_TRACE_END name=ReorderBuffer
+ARRAY_TRACE_BEGIN name=Int FrontRAT cache_sz=64 line_sz=1 assoc=1 banks=1 out_w=8 rw_ports=1 rd_ports=16 wr_ports=8 search_ports=0 is_cache=0 pure_ram=1 pure_cam=0 tag_w=64
+ARRAY_TRACE_END name=Int FrontRAT
+ARRAY_TRACE_BEGIN name=FP FrontRAT cache_sz=64 line_sz=1 assoc=1 banks=1 out_w=8 rw_ports=1 rd_ports=8 wr_ports=4 search_ports=0 is_cache=0 pure_ram=1 pure_cam=0 tag_w=64
+ARRAY_TRACE_END name=FP FrontRAT
+ARRAY_TRACE_BEGIN name=Int RetireRAT cache_sz=76 line_sz=1 assoc=1 banks=1 out_w=8 rw_ports=0 rd_ports=4 wr_ports=4 search_ports=0 is_cache=0 pure_ram=1 pure_cam=0 tag_w=64
+ARRAY_TRACE_END name=Int RetireRAT
+ARRAY_TRACE_BEGIN name=FP RetireRAT cache_sz=96 line_sz=1 assoc=1 banks=1 out_w=8 rw_ports=0 rd_ports=4 wr_ports=4 search_ports=0 is_cache=0 pure_ram=1 pure_cam=0 tag_w=64
+ARRAY_TRACE_END name=FP RetireRAT
+ARRAY_TRACE_BEGIN name=Int Free List cache_sz=256 line_sz=1 assoc=1 banks=1 out_w=8 rw_ports=1 rd_ports=8 wr_ports=11 search_ports=0 is_cache=0 pure_ram=1 pure_cam=0 tag_w=64
+ARRAY_TRACE_END name=Int Free List
+ARRAY_TRACE_BEGIN name=FP Free List cache_sz=256 line_sz=1 assoc=1 banks=1 out_w=8 rw_ports=1 rd_ports=4 wr_ports=7 search_ports=0 is_cache=0 pure_ram=1 pure_cam=0 tag_w=64
+ARRAY_TRACE_END name=FP Free List
+ARRAY_TRACE_BEGIN name=L2cache cache_sz=2097152 line_sz=64 assoc=16 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=0 is_cache=1 pure_ram=0 pure_cam=0 tag_w=36
+ARRAY_TRACE_END name=L2cache
+ARRAY_TRACE_BEGIN name=L2cache cache_sz=2097152 line_sz=64 assoc=16 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=0 is_cache=1 pure_ram=0 pure_cam=0 tag_w=36
+ARRAY_TRACE_END name=L2cache
+ARRAY_TRACE_BEGIN name=L2cache cache_sz=2097152 line_sz=64 assoc=16 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=0 is_cache=1 pure_ram=0 pure_cam=0 tag_w=36
+ARRAY_TRACE_END name=L2cache
+ARRAY_TRACE_BEGIN name=L2cache cache_sz=2097152 line_sz=64 assoc=16 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=0 is_cache=1 pure_ram=0 pure_cam=0 tag_w=36
+ARRAY_TRACE_END name=L2cache
+ARRAY_TRACE_BEGIN name=L2cache cache_sz=2097152 line_sz=64 assoc=16 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=0 is_cache=1 pure_ram=0 pure_cam=0 tag_w=36
+ARRAY_TRACE_END name=L2cache
+ARRAY_TRACE_BEGIN name=L2cache cache_sz=2097152 line_sz=64 assoc=16 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=0 is_cache=1 pure_ram=0 pure_cam=0 tag_w=36
+ARRAY_TRACE_END name=L2cache
+ARRAY_TRACE_BEGIN name=L2cache cache_sz=2097152 line_sz=64 assoc=16 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=0 is_cache=1 pure_ram=0 pure_cam=0 tag_w=36
+ARRAY_TRACE_END name=L2cache
+ARRAY_TRACE_BEGIN name=L2cache cache_sz=2097152 line_sz=64 assoc=16 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=0 is_cache=1 pure_ram=0 pure_cam=0 tag_w=36
+ARRAY_TRACE_END name=L2cache
+ARRAY_TRACE_BEGIN name=L2cache cache_sz=2097152 line_sz=64 assoc=16 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=0 is_cache=1 pure_ram=0 pure_cam=0 tag_w=36
+ARRAY_TRACE_END name=L2cache
+ARRAY_TIMING_FINAL name=L2cache access_time_s=3.2375139106810949e-09 cycle_time_s=1.5287275804018194e-10 target_latency_s=3.3300033300033298e-10 target_throughput_s=3.3300033300033298e-10
+ARRAY_TRACE_BEGIN name=L2MissB cache_sz=256 line_sz=16 assoc=0 banks=1 out_w=64 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2MissB
+ARRAY_TRACE_BEGIN name=L2FillB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2FillB
+ARRAY_TRACE_BEGIN name=L2FillB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2FillB
+ARRAY_TRACE_BEGIN name=L2FillB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2FillB
+ARRAY_TRACE_BEGIN name=L2FillB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2FillB
+ARRAY_TRACE_BEGIN name=L2FillB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2FillB
+ARRAY_TRACE_BEGIN name=L2FillB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2FillB
+ARRAY_TRACE_BEGIN name=L2FillB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2FillB
+ARRAY_TRACE_BEGIN name=L2FillB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2FillB
+ARRAY_TRACE_BEGIN name=L2FillB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2FillB
+ARRAY_TRACE_BEGIN name=L2PrefetchB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2PrefetchB
+ARRAY_TRACE_BEGIN name=L2PrefetchB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2PrefetchB
+ARRAY_TRACE_BEGIN name=L2PrefetchB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2PrefetchB
+ARRAY_TRACE_BEGIN name=L2PrefetchB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2PrefetchB
+ARRAY_TRACE_BEGIN name=L2PrefetchB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2PrefetchB
+ARRAY_TRACE_BEGIN name=L2PrefetchB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2PrefetchB
+ARRAY_TRACE_BEGIN name=L2PrefetchB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2PrefetchB
+ARRAY_TRACE_BEGIN name=L2PrefetchB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2PrefetchB
+ARRAY_TRACE_BEGIN name=L2PrefetchB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2PrefetchB
+ARRAY_TRACE_BEGIN name=L2WBB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2WBB
+ARRAY_TRACE_BEGIN name=L2WBB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2WBB
+ARRAY_TRACE_BEGIN name=L2WBB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2WBB
+ARRAY_TRACE_BEGIN name=L2WBB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2WBB
+ARRAY_TRACE_BEGIN name=L2WBB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2WBB
+ARRAY_TRACE_BEGIN name=L2WBB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2WBB
+ARRAY_TRACE_BEGIN name=L2WBB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2WBB
+ARRAY_TRACE_BEGIN name=L2WBB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2WBB
+ARRAY_TRACE_BEGIN name=L2WBB cache_sz=1024 line_sz=64 assoc=0 banks=1 out_w=256 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=L2WBB
+ARRAY_TRACE_BEGIN name=First Level Directorycache cache_sz=262144 line_sz=8 assoc=16 banks=1 out_w=32 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=0 is_cache=1 pure_ram=0 pure_cam=0 tag_w=39
+ARRAY_TRACE_END name=First Level Directorycache
+ARRAY_TRACE_BEGIN name=First Level DirectoryMissB cache_sz=144 line_sz=9 assoc=0 banks=1 out_w=36 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=First Level DirectoryMissB
+ARRAY_TRACE_BEGIN name=First Level DirectoryFillB cache_sz=128 line_sz=8 assoc=0 banks=1 out_w=32 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=First Level DirectoryFillB
+ARRAY_TRACE_BEGIN name=First Level DirectoryPrefetchB cache_sz=128 line_sz=8 assoc=0 banks=1 out_w=32 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=First Level DirectoryPrefetchB
+ARRAY_TRACE_BEGIN name=First Level DirectoryWBB cache_sz=128 line_sz=8 assoc=0 banks=1 out_w=32 rw_ports=1 rd_ports=0 wr_ports=0 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=53
+ARRAY_TRACE_END name=First Level DirectoryWBB
+ARRAY_TRACE_BEGIN name=MC ReorderBuffer cache_sz=768 line_sz=8 assoc=0 banks=1 out_w=64 rw_ports=0 rd_ports=1 wr_ports=1 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=69
+ARRAY_TRACE_END name=MC ReorderBuffer
+ARRAY_TRACE_BEGIN name=MC ReorderBuffer cache_sz=768 line_sz=8 assoc=0 banks=1 out_w=64 rw_ports=0 rd_ports=1 wr_ports=1 search_ports=1 is_cache=1 pure_ram=0 pure_cam=0 tag_w=69
+ARRAY_TRACE_END name=MC ReorderBuffer
+ARRAY_TRACE_BEGIN name=MC ReadBuffer cache_sz=576 line_sz=9 assoc=1 banks=1 out_w=72 rw_ports=0 rd_ports=1 wr_ports=1 search_ports=0 is_cache=0 pure_ram=1 pure_cam=0 tag_w=69
+ARRAY_TRACE_END name=MC ReadBuffer
+ARRAY_TRACE_BEGIN name=MC writeBuffer cache_sz=576 line_sz=9 assoc=1 banks=1 out_w=72 rw_ports=0 rd_ports=1 wr_ports=1 search_ports=0 is_cache=0 pure_ram=1 pure_cam=0 tag_w=69
+ARRAY_TRACE_END name=MC writeBuffer

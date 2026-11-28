@@ -1,0 +1,10 @@
+diff --git a/src/mem/ruby/network/simple/Switch.cc b/src/mem/ruby/network/simple/Switch.cc
+--- a/src/mem/ruby/network/simple/Switch.cc
++++ b/src/mem/ruby/network/simple/Switch.cc
+@@ -172,5 +172,6 @@
+ void
+ Switch::resetStats()
+ {
++    BasicRouter::resetStats();
+     perfectSwitch.clearStats();
+ }

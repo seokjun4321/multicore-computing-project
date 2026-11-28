@@ -1,0 +1,26 @@
+{
+  "status": "DIAGNOSTIC_ONLY",
+  "exit_code": 0,
+  "model_input_changed": false,
+  "verified_source_changed": false,
+  "input_xml": "/workspace/scratch/92834c5e1455/tmp/m3-mcpat-pilot-validation-v2/input.xml",
+  "input_sha256": "28cdbeb9320b463e5b98fb02fa52380ce3687151ac2982b972e609eb92d35b51",
+  "diagnostic_binary": "/workspace/scratch/92834c5e1455/tmp/mcpat-m3-l2-timing-trace/mcpat",
+  "diagnostic_binary_sha256": "203722e01338814cfc5939519fd4cefcb2174df86787256314f6bec313bbd5dc",
+  "diagnostic_stdout_sha256": "43966276389ae6d89cc6a8bfbfa24de167e890cdf356fc14bf84a38150f8016c",
+  "verified_stdout_sha256": "43966276389ae6d89cc6a8bfbfa24de167e890cdf356fc14bf84a38150f8016c",
+  "native_selected_L2_access_time_s": 3.237513910681095e-09,
+  "native_selected_L2_cycle_time_s": 1.5287275804018194e-10,
+  "requested_latency_s": 3.33000333000333e-10,
+  "access_in_xml_clock_cycles": 9.722254273775329,
+  "ceil_access_cycles_for_selected_organization": 10,
+  "limit": "Ten cycles describes the selected organization only; not a global lower bound or permission to change gem5/controller parameters.",
+  "configured_gem5_L2": {
+    "l2_request_latency": 2,
+    "l2_response_latency": 2,
+    "to_l1_latency": 1,
+    "dataAccessLatency": 1,
+    "tagAccessLatency": 1,
+    "resourceStalls": false
+  }
+}

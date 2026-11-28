@@ -1,0 +1,928 @@
+{
+  "schema_version": 1,
+  "kind": "cpu_mapping_audit_not_mcpat_input",
+  "status": "extraction_viable_complete_xml_blocked_pending_explicit_policy",
+  "generated_power_or_xml": false,
+  "evidence_directory": "problem1/results/m2-blackscholes-c1w4-zr663fqw",
+  "source_pins": {
+    "gem5": "b9da2bfe1e21f6efa2730edd4e80e58c5d965458",
+    "mcpat": "74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c"
+  },
+  "evidence_sha256": {
+    "config.json": "6d351ec9b44b1f59b62df7795c964261d7c74c56366b77a16d37833cfd99de69",
+    "roi_stats.txt": "edf2ab0bfb4f823ddb346d0f4bcc34ac1641b3848346c062b05c1bdc49b6606f",
+    "m2_summary.json": "e44aab88e27c154cbfdbb960e66e35f606077012b580877c16de6abd84645f8f"
+  },
+  "cpu": {
+    "path": "board.processor.switch.core",
+    "type": "BaseO3CPU",
+    "note": "config switched_out=true is the pre-switch snapshot; runtime M2 evidence confirms O3 execution. Never count boot KVM CPU as an additional simulated experiment core."
+  },
+  "exact_time": {
+    "simTicks": 29798173998,
+    "simFreq": 1000000000000,
+    "clock_period_ticks": 333,
+    "elapsed_cycles": 89484006,
+    "roi_seconds": "14899086999/500000000000",
+    "roi_seconds_decimal": "0.029798173998",
+    "effective_frequency_hz": "1000000000000/333"
+  },
+  "crosschecks": {
+    "issued_opclass_sum_equals_instsIssued": true,
+    "committed_opclass_sum_equals_numOps": true,
+    "numCycles_plus_quiesce_equals_elapsed": true,
+    "int_fp_flags_are_not_disjoint": true
+  },
+  "mappings": [
+    {
+      "mcpat_field": "number_hardware_threads",
+      "status": "direct",
+      "observed_or_derived_value": 1,
+      "source": [
+        "config.json:board.processor.switch.core.numThreads"
+      ],
+      "note": "Logical configuration; surrounding McPAT physical implementation still needs explicit model choices."
+    },
+    {
+      "mcpat_field": "fetch_width",
+      "status": "direct",
+      "observed_or_derived_value": 4,
+      "source": [
+        "config.json:board.processor.switch.core.fetchWidth"
+      ],
+      "note": "Logical configuration; surrounding McPAT physical implementation still needs explicit model choices."
+    },
+    {
+      "mcpat_field": "decode_width",
+      "status": "direct",
+      "observed_or_derived_value": 8,
+      "source": [
+        "config.json:board.processor.switch.core.decodeWidth"
+      ],
+      "note": "Logical configuration; surrounding McPAT physical implementation still needs explicit model choices."
+    },
+    {
+      "mcpat_field": "issue_width",
+      "status": "direct",
+      "observed_or_derived_value": 4,
+      "source": [
+        "config.json:board.processor.switch.core.issueWidth"
+      ],
+      "note": "Logical configuration; surrounding McPAT physical implementation still needs explicit model choices."
+    },
+    {
+      "mcpat_field": "commit_width",
+      "status": "direct",
+      "observed_or_derived_value": 4,
+      "source": [
+        "config.json:board.processor.switch.core.commitWidth"
+      ],
+      "note": "Logical configuration; surrounding McPAT physical implementation still needs explicit model choices."
+    },
+    {
+      "mcpat_field": "ROB_size",
+      "status": "direct",
+      "observed_or_derived_value": 192,
+      "source": [
+        "config.json:board.processor.switch.core.numROBEntries"
+      ],
+      "note": "Logical configuration; surrounding McPAT physical implementation still needs explicit model choices."
+    },
+    {
+      "mcpat_field": "phy_Regs_IRF_size",
+      "status": "direct",
+      "observed_or_derived_value": 256,
+      "source": [
+        "config.json:board.processor.switch.core.numPhysIntRegs"
+      ],
+      "note": "Logical configuration; surrounding McPAT physical implementation still needs explicit model choices."
+    },
+    {
+      "mcpat_field": "phy_Regs_FRF_size",
+      "status": "direct",
+      "observed_or_derived_value": 256,
+      "source": [
+        "config.json:board.processor.switch.core.numPhysFloatRegs"
+      ],
+      "note": "Logical configuration; surrounding McPAT physical implementation still needs explicit model choices."
+    },
+    {
+      "mcpat_field": "load_buffer_size",
+      "status": "direct",
+      "observed_or_derived_value": 32,
+      "source": [
+        "config.json:board.processor.switch.core.LQEntries"
+      ],
+      "note": "Logical configuration; surrounding McPAT physical implementation still needs explicit model choices."
+    },
+    {
+      "mcpat_field": "store_buffer_size",
+      "status": "direct",
+      "observed_or_derived_value": 32,
+      "source": [
+        "config.json:board.processor.switch.core.SQEntries"
+      ],
+      "note": "Logical configuration; surrounding McPAT physical implementation still needs explicit model choices."
+    },
+    {
+      "mcpat_field": "system.total_cycles and core.total_cycles",
+      "status": "derived",
+      "observed_or_derived_value": 89484006,
+      "source": [
+        "simTicks",
+        "config.json:board.clk_domain.clock[0]"
+      ],
+      "mcpat_consumer": "core.cc:4415-4418",
+      "note": "Exact ROI elapsed cycles. numCycles alone excludes observed quiescence; do not use the rounded simSeconds text."
+    },
+    {
+      "mcpat_field": "core.clock_rate and system.target_core_clockrate",
+      "status": "proxy_requires_policy",
+      "observed_or_derived_value": {
+        "effective_mhz_numerator": 1000000000000,
+        "effective_mhz_denominator": 333000000,
+        "nominal_profile_ghz": 3
+      },
+      "source": [
+        "simFreq",
+        "config.json:board.clk_domain.clock[0]"
+      ],
+      "mcpat_consumer": "XML_Parse.cc:145; XML_Parse.h:155; core.cc:4415-4418",
+      "note": "Parser uses integer MHz. 3003 MHz gives about 1 ppm timing difference; 3000 MHz does not reproduce the effective 333-tick clock. No rounding choice is selected here."
+    },
+    {
+      "mcpat_field": "busy_cycles / idle_cycles / pipeline_duty_cycle",
+      "status": "proxy_requires_policy",
+      "observed_or_derived_value": {
+        "elapsed_cycles": 89484006,
+        "numCycles": 89386673,
+        "idleCycles": 149482,
+        "quiesceCycles": 97333,
+        "active_cycle_proxy": 89237191
+      },
+      "source": [
+        "board.processor.switch.core.numCycles",
+        "board.processor.switch.core.idleCycles",
+        "board.processor.switch.core.quiesceCycles"
+      ],
+      "mcpat_consumer": "core.cc:4326-4329; runtime pipeline terms in Core::computeEnergy",
+      "note": "Active/elapsed can be an explicitly declared activity proxy; it is not measured clock gating. The sample also defines pipeline duty using IPC/peak IPC, which is a different policy. Busy/idle counters are parsed but not used as an automatic runtime gating model."
+    },
+    {
+      "mcpat_field": "total_instructions",
+      "status": "proxy_requires_policy",
+      "observed_or_derived_value": {
+        "fetched_macro": 138494478,
+        "decoded_uops": 255732402,
+        "committed_macro": 136086959,
+        "committed_uops": 251362582
+      },
+      "source": [
+        "board.processor.switch.core.fetchStats0.numInsts",
+        "board.processor.switch.core.decode.decodedInsts",
+        "board.processor.switch.core.commitStats0.numInsts",
+        "board.processor.switch.core.commitStats0.numOps"
+      ],
+      "mcpat_consumer": "core.cc:2158-2170; ProcessorDescriptionFiles/Xeon.xml:126",
+      "note": "McPAT sample specifies fused micro-ops for x86; gem5 uops are not demonstrated identical. This field drives both IB and decoder activity, so a counter-scope convention is required; committed macro count is not an exact IFU activity count."
+    },
+    {
+      "mcpat_field": "int_instructions / fp_instructions / committed_int_instructions / committed_fp_instructions",
+      "status": "not_consumed_in_selected_ooo",
+      "observed_or_derived_value": {
+        "numIntInsts": 126635491,
+        "numFpInsts": 165090427,
+        "sum": 291725918,
+        "committed_uops": 251362582
+      },
+      "source": [
+        "board.processor.switch.core.commitStats0.numIntInsts",
+        "board.processor.switch.core.commitStats0.numFpInsts"
+      ],
+      "mcpat_consumer": "core.cc:2581 and 3008 are Inorder branches; committed-class expressions around 2535 are commented",
+      "note": "Flags are counted by independent if statements at gem5 commit.cc:1389-1395. They are not disjoint. Store as observations; do not force an exclusive partition. Exclusive committed opclass bins are available but classify uops, not macro instructions."
+    },
+    {
+      "mcpat_field": "committed_instructions",
+      "status": "not_consumed_in_selected_ooo",
+      "observed_or_derived_value": 251362582,
+      "source": [
+        "board.processor.switch.core.commitStats0.numOps"
+      ],
+      "mcpat_consumer": "XML_Parse.cc parses field; no active energy consumer found in selected OOO path",
+      "note": "Useful provenance/reporting value only; selecting a fused-uop approximation still requires declared scope."
+    },
+    {
+      "mcpat_field": "ROB_reads",
+      "status": "direct",
+      "observed_or_derived_value": 293614753,
+      "source": [
+        "board.processor.switch.core.rob.reads"
+      ],
+      "mcpat_consumer": "core.cc:2992-2993",
+      "note": "gem5 ROB reads include head-ready polling; writes include insert/retire/squash. Exact exported logical counter, not one access per committed instruction."
+    },
+    {
+      "mcpat_field": "ROB_writes",
+      "status": "direct",
+      "observed_or_derived_value": 509367089,
+      "source": [
+        "board.processor.switch.core.rob.writes"
+      ],
+      "mcpat_consumer": "core.cc:2992-2993",
+      "note": "gem5 ROB reads include head-ready polling; writes include insert/retire/squash. Exact exported logical counter, not one access per committed instruction."
+    },
+    {
+      "mcpat_field": "inst_window_reads",
+      "status": "direct",
+      "observed_or_derived_value": 263978545,
+      "source": [
+        "board.processor.switch.core.intInstQueueReads"
+      ],
+      "mcpat_consumer": "core.cc:2980-2986",
+      "note": "Measured int/FP-class IQ accesses. gem5 has one unified 64-entry IQ; McPAT OOO creates separate int and FP arrays, so capacities require a declared approximation before these accesses can drive an XML."
+    },
+    {
+      "mcpat_field": "inst_window_writes",
+      "status": "direct",
+      "observed_or_derived_value": 89028241,
+      "source": [
+        "board.processor.switch.core.intInstQueueWrites"
+      ],
+      "mcpat_consumer": "core.cc:2980-2986",
+      "note": "Measured int/FP-class IQ accesses. gem5 has one unified 64-entry IQ; McPAT OOO creates separate int and FP arrays, so capacities require a declared approximation before these accesses can drive an XML."
+    },
+    {
+      "mcpat_field": "inst_window_wakeup_accesses",
+      "status": "direct",
+      "observed_or_derived_value": 87214506,
+      "source": [
+        "board.processor.switch.core.intInstQueueWakeupAccesses"
+      ],
+      "mcpat_consumer": "core.cc:2980-2986",
+      "note": "Measured int/FP-class IQ accesses. gem5 has one unified 64-entry IQ; McPAT OOO creates separate int and FP arrays, so capacities require a declared approximation before these accesses can drive an XML."
+    },
+    {
+      "mcpat_field": "fp_inst_window_reads",
+      "status": "direct",
+      "observed_or_derived_value": 334466167,
+      "source": [
+        "board.processor.switch.core.fpInstQueueReads"
+      ],
+      "mcpat_consumer": "core.cc:2980-2986",
+      "note": "Measured int/FP-class IQ accesses. gem5 has one unified 64-entry IQ; McPAT OOO creates separate int and FP arrays, so capacities require a declared approximation before these accesses can drive an XML."
+    },
+    {
+      "mcpat_field": "fp_inst_window_writes",
+      "status": "direct",
+      "observed_or_derived_value": 168533665,
+      "source": [
+        "board.processor.switch.core.fpInstQueueWrites"
+      ],
+      "mcpat_consumer": "core.cc:2980-2986",
+      "note": "Measured int/FP-class IQ accesses. gem5 has one unified 64-entry IQ; McPAT OOO creates separate int and FP arrays, so capacities require a declared approximation before these accesses can drive an XML."
+    },
+    {
+      "mcpat_field": "fp_inst_window_wakeup_accesses",
+      "status": "direct",
+      "observed_or_derived_value": 166012742,
+      "source": [
+        "board.processor.switch.core.fpInstQueueWakeupAccesses"
+      ],
+      "mcpat_consumer": "core.cc:2980-2986",
+      "note": "Measured int/FP-class IQ accesses. gem5 has one unified 64-entry IQ; McPAT OOO creates separate int and FP arrays, so capacities require a declared approximation before these accesses can drive an XML."
+    },
+    {
+      "mcpat_field": "rename_reads",
+      "status": "direct",
+      "observed_or_derived_value": 114260674,
+      "source": [
+        "board.processor.switch.core.rename.intLookups"
+      ],
+      "mcpat_consumer": "core.cc:2494-2527",
+      "note": "Source-operand map lookups by register class, including speculative work; mapping of physical rename storage remains a model decision."
+    },
+    {
+      "mcpat_field": "fp_rename_reads",
+      "status": "direct",
+      "observed_or_derived_value": 257872487,
+      "source": [
+        "board.processor.switch.core.rename.fpLookups"
+      ],
+      "mcpat_consumer": "core.cc:2494-2527",
+      "note": "Source-operand map lookups by register class, including speculative work; mapping of physical rename storage remains a model decision."
+    },
+    {
+      "mcpat_field": "rename_writes",
+      "status": "missing",
+      "source": [
+        "board.processor.switch.core.rename.renamedOperands",
+        "board.processor.switch.core.rename.committedMaps",
+        "board.processor.switch.core.rename.undoneMaps"
+      ],
+      "mcpat_consumer": "core.cc:2494-2527: RAT/RRAT/free-list activity",
+      "note": "Only aggregate destination-renaming counts exist; no int/FP split. RF writes or instruction counts are different events. Requires new instrumentation or an explicitly accepted proxy; not zero."
+    },
+    {
+      "mcpat_field": "fp_rename_writes",
+      "status": "missing",
+      "source": [
+        "board.processor.switch.core.rename.renamedOperands",
+        "board.processor.switch.core.rename.committedMaps",
+        "board.processor.switch.core.rename.undoneMaps"
+      ],
+      "mcpat_consumer": "core.cc:2494-2527: RAT/RRAT/free-list activity",
+      "note": "Only aggregate destination-renaming counts exist; no int/FP split. RF writes or instruction counts are different events. Requires new instrumentation or an explicitly accepted proxy; not zero."
+    },
+    {
+      "mcpat_field": "int_regfile_reads",
+      "status": "direct",
+      "observed_or_derived_value": 114024777,
+      "source": [
+        "board.processor.switch.core.executeStats0.numIntRegReads"
+      ],
+      "mcpat_consumer": "core.cc:3598-3603",
+      "note": "Direct physical-register-class read/write counter. Separate CC and misc register accesses are not included in native McPAT IRF/FRF coverage."
+    },
+    {
+      "mcpat_field": "int_regfile_writes",
+      "status": "direct",
+      "observed_or_derived_value": 74693449,
+      "source": [
+        "board.processor.switch.core.executeStats0.numIntRegWrites"
+      ],
+      "mcpat_consumer": "core.cc:3598-3603",
+      "note": "Direct physical-register-class read/write counter. Separate CC and misc register accesses are not included in native McPAT IRF/FRF coverage."
+    },
+    {
+      "mcpat_field": "float_regfile_reads",
+      "status": "direct",
+      "observed_or_derived_value": 256092563,
+      "source": [
+        "board.processor.switch.core.executeStats0.numFpRegReads"
+      ],
+      "mcpat_consumer": "core.cc:3598-3603",
+      "note": "Direct physical-register-class read/write counter. Separate CC and misc register accesses are not included in native McPAT IRF/FRF coverage."
+    },
+    {
+      "mcpat_field": "float_regfile_writes",
+      "status": "direct",
+      "observed_or_derived_value": 155164019,
+      "source": [
+        "board.processor.switch.core.executeStats0.numFpRegWrites"
+      ],
+      "mcpat_consumer": "core.cc:3598-3603",
+      "note": "Direct physical-register-class read/write counter. Separate CC and misc register accesses are not included in native McPAT IRF/FRF coverage."
+    },
+    {
+      "mcpat_field": "branch_instructions",
+      "status": "proxy_requires_policy",
+      "observed_or_derived_value": {
+        "conditional_table_lookups": 5015323,
+        "all_BTB_lookups": 10383489,
+        "committed_control": 10086540
+      },
+      "source": [
+        "board.processor.switch.core.branchPred.condPredicted",
+        "board.processor.switch.core.branchPred.BTBLookups",
+        "board.processor.switch.core.commitStats0.committedControl::IsControl"
+      ],
+      "mcpat_consumer": "core.cc:1952-1969",
+      "note": "McPAT uses this as all four predictor table read counts. Tournament lookup reads all tables on conditional prediction (gem5 tournament.cc:162-174), so condPredicted is a supported candidate; it is not an architectural branch count. Writes remain the native McPAT heuristic mispredictions + 0.1*branches."
+    },
+    {
+      "mcpat_field": "branch_mispredictions",
+      "status": "proxy_requires_policy",
+      "observed_or_derived_value": {
+        "condIncorrect_includes_all_branch_types": 149612,
+        "corrected_DirectCond": 145849,
+        "commit_stage_branchMispredicts": 146537
+      },
+      "source": [
+        "board.processor.switch.core.branchPred.condIncorrect",
+        "board.processor.switch.core.branchPred.corrected_0::DirectCond",
+        "board.processor.switch.core.commit.branchMispredicts"
+      ],
+      "mcpat_consumer": "core.cc:1955",
+      "note": "condIncorrect increments at every corrective squash (gem5 bpred_unit.cc:466), not only conditional errors. McPAT already approximates predictor writes; choose a compatible scope, not a misleading name match."
+    },
+    {
+      "mcpat_field": "BTB.read_accesses",
+      "status": "direct",
+      "observed_or_derived_value": 10383489,
+      "source": [
+        "board.processor.switch.core.branchPred.BTBLookups"
+      ],
+      "mcpat_consumer": "core.cc:2163-2164",
+      "note": "Observed logical accesses; this is not a calibrated transistor-level activity measurement."
+    },
+    {
+      "mcpat_field": "BTB.write_accesses",
+      "status": "direct",
+      "observed_or_derived_value": 77941,
+      "source": [
+        "board.processor.switch.core.branchPred.BTBUpdates"
+      ],
+      "mcpat_consumer": "core.cc:2163-2164",
+      "note": "Observed logical accesses; this is not a calibrated transistor-level activity measurement."
+    },
+    {
+      "mcpat_field": "function_calls",
+      "status": "proxy_requires_policy",
+      "observed_or_derived_value": {
+        "committed_calls": 1646498,
+        "RAS_pushes": 1749214,
+        "RAS_pops": 1748757
+      },
+      "source": [
+        "board.processor.switch.core.commit.functionCalls",
+        "board.processor.switch.core.branchPred.ras.pushes",
+        "board.processor.switch.core.branchPred.ras.pops"
+      ],
+      "mcpat_consumer": "core.cc:1972-1973",
+      "note": "One McPAT number drives BOTH RAS reads and writes. Actual speculative pushes and pops differ; no exact one-field representation. Do not average or substitute without a stated policy."
+    },
+    {
+      "mcpat_field": "load_instructions",
+      "status": "proxy_requires_policy",
+      "observed_or_derived_value": {
+        "committed": 38445854,
+        "executed": 39687502,
+        "issued_opclass_sum": 39748792
+      },
+      "source": [
+        "board.processor.switch.core.commitStats0.numLoadInsts",
+        "board.processor.switch.core.executeStats0.numLoadInsts",
+        "board.processor.switch.core.statIssuedInstType_0::MemRead",
+        "board.processor.switch.core.statIssuedInstType_0::FloatMemRead"
+      ],
+      "mcpat_consumer": "core.cc:3277-3284",
+      "note": "McPAT derives LSQ/load-buffer accesses from load+store counts rather than consuming actual per-structure access counters. Scope and retry treatment must be explicit."
+    },
+    {
+      "mcpat_field": "store_instructions",
+      "status": "proxy_requires_policy",
+      "observed_or_derived_value": {
+        "committed": 8235892,
+        "executed": 8315141,
+        "issued_opclass_sum": 8368924
+      },
+      "source": [
+        "board.processor.switch.core.commitStats0.numStoreInsts",
+        "board.processor.switch.core.executeStats0.numStoreInsts",
+        "board.processor.switch.core.statIssuedInstType_0::MemWrite",
+        "board.processor.switch.core.statIssuedInstType_0::FloatMemWrite"
+      ],
+      "mcpat_consumer": "core.cc:3277-3284",
+      "note": "McPAT derives LSQ/load-buffer accesses from load+store counts rather than consuming actual per-structure access counters. Scope and retry treatment must be explicit."
+    },
+    {
+      "mcpat_field": "ialu_accesses / mul_accesses / fpu_accesses",
+      "status": "proxy_requires_policy",
+      "observed_or_derived_value": {
+        "IntAlu_only": 90927859,
+        "IntMult_plus_IntDiv": 3669,
+        "FloatAdd_plus_FloatCvt": 23174789,
+        "gem5_intAluAccesses": 87319066,
+        "gem5_fpAluAccesses": 167209410,
+        "gem5_vecAluAccesses": 0
+      },
+      "source": [
+        "board.processor.switch.core.statIssuedInstType_0::*"
+      ],
+      "mcpat_consumer": "logic.cc:617-639",
+      "note": "Successful issued opclass histogram is preferred evidence. intAluAccesses/fpAluAccesses are classification/request counters that also include memory-related work; they are not exclusive actual ALU/FPU operations. Four shared SIMD units and nonzero SIMD opclasses need an explicit collapse/energy weighting policy; vecAluAccesses=0 does not imply SIMD absent."
+    },
+    {
+      "mcpat_field": "cdb_alu_accesses",
+      "status": "missing",
+      "source": [
+        "board.processor.switch.core.iew.writebackCount",
+        "board.processor.switch.core.iew.producerInst",
+        "board.processor.switch.core.iew.consumerInst"
+      ],
+      "mcpat_consumer": "core.cc:3767-3782",
+      "note": "No ALU/MUL/FPU-class result-broadcast counter. Total writeback, producer/consumer wakeup counts and issued ops are not interchangeable. Requires instrumentation or declared approximation."
+    },
+    {
+      "mcpat_field": "cdb_mul_accesses",
+      "status": "missing",
+      "source": [
+        "board.processor.switch.core.iew.writebackCount",
+        "board.processor.switch.core.iew.producerInst",
+        "board.processor.switch.core.iew.consumerInst"
+      ],
+      "mcpat_consumer": "core.cc:3767-3782",
+      "note": "No ALU/MUL/FPU-class result-broadcast counter. Total writeback, producer/consumer wakeup counts and issued ops are not interchangeable. Requires instrumentation or declared approximation."
+    },
+    {
+      "mcpat_field": "cdb_fpu_accesses",
+      "status": "missing",
+      "source": [
+        "board.processor.switch.core.iew.writebackCount",
+        "board.processor.switch.core.iew.producerInst",
+        "board.processor.switch.core.iew.consumerInst"
+      ],
+      "mcpat_consumer": "core.cc:3767-3782",
+      "note": "No ALU/MUL/FPU-class result-broadcast counter. Total writeback, producer/consumer wakeup counts and issued ops are not interchangeable. Requires instrumentation or declared approximation."
+    },
+    {
+      "mcpat_field": "instruction_window_size / fp_instruction_window_size",
+      "status": "proxy_requires_policy",
+      "observed_or_derived_value": {
+        "unified_gem5_IQ_entries": 64
+      },
+      "source": [
+        "config.json:board.processor.switch.core.numIQEntries"
+      ],
+      "mcpat_consumer": "core.cc:518-614",
+      "note": "OOO McPAT unconditionally instantiates separate integer and FP queues. Copying 64 into each would represent two 64-entry queues; splitting capacity is an explicit modeling approximation, not the actual gem5 topology."
+    },
+    {
+      "mcpat_field": "ALU_per_core / MUL_per_core / FPU_per_core",
+      "status": "proxy_requires_policy",
+      "observed_or_derived_value": {
+        "int_alu_units": 6,
+        "shared_int_mult_div_units": 2,
+        "scalar_float_simple_units": 4,
+        "scalar_float_complex_units": 2,
+        "shared_SIMD_units": 4,
+        "memory_units": 4,
+        "IprAccess_units": 1
+      },
+      "source": [
+        "config.json:board.processor.switch.core.fuPool.FUList"
+      ],
+      "mcpat_consumer": "logic.cc:FunctionalUnit model; core.cc FU construction",
+      "note": "McPAT has only ALU/MUL/FPU abstractions, while actual FU groups share many operation classes and have differing latencies. Logical counts 6 and 2 are directly observed; any complete FU mapping including SIMD requires a coverage and energy weighting policy."
+    },
+    {
+      "mcpat_field": "instruction_buffer_size",
+      "status": "proxy_requires_policy",
+      "observed_or_derived_value": {
+        "fetchQueueSize_entries": 32,
+        "fetchBufferSize_bytes": 64
+      },
+      "source": [
+        "config.json:board.processor.switch.core.fetchQueueSize",
+        "config.json:board.processor.switch.core.fetchBufferSize"
+      ],
+      "mcpat_consumer": "core.cc:193-200",
+      "note": "McPAT array size multiplies instruction_buffer_size by instruction_length*peak_issue_width. Directly using 32 gem5 queue entries may imply 32 bundles, not 32 instructions; representation must be explicit. Do not confuse 64-byte fetch buffer with entry count."
+    },
+    {
+      "mcpat_field": "instruction_length / opcode_width / micro_opcode_width",
+      "status": "missing",
+      "mcpat_consumer": "core.cc:193-200, 4307-4311 and 4414",
+      "note": "No modeled fixed x86 instruction encoding/storage width in config. XML instruction_length affects IFU directly, but coredynp.instruction_length is overwritten to 32, so OOO IQ representation does not fully follow that XML field. Values from Xeon sample are assumptions, not evidence."
+    },
+    {
+      "mcpat_field": "decoded_stream_buffer_size",
+      "status": "not_consumed_in_selected_ooo",
+      "mcpat_consumer": "Parsed in XML_Parse.cc; no active core.cc reference found",
+      "note": "Do not invent a gem5 decoded-uop-cache capacity or confuse fetchQueueSize with this unused input."
+    },
+    {
+      "mcpat_field": "memory_ports",
+      "status": "missing",
+      "observed_or_derived_value": {
+        "cacheLoadPorts": 200,
+        "cacheStorePorts": 200,
+        "shared_memory_FUs": 4
+      },
+      "source": [
+        "config.json:board.processor.switch.core.cacheLoadPorts",
+        "config.json:board.processor.switch.core.cacheStorePorts",
+        "config.json:board.processor.switch.core.fuPool.FUList"
+      ],
+      "note": "gem5 200 limits are request caps, not a 200-port physical SRAM. Four memory FUs also do not fully specify cache port circuit design. Need explicit physical port assumption."
+    },
+    {
+      "mcpat_field": "predictor.local_predictor_entries",
+      "status": "direct",
+      "observed_or_derived_value": 2048,
+      "source": [
+        "config.json:board.processor.switch.core.branchPred.localPredictorSize"
+      ],
+      "note": "Logical table dimensions; native McPAT table/access approximation still applies."
+    },
+    {
+      "mcpat_field": "predictor.global_predictor_entries",
+      "status": "direct",
+      "observed_or_derived_value": 8192,
+      "source": [
+        "config.json:board.processor.switch.core.branchPred.globalPredictorSize"
+      ],
+      "note": "Logical table dimensions; native McPAT table/access approximation still applies."
+    },
+    {
+      "mcpat_field": "predictor.global_predictor_bits",
+      "status": "direct",
+      "observed_or_derived_value": 2,
+      "source": [
+        "config.json:board.processor.switch.core.branchPred.globalCtrBits"
+      ],
+      "note": "Logical table dimensions; native McPAT table/access approximation still applies."
+    },
+    {
+      "mcpat_field": "predictor.chooser_predictor_entries",
+      "status": "direct",
+      "observed_or_derived_value": 8192,
+      "source": [
+        "config.json:board.processor.switch.core.branchPred.choicePredictorSize"
+      ],
+      "note": "Logical table dimensions; native McPAT table/access approximation still applies."
+    },
+    {
+      "mcpat_field": "predictor.chooser_predictor_bits",
+      "status": "direct",
+      "observed_or_derived_value": 2,
+      "source": [
+        "config.json:board.processor.switch.core.branchPred.choiceCtrBits"
+      ],
+      "note": "Logical table dimensions; native McPAT table/access approximation still applies."
+    },
+    {
+      "mcpat_field": "predictor.local_predictor_size",
+      "status": "derived",
+      "observed_or_derived_value": [
+        11,
+        2
+      ],
+      "source": [
+        "config.json:board.processor.switch.core.branchPred.localPredictorSize",
+        "config.json:board.processor.switch.core.branchPred.localCtrBits"
+      ],
+      "mcpat_consumer": "gem5 tournament.cc:59; McPAT core.cc BranchPredictor constructor",
+      "note": "History bits=ceilLog2(localPredictorSize). The two local gem5 tables happen both to have 2048 entries in this run; native McPAT table modeling is still approximate."
+    },
+    {
+      "mcpat_field": "RAS_size",
+      "status": "direct",
+      "observed_or_derived_value": 16,
+      "source": [
+        "config.json:board.processor.switch.core.branchPred.ras.numEntries"
+      ],
+      "note": "Logical stack capacity; unequal speculative pushes/pops cannot be represented exactly by McPAT single function_calls activity field."
+    }
+  ],
+  "issued_opclass_histogram": {
+    "No_OpClass": 2104,
+    "IntAlu": 90927859,
+    "IntMult": 1534,
+    "IntDiv": 2135,
+    "FloatAdd": 23174442,
+    "FloatCmp": 0,
+    "FloatCvt": 347,
+    "FloatMult": 0,
+    "FloatMultAcc": 0,
+    "FloatDiv": 0,
+    "FloatMisc": 0,
+    "FloatSqrt": 0,
+    "SimdAdd": 298,
+    "SimdAddAcc": 0,
+    "SimdAlu": 29319608,
+    "SimdCmp": 0,
+    "SimdCvt": 638,
+    "SimdMisc": 4834026,
+    "SimdMult": 0,
+    "SimdMultAcc": 0,
+    "SimdMatMultAcc": 0,
+    "SimdShift": 230,
+    "SimdShiftAcc": 0,
+    "SimdDiv": 0,
+    "SimdSqrt": 0,
+    "SimdFloatAdd": 16251767,
+    "SimdFloatAlu": 0,
+    "SimdFloatCmp": 0,
+    "SimdFloatCvt": 16014000,
+    "SimdFloatDiv": 1638469,
+    "SimdFloatMisc": 0,
+    "SimdFloatMult": 23835802,
+    "SimdFloatMultAcc": 0,
+    "SimdFloatMatMultAcc": 0,
+    "SimdFloatSqrt": 409605,
+    "SimdReduceAdd": 0,
+    "SimdReduceAlu": 0,
+    "SimdReduceCmp": 0,
+    "SimdFloatReduceAdd": 0,
+    "SimdFloatReduceCmp": 0,
+    "SimdAes": 0,
+    "SimdAesMix": 0,
+    "SimdSha1Hash": 0,
+    "SimdSha1Hash2": 0,
+    "SimdSha256Hash": 0,
+    "SimdSha256Hash2": 0,
+    "SimdShaSigma2": 0,
+    "SimdShaSigma3": 0,
+    "SimdPredAlu": 0,
+    "Matrix": 0,
+    "MatrixMov": 0,
+    "MatrixOP": 0,
+    "MemRead": 7944330,
+    "MemWrite": 3243865,
+    "FloatMemRead": 31804462,
+    "FloatMemWrite": 5125059,
+    "IprAccess": 0,
+    "InstPrefetch": 0,
+    "SimdUnitStrideLoad": 0,
+    "SimdUnitStrideStore": 0,
+    "SimdUnitStrideMaskLoad": 0,
+    "SimdUnitStrideMaskStore": 0,
+    "SimdStridedLoad": 0,
+    "SimdStridedStore": 0,
+    "SimdIndexedLoad": 0,
+    "SimdIndexedStore": 0,
+    "SimdWholeRegisterLoad": 0,
+    "SimdWholeRegisterStore": 0,
+    "SimdUnitStrideFaultOnlyFirstLoad": 0,
+    "SimdUnitStrideSegmentedLoad": 0,
+    "SimdUnitStrideSegmentedStore": 0,
+    "SimdExt": 0,
+    "SimdFloatExt": 0,
+    "SimdConfig": 0
+  },
+  "committed_opclass_histogram": {
+    "No_OpClass": 826,
+    "IntAlu": 89941961,
+    "IntMult": 1491,
+    "IntDiv": 1969,
+    "FloatAdd": 22912346,
+    "FloatCmp": 0,
+    "FloatCvt": 320,
+    "FloatMult": 0,
+    "FloatMultAcc": 0,
+    "FloatDiv": 0,
+    "FloatMisc": 0,
+    "FloatSqrt": 0,
+    "SimdAdd": 260,
+    "SimdAddAcc": 0,
+    "SimdAlu": 29058351,
+    "SimdCmp": 0,
+    "SimdCvt": 520,
+    "SimdMisc": 4769874,
+    "SimdMult": 0,
+    "SimdMultAcc": 0,
+    "SimdMatMultAcc": 0,
+    "SimdShift": 118,
+    "SimdShiftAcc": 0,
+    "SimdDiv": 0,
+    "SimdSqrt": 0,
+    "SimdFloatAdd": 16247200,
+    "SimdFloatAlu": 0,
+    "SimdFloatCmp": 0,
+    "SimdFloatCvt": 15985600,
+    "SimdFloatDiv": 1638400,
+    "SimdFloatMisc": 0,
+    "SimdFloatMult": 23712000,
+    "SimdFloatMultAcc": 0,
+    "SimdFloatMatMultAcc": 0,
+    "SimdFloatSqrt": 409600,
+    "SimdReduceAdd": 0,
+    "SimdReduceAlu": 0,
+    "SimdReduceCmp": 0,
+    "SimdFloatReduceAdd": 0,
+    "SimdFloatReduceCmp": 0,
+    "SimdAes": 0,
+    "SimdAesMix": 0,
+    "SimdSha1Hash": 0,
+    "SimdSha1Hash2": 0,
+    "SimdSha256Hash": 0,
+    "SimdSha256Hash2": 0,
+    "SimdShaSigma2": 0,
+    "SimdShaSigma3": 0,
+    "SimdPredAlu": 0,
+    "Matrix": 0,
+    "MatrixMov": 0,
+    "MatrixOP": 0,
+    "MemRead": 7866016,
+    "MemWrite": 3200128,
+    "FloatMemRead": 30579838,
+    "FloatMemWrite": 5035764,
+    "IprAccess": 0,
+    "InstPrefetch": 0,
+    "SimdUnitStrideLoad": 0,
+    "SimdUnitStrideStore": 0,
+    "SimdUnitStrideMaskLoad": 0,
+    "SimdUnitStrideMaskStore": 0,
+    "SimdStridedLoad": 0,
+    "SimdStridedStore": 0,
+    "SimdIndexedLoad": 0,
+    "SimdIndexedStore": 0,
+    "SimdWholeRegisterLoad": 0,
+    "SimdWholeRegisterStore": 0,
+    "SimdUnitStrideFaultOnlyFirstLoad": 0,
+    "SimdUnitStrideSegmentedLoad": 0,
+    "SimdUnitStrideSegmentedStore": 0,
+    "SimdExt": 0,
+    "SimdFloatExt": 0,
+    "SimdConfig": 0
+  },
+  "unrepresented_nonzero_activity": {
+    "executeStats0.numCCRegReads": 30585929,
+    "executeStats0.numCCRegWrites": 28612531,
+    "executeStats0.numMiscRegReads": 90908515,
+    "executeStats0.numMiscRegWrites": 2299,
+    "branchPred.indirectLookups": 1707529
+  },
+  "missing_runtime_inputs": [
+    "rename_writes by int destination class",
+    "fp_rename_writes by FP destination class",
+    "cdb_alu_accesses",
+    "cdb_mul_accesses",
+    "cdb_fpu_accesses"
+  ],
+  "required_explicit_model_decisions": [
+    {
+      "id": "technology",
+      "needed": [
+        "process node",
+        "device type",
+        "interconnect projection/type",
+        "temperature",
+        "voltage policy",
+        "long-channel/leakage/power-gating policy"
+      ],
+      "evidence": "config voltage_domain=1.0 V is a simulator default, not a selected/calibrated physical process. No technology node or operating temperature in the performance run."
+    },
+    {
+      "id": "time_and_scope",
+      "needed": [
+        "integer-MHz clock representation",
+        "elapsed ROI duration including quiesce",
+        "x86 fused-uop approximation",
+        "IFU/LSU/predictor counter scope"
+      ],
+      "evidence": "Exact ticks and logical counters exist; McPAT semantics do not always match them one to one."
+    },
+    {
+      "id": "physical_pipeline",
+      "needed": [
+        "pipeline_depth integer/FP",
+        "pipelines_per_core",
+        "peak_issue_width",
+        "fp_issue_width",
+        "prediction_width",
+        "instruction encoding/operand widths",
+        "number_instruction_fetch_ports"
+      ],
+      "evidence": "Stage transit delays and logical widths in gem5 do not determine all physical pipeline/storage ports."
+    },
+    {
+      "id": "register_rename",
+      "needed": [
+        "architectural IRF/FRF storage scope including x86 internal micro-registers",
+        "RAM/CAM rename_scheme",
+        "checkpoint_depth",
+        "CC/misc register coverage",
+        "int/FP rename-write split policy"
+      ],
+      "evidence": "Physical int/FP capacities and RF read/write counters exist. Destination rename writes are aggregate; CC and misc activities are separately nonzero."
+    },
+    {
+      "id": "scheduler_fu",
+      "needed": [
+        "unified IQ approximation in split McPAT windows",
+        "shared SIMD FU mapping and data-width/energy weighting",
+        "FU-specific CDB activity policy",
+        "memory_ports/LSU physical representation"
+      ],
+      "evidence": "Current McPAT cannot express the actual gem5 shared topology exactly. All decisions must be documented without altering M2 architecture silently."
+    },
+    {
+      "id": "predictor_and_coverage",
+      "needed": [
+        "separate indirect predictor energy/area coverage",
+        "RAS unequal read/write approximation",
+        "BTB physical geometry/ports",
+        "native BPT update heuristic acceptance"
+      ],
+      "evidence": "Native McPAT does not directly model the actual separate indirect predictor; one function_calls count feeds both RAS directions."
+    },
+    {
+      "id": "duty_factors",
+      "needed": [
+        "runtime pipeline duty definition",
+        "peak/TDP per-component activity factors"
+      ],
+      "evidence": "Active-cycle ratio is a proxy, not automatic hardware gating; copying sample duty factors silently would add assumptions."
+    }
+  ],
+  "fail_closed_rules": [
+    "Do not emit a complete McPAT XML until every consumed input is direct/derived or has a named accepted approximation.",
+    "Do not omit unresolved XML fields: the pinned parser initializes many missing values to 1.",
+    "Do not classify an absent counter as zero.",
+    "Do not sum duplicate commit histogram aliases or numIntInsts+numFpInsts as an exclusive partition.",
+    "Do not derive physical ports from gem5 200-request caps.",
+    "Do not mix KVM boot/post-ROI counters into the selected O3 ROI.",
+    "Current audit does not prove a numerical golden benchmark result, full ISA fidelity, or physical power calibration."
+  ],
+  "classification_source_details": {
+    "independent_flags": "gem5/src/cpu/static_inst.hh:156-157",
+    "integer_operand_flag": "gem5/src/arch/x86/isa/operands.isa:63",
+    "floating_operand_flag": "gem5/src/arch/x86/isa/operands.isa:88",
+    "integer_address_operands": "gem5/src/arch/x86/isa/operands.isa:143-144",
+    "independent_commit_increments": "gem5/src/cpu/o3/commit.cc:1389-1395",
+    "xmm_split_into_float_slots": "gem5/src/arch/x86/regs/float.hh:75-109"
+  }
+}

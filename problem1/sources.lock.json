@@ -1,6 +1,6 @@
 {
   "recorded_on": "2026-11-04",
-  "status": "Pinned upstream sources and published compatibility patches. Individual WSL build/example evidence is recorded; current checkout/binary fingerprints and integrated PARSEC/O3 compatibility remain to be verified.",
+  "status": "Pinned upstream sources and compatibility patches. M1 and first M2 O3 performance evidence verified; SimpleNetwork reset fix prepared, corrected build/runtime not yet verified. Power/thermal mapping remains pending.",
   "repositories": [
     {
       "name": "gem5",
@@ -85,6 +85,16 @@
         "sha256": "bb7b718d3e104db78c403696f98b4c111a89a8d5b6903a876ecfb450fdb6e1d3",
         "user_wsl_verification": "All 13 listed payload files passed sha256sum -c on 2026-11-19."
       }
+    },
+    {
+      "repository": "gem5",
+      "base_commit": "b9da2bfe1e21f6efa2730edd4e80e58c5d965458",
+      "path": "patches/gem5-simple-network-stats-reset.patch",
+      "sha256": "3ac8f4425167796b8e29680e020c19e98c7b7f6c59edc817021acc27e83468c3",
+      "purpose": "Call BasicRouter::resetStats from SimpleNetwork Switch to reset child statistics at ROI start. No architecture parameter change.",
+      "source_sha256_before": "d330d0c029c9fff526ac2c94be8a543cac29e8fd72af780fbba5725acf03cd6c",
+      "source_sha256_after": "40beeecaf0c10fe38e2d881a3a8916084f2bfbacf9d6495c7d475c5999d2accd",
+      "verification": "Pinned-source blob, apply/reverse/byte roundtrip checked; corrected WSL build and runtime probe pending."
     }
   ]
 }

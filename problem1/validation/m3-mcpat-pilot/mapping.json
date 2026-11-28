@@ -1,0 +1,1372 @@
+{
+  "schema_version": 1,
+  "timebase": {
+    "roi_seconds": "0.029799544293",
+    "xml_clock_mhz": 3003,
+    "total_cycles": "89488031.511879000000",
+    "cycle_scale": "0.9999990000000000000000000000",
+    "actual_elapsed_cycles": 89488121,
+    "actual_clock_period_ticks": 333,
+    "actual_tick_frequency_hz": 1000000000000,
+    "note": "Analytical XML cycles are not measured gem5 cycles. Event counts are never frequency-scaled."
+  },
+  "cpu": [
+    {
+      "field": "vdd",
+      "value": 1.0,
+      "classification": "declared_representation",
+      "sources": {
+        "policy.native_params.vdd": 1.0
+      },
+      "reason": "Fixed supported CPU representation; see policy assumptions.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "power_gating_vcc",
+      "value": -1,
+      "classification": "declared_representation",
+      "sources": {
+        "policy.native_params.power_gating_vcc": -1
+      },
+      "reason": "Fixed supported CPU representation; see policy assumptions.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "opt_local",
+      "value": 0,
+      "classification": "declared_representation",
+      "sources": {
+        "policy.native_params.opt_local": 0
+      },
+      "reason": "Fixed supported CPU representation; see policy assumptions.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "instruction_length",
+      "value": 32,
+      "classification": "declared_representation",
+      "sources": {
+        "policy.native_params.instruction_length": 32
+      },
+      "reason": "Fixed supported CPU representation; see policy assumptions.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "opcode_width",
+      "value": 16,
+      "classification": "declared_representation",
+      "sources": {
+        "policy.native_params.opcode_width": 16
+      },
+      "reason": "Fixed supported CPU representation; see policy assumptions.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "x86",
+      "value": 1,
+      "classification": "declared_representation",
+      "sources": {
+        "policy.native_params.x86": 1
+      },
+      "reason": "Fixed supported CPU representation; see policy assumptions.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "micro_opcode_width",
+      "value": 8,
+      "classification": "declared_representation",
+      "sources": {
+        "policy.native_params.micro_opcode_width": 8
+      },
+      "reason": "Fixed supported CPU representation; see policy assumptions.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "machine_type",
+      "value": 0,
+      "classification": "declared_representation",
+      "sources": {
+        "policy.native_params.machine_type": 0
+      },
+      "reason": "Fixed supported CPU representation; see policy assumptions.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "number_instruction_fetch_ports",
+      "value": 1,
+      "classification": "declared_representation",
+      "sources": {
+        "policy.native_params.number_instruction_fetch_ports": 1
+      },
+      "reason": "Fixed supported CPU representation; see policy assumptions.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "prediction_width",
+      "value": 1,
+      "classification": "declared_representation",
+      "sources": {
+        "policy.native_params.prediction_width": 1
+      },
+      "reason": "Fixed supported CPU representation; see policy assumptions.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "pipelines_per_core",
+      "value": "1,1",
+      "classification": "declared_representation",
+      "sources": {
+        "policy.native_params.pipelines_per_core": "1,1"
+      },
+      "reason": "Fixed supported CPU representation; see policy assumptions.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "pipeline_depth",
+      "value": "12,12",
+      "classification": "declared_representation",
+      "sources": {
+        "policy.native_params.pipeline_depth": "12,12"
+      },
+      "reason": "Fixed supported CPU representation; see policy assumptions.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "instruction_window_scheme",
+      "value": 0,
+      "classification": "declared_representation",
+      "sources": {
+        "policy.native_params.instruction_window_scheme": 0
+      },
+      "reason": "Fixed supported CPU representation; see policy assumptions.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "instruction_window_size",
+      "value": 32,
+      "classification": "declared_representation",
+      "sources": {
+        "policy.native_params.instruction_window_size": 32
+      },
+      "reason": "Fixed supported CPU representation; see policy assumptions.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "fp_instruction_window_size",
+      "value": 32,
+      "classification": "declared_representation",
+      "sources": {
+        "policy.native_params.fp_instruction_window_size": 32
+      },
+      "reason": "Fixed supported CPU representation; see policy assumptions.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "archi_Regs_IRF_size",
+      "value": 38,
+      "classification": "declared_representation",
+      "sources": {
+        "policy.native_params.archi_Regs_IRF_size": 38
+      },
+      "reason": "Fixed supported CPU representation; see policy assumptions.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "archi_Regs_FRF_size",
+      "value": 48,
+      "classification": "declared_representation",
+      "sources": {
+        "policy.native_params.archi_Regs_FRF_size": 48
+      },
+      "reason": "Fixed supported CPU representation; see policy assumptions.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "rename_scheme",
+      "value": 0,
+      "classification": "declared_representation",
+      "sources": {
+        "policy.native_params.rename_scheme": 0
+      },
+      "reason": "Fixed supported CPU representation; see policy assumptions.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "checkpoint_depth",
+      "value": 0,
+      "classification": "declared_representation",
+      "sources": {
+        "policy.native_params.checkpoint_depth": 0
+      },
+      "reason": "Fixed supported CPU representation; see policy assumptions.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "register_windows_size",
+      "value": 0,
+      "classification": "declared_representation",
+      "sources": {
+        "policy.native_params.register_windows_size": 0
+      },
+      "reason": "Fixed supported CPU representation; see policy assumptions.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "number_hardware_threads",
+      "value": 1,
+      "classification": "config_mapping",
+      "sources": {
+        "board.processor.switch.core.numThreads": 1
+      },
+      "reason": "Native structural count/width from generated configuration.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "fetch_width",
+      "value": 4,
+      "classification": "config_mapping",
+      "sources": {
+        "board.processor.switch.core.fetchWidth": 4
+      },
+      "reason": "Native structural count/width from generated configuration.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "decode_width",
+      "value": 8,
+      "classification": "config_mapping",
+      "sources": {
+        "board.processor.switch.core.decodeWidth": 8
+      },
+      "reason": "Native structural count/width from generated configuration.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "issue_width",
+      "value": 4,
+      "classification": "config_mapping",
+      "sources": {
+        "board.processor.switch.core.issueWidth": 4
+      },
+      "reason": "Native structural count/width from generated configuration.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "peak_issue_width",
+      "value": 4,
+      "classification": "config_mapping",
+      "sources": {
+        "board.processor.switch.core.issueWidth": 4
+      },
+      "reason": "Native structural count/width from generated configuration.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "commit_width",
+      "value": 4,
+      "classification": "config_mapping",
+      "sources": {
+        "board.processor.switch.core.commitWidth": 4
+      },
+      "reason": "Native structural count/width from generated configuration.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "ROB_size",
+      "value": 192,
+      "classification": "config_mapping",
+      "sources": {
+        "board.processor.switch.core.numROBEntries": 192
+      },
+      "reason": "Native structural count/width from generated configuration.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "phy_Regs_IRF_size",
+      "value": 256,
+      "classification": "config_mapping",
+      "sources": {
+        "board.processor.switch.core.numPhysIntRegs": 256
+      },
+      "reason": "Native structural count/width from generated configuration.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "phy_Regs_FRF_size",
+      "value": 256,
+      "classification": "config_mapping",
+      "sources": {
+        "board.processor.switch.core.numPhysFloatRegs": 256
+      },
+      "reason": "Native structural count/width from generated configuration.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "load_buffer_size",
+      "value": 32,
+      "classification": "config_mapping",
+      "sources": {
+        "board.processor.switch.core.LQEntries": 32
+      },
+      "reason": "Native structural count/width from generated configuration.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "store_buffer_size",
+      "value": 32,
+      "classification": "config_mapping",
+      "sources": {
+        "board.processor.switch.core.SQEntries": 32
+      },
+      "reason": "Native structural count/width from generated configuration.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "fp_issue_width",
+      "value": 4,
+      "classification": "declared_proxy",
+      "sources": {
+        "board.processor.switch.core.issueWidth": 4
+      },
+      "reason": "Native FP class width also sizes FP decode/ports; does not establish independent integer+FP total issue bandwidth.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "instruction_buffer_size",
+      "value": 16,
+      "classification": "declared_cacti_minimum_array_padding",
+      "sources": {
+        "board.processor.switch.core.fetchQueueSize": 32,
+        "native_bundle_width": 4,
+        "logical_bundles": 8,
+        "logical_uops": 32,
+        "logical_bytes": 128,
+        "physical_bundles": 16,
+        "physical_slots": 64,
+        "physical_bytes": 256,
+        "minimum_physical_bundles": 16,
+        "event_count_scaling": "none"
+      },
+      "reason": "max(ceil(fetchQueueSize/peak_issue_width),16) bundles. Native full-row output implies Nspd_min=1; CACTI rejects fewer than 16 SRAM rows. Explicit extra modeled storage; actual gem5 queue stays 32 and event counts are unchanged. Not a calibrated or conservative error bound.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "functional_unit_counts",
+      "value": {
+        "ALU_per_core": 6,
+        "MUL_per_core": 2,
+        "FPU_per_core": 10,
+        "memory_ports": 4
+      },
+      "classification": "declared_proxy_high_uncertainty",
+      "sources": {
+        "configured_fu_pool": [
+          {
+            "count": 6,
+            "ops": [
+              "IntAlu"
+            ],
+            "bucket": "ALU"
+          },
+          {
+            "count": 2,
+            "ops": [
+              "IntMult",
+              "IntDiv"
+            ],
+            "bucket": "MUL"
+          },
+          {
+            "count": 4,
+            "ops": [
+              "FloatAdd",
+              "FloatCmp",
+              "FloatCvt"
+            ],
+            "bucket": "FPU"
+          },
+          {
+            "count": 2,
+            "ops": [
+              "FloatMult",
+              "FloatMultAcc",
+              "FloatMisc",
+              "FloatDiv",
+              "FloatSqrt"
+            ],
+            "bucket": "FPU"
+          },
+          {
+            "count": 0,
+            "ops": [
+              "MemRead",
+              "FloatMemRead",
+              "SimdUnitStrideLoad",
+              "SimdUnitStrideMaskLoad",
+              "SimdStridedLoad",
+              "SimdIndexedLoad",
+              "SimdUnitStrideFaultOnlyFirstLoad",
+              "SimdWholeRegisterLoad"
+            ],
+            "bucket": "memory"
+          },
+          {
+            "count": 4,
+            "ops": [
+              "SimdAdd",
+              "SimdAddAcc",
+              "SimdAlu",
+              "SimdCmp",
+              "SimdCvt",
+              "SimdMisc",
+              "SimdMult",
+              "SimdMultAcc",
+              "SimdMatMultAcc",
+              "SimdShift",
+              "SimdShiftAcc",
+              "SimdDiv",
+              "SimdSqrt",
+              "SimdFloatAdd",
+              "SimdFloatAlu",
+              "SimdFloatCmp",
+              "SimdFloatCvt",
+              "SimdFloatDiv",
+              "SimdFloatMisc",
+              "SimdFloatMult",
+              "SimdFloatMultAcc",
+              "SimdFloatMatMultAcc",
+              "SimdFloatSqrt",
+              "SimdReduceAdd",
+              "SimdReduceAlu",
+              "SimdReduceCmp",
+              "SimdFloatReduceAdd",
+              "SimdFloatReduceCmp",
+              "SimdExt",
+              "SimdFloatExt",
+              "SimdConfig",
+              "SimdAes",
+              "SimdAesMix",
+              "SimdSha1Hash",
+              "SimdSha1Hash2",
+              "SimdSha256Hash",
+              "SimdSha256Hash2",
+              "SimdShaSigma2",
+              "SimdShaSigma3"
+            ],
+            "bucket": "FPU"
+          },
+          {
+            "count": 1,
+            "ops": [
+              "SimdPredAlu"
+            ],
+            "bucket": "excluded"
+          },
+          {
+            "count": 0,
+            "ops": [
+              "MemWrite",
+              "FloatMemWrite",
+              "SimdUnitStrideStore",
+              "SimdUnitStrideMaskStore",
+              "SimdStridedStore",
+              "SimdIndexedStore",
+              "SimdWholeRegisterStore"
+            ],
+            "bucket": "memory"
+          },
+          {
+            "count": 4,
+            "ops": [
+              "MemRead",
+              "MemWrite",
+              "FloatMemRead",
+              "FloatMemWrite",
+              "SimdUnitStrideLoad",
+              "SimdUnitStrideMaskLoad",
+              "SimdStridedLoad",
+              "SimdIndexedLoad",
+              "SimdUnitStrideFaultOnlyFirstLoad",
+              "SimdWholeRegisterLoad",
+              "SimdUnitStrideStore",
+              "SimdUnitStrideMaskStore",
+              "SimdStridedStore",
+              "SimdIndexedStore",
+              "SimdWholeRegisterStore"
+            ],
+            "bucket": "memory"
+          },
+          {
+            "count": 1,
+            "ops": [
+              "IprAccess"
+            ],
+            "bucket": "excluded"
+          }
+        ]
+      },
+      "reason": "Shared SIMD assigned once to FPU-equivalent bucket; generic native circuits are not calibrated to gem5 functional units.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "timebase",
+      "value": {
+        "total_cycles": "89488031.511879000000",
+        "busy_cycles": "89245141.75476900000000000000",
+        "idle_cycles": "242889.7571100000000000000000",
+        "clock_rate": 3003,
+        "roi_seconds": "0.029799544293"
+      },
+      "classification": "derived_exact_time",
+      "sources": {
+        "simTicks": 29799544293,
+        "simFreq": 1000000000000,
+        "clock_period_ticks": 333,
+        "numCycles": 89394912,
+        "idleCycles": 149681,
+        "quiesceCycles": 93209,
+        "actual_elapsed_cycles": 89488121,
+        "cycle_scale": "0.9999990000000000000000000000"
+      },
+      "reason": "Scale cycle fields only. Native integer-MHz C/f equals exact ROI seconds; no event count or final power rescaling.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "ROB_reads",
+      "value": 293630812,
+      "classification": "direct_counter",
+      "sources": {
+        "board.processor.switch.core.rob.reads": 293630812
+      },
+      "reason": "Exported gem5 event count; physical access equivalence remains a model assumption.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "ROB_writes",
+      "value": 509387016,
+      "classification": "direct_counter",
+      "sources": {
+        "board.processor.switch.core.rob.writes": 509387016
+      },
+      "reason": "Exported gem5 event count; physical access equivalence remains a model assumption.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "inst_window_reads",
+      "value": 264009923,
+      "classification": "direct_counter",
+      "sources": {
+        "board.processor.switch.core.intInstQueueReads": 264009923
+      },
+      "reason": "Exported gem5 event count; physical access equivalence remains a model assumption.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "inst_window_writes",
+      "value": 89040500,
+      "classification": "direct_counter",
+      "sources": {
+        "board.processor.switch.core.intInstQueueWrites": 89040500
+      },
+      "reason": "Exported gem5 event count; physical access equivalence remains a model assumption.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "inst_window_wakeup_accesses",
+      "value": 87226444,
+      "classification": "direct_counter",
+      "sources": {
+        "board.processor.switch.core.intInstQueueWakeupAccesses": 87226444
+      },
+      "reason": "Exported gem5 event count; physical access equivalence remains a model assumption.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "fp_inst_window_reads",
+      "value": 334464185,
+      "classification": "direct_counter",
+      "sources": {
+        "board.processor.switch.core.fpInstQueueReads": 334464185
+      },
+      "reason": "Exported gem5 event count; physical access equivalence remains a model assumption.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "fp_inst_window_writes",
+      "value": 168530087,
+      "classification": "direct_counter",
+      "sources": {
+        "board.processor.switch.core.fpInstQueueWrites": 168530087
+      },
+      "reason": "Exported gem5 event count; physical access equivalence remains a model assumption.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "fp_inst_window_wakeup_accesses",
+      "value": 166011846,
+      "classification": "direct_counter",
+      "sources": {
+        "board.processor.switch.core.fpInstQueueWakeupAccesses": 166011846
+      },
+      "reason": "Exported gem5 event count; physical access equivalence remains a model assumption.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "rename_reads",
+      "value": 114274263,
+      "classification": "direct_counter",
+      "sources": {
+        "board.processor.switch.core.rename.intLookups": 114274263
+      },
+      "reason": "Exported gem5 event count; physical access equivalence remains a model assumption.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "fp_rename_reads",
+      "value": 257870468,
+      "classification": "direct_counter",
+      "sources": {
+        "board.processor.switch.core.rename.fpLookups": 257870468
+      },
+      "reason": "Exported gem5 event count; physical access equivalence remains a model assumption.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "int_regfile_reads",
+      "value": 114038943,
+      "classification": "direct_counter",
+      "sources": {
+        "board.processor.switch.core.executeStats0.numIntRegReads": 114038943
+      },
+      "reason": "Exported gem5 event count; physical access equivalence remains a model assumption.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "int_regfile_writes",
+      "value": 74701850,
+      "classification": "direct_counter",
+      "sources": {
+        "board.processor.switch.core.executeStats0.numIntRegWrites": 74701850
+      },
+      "reason": "Exported gem5 event count; physical access equivalence remains a model assumption.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "float_regfile_reads",
+      "value": 256092119,
+      "classification": "direct_counter",
+      "sources": {
+        "board.processor.switch.core.executeStats0.numFpRegReads": 256092119
+      },
+      "reason": "Exported gem5 event count; physical access equivalence remains a model assumption.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "float_regfile_writes",
+      "value": 155163101,
+      "classification": "direct_counter",
+      "sources": {
+        "board.processor.switch.core.executeStats0.numFpRegWrites": 155163101
+      },
+      "reason": "Exported gem5 event count; physical access equivalence remains a model assumption.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "committed_instructions",
+      "value": 251374157,
+      "classification": "direct_counter",
+      "sources": {
+        "board.processor.switch.core.commitStats0.numOps": 251374157
+      },
+      "reason": "Exported gem5 event count; physical access equivalence remains a model assumption.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "committed_int_instructions",
+      "value": 126646885,
+      "classification": "direct_counter",
+      "sources": {
+        "board.processor.switch.core.commitStats0.numIntInsts": 126646885
+      },
+      "reason": "Exported gem5 event count; physical access equivalence remains a model assumption.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "committed_fp_instructions",
+      "value": 165090427,
+      "classification": "direct_counter",
+      "sources": {
+        "board.processor.switch.core.commitStats0.numFpInsts": 165090427
+      },
+      "reason": "Exported gem5 event count; physical access equivalence remains a model assumption.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "committed_classification",
+      "value": {
+        "committed_instructions": 251374157,
+        "committed_int_instructions": 126646885,
+        "committed_fp_instructions": 165090427
+      },
+      "classification": "nonexclusive_diagnostic_counts",
+      "sources": {
+        "architectural_committed_instructions": 136093013
+      },
+      "reason": "gem5 integer/FP flags overlap. Do not sum these into committed uops. These compatibility fields are not active energy inputs in the selected OoO physical-register path.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "total_instructions",
+      "value": 255742618,
+      "classification": "declared_proxy",
+      "sources": {
+        "board.processor.switch.core.decode.decodedInsts": 255742618
+      },
+      "reason": "Speculative decoded gem5 uops drive native instruction buffer and all decoder accesses; not proven equivalent to fused x86 uops.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "rename_writes",
+      "value": 74701850,
+      "classification": "declared_proxy",
+      "sources": {
+        "board.processor.switch.core.executeStats0.numIntRegWrites": 74701850
+      },
+      "reason": "One integer RF write proxies one RAT update; misses rename-only/rollback/boundary differences.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "fp_rename_writes",
+      "value": 155163101,
+      "classification": "declared_proxy",
+      "sources": {
+        "board.processor.switch.core.executeStats0.numFpRegWrites": 155163101
+      },
+      "reason": "One FP RF write proxies one RAT update; misses rename-only/rollback/boundary differences.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "load_instructions",
+      "value": 39689304,
+      "classification": "declared_proxy",
+      "sources": {
+        "board.processor.switch.core.executeStats0.numLoadInsts": 39689304
+      },
+      "reason": "Executed speculative load count drives native LSQ heuristic, not cache accesses.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "store_instructions",
+      "value": 8316266,
+      "classification": "declared_proxy",
+      "sources": {
+        "board.processor.switch.core.executeStats0.numStoreInsts": 8316266
+      },
+      "reason": "Executed speculative store count drives native LSQ heuristic, not cache accesses.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "branch_instructions",
+      "value": 5016649,
+      "classification": "declared_proxy",
+      "sources": {
+        "board.processor.switch.core.branchPred.condPredicted": 5016649
+      },
+      "reason": "Conditional predictor lookup proxy; native table update heuristic adds 10% of these lookups.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "branch_mispredictions",
+      "value": 145962,
+      "classification": "declared_proxy",
+      "sources": {
+        "DirectCond": 145962,
+        "IndirectCond": 0
+      },
+      "reason": "Speculative conditional corrections, not all branch-target misses; conditional table write heuristic input.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "function_calls",
+      "value": "1748974.5",
+      "classification": "declared_proxy",
+      "sources": {
+        "branchPred.ras.pushes": 1749203,
+        "branchPred.ras.pops": 1748746
+      },
+      "reason": "Half of total RAS pushes+pops; native uses this for both read and write counts. Symmetric mean does not preserve separate per-access energies.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "ialu_accesses",
+      "value": 90936855,
+      "classification": "declared_proxy_high_uncertainty",
+      "sources": {
+        "counter_prefix": "board.processor.switch.core.statIssuedInstType_0::",
+        "operation_counts": {
+          "IntAlu": 90936855
+        }
+      },
+      "reason": "One native equivalent access per issued operation. Shared SIMD goes only into FPU bucket; no opLat or lane multiplier.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/logic.cc"
+    },
+    {
+      "field": "mul_accesses",
+      "value": 3679,
+      "classification": "declared_proxy_high_uncertainty",
+      "sources": {
+        "counter_prefix": "board.processor.switch.core.statIssuedInstType_0::",
+        "operation_counts": {
+          "IntMult": 1554,
+          "IntDiv": 2125
+        }
+      },
+      "reason": "One native equivalent access per issued operation. Shared SIMD goes only into FPU bucket; no opLat or lane multiplier.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/logic.cc"
+    },
+    {
+      "field": "fpu_accesses",
+      "value": 115478481,
+      "classification": "declared_proxy_high_uncertainty",
+      "sources": {
+        "counter_prefix": "board.processor.switch.core.statIssuedInstType_0::",
+        "operation_counts": {
+          "FloatAdd": 23173902,
+          "FloatCmp": 0,
+          "FloatCvt": 340,
+          "FloatMult": 0,
+          "FloatMultAcc": 0,
+          "FloatDiv": 0,
+          "FloatMisc": 0,
+          "FloatSqrt": 0,
+          "SimdAdd": 305,
+          "SimdAddAcc": 0,
+          "SimdAlu": 29319485,
+          "SimdCmp": 0,
+          "SimdCvt": 674,
+          "SimdMisc": 4833995,
+          "SimdMult": 0,
+          "SimdMultAcc": 0,
+          "SimdMatMultAcc": 0,
+          "SimdShift": 231,
+          "SimdShiftAcc": 0,
+          "SimdDiv": 0,
+          "SimdSqrt": 0,
+          "SimdFloatAdd": 16251742,
+          "SimdFloatAlu": 0,
+          "SimdFloatCmp": 0,
+          "SimdFloatCvt": 16013957,
+          "SimdFloatDiv": 1638469,
+          "SimdFloatMisc": 0,
+          "SimdFloatMult": 23835777,
+          "SimdFloatMultAcc": 0,
+          "SimdFloatMatMultAcc": 0,
+          "SimdFloatSqrt": 409604,
+          "SimdReduceAdd": 0,
+          "SimdReduceAlu": 0,
+          "SimdReduceCmp": 0,
+          "SimdFloatReduceAdd": 0,
+          "SimdFloatReduceCmp": 0,
+          "SimdExt": 0,
+          "SimdFloatExt": 0,
+          "SimdConfig": 0,
+          "SimdAes": 0,
+          "SimdAesMix": 0,
+          "SimdSha1Hash": 0,
+          "SimdSha1Hash2": 0,
+          "SimdSha256Hash": 0,
+          "SimdSha256Hash2": 0,
+          "SimdShaSigma2": 0,
+          "SimdShaSigma3": 0
+        }
+      },
+      "reason": "One native equivalent access per issued operation. Shared SIMD goes only into FPU bucket; no opLat or lane multiplier.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/logic.cc"
+    },
+    {
+      "field": "issued_operation_coverage",
+      "value": 254541303,
+      "classification": "audited_class_partition",
+      "sources": {
+        "must_be_observed_zero": {
+          "SimdPredAlu": 0,
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0,
+          "IprAccess": 0,
+          "InstPrefetch": 0,
+          "SimdUnitStrideLoad": 0,
+          "SimdUnitStrideMaskLoad": 0,
+          "SimdStridedLoad": 0,
+          "SimdIndexedLoad": 0,
+          "SimdUnitStrideFaultOnlyFirstLoad": 0,
+          "SimdWholeRegisterLoad": 0,
+          "SimdUnitStrideStore": 0,
+          "SimdUnitStrideMaskStore": 0,
+          "SimdStridedStore": 0,
+          "SimdIndexedStore": 0,
+          "SimdWholeRegisterStore": 0,
+          "SimdUnitStrideSegmentedLoad": 0,
+          "SimdUnitStrideSegmentedStore": 0
+        },
+        "no_dedicated_fu": {
+          "No_OpClass": 2051
+        },
+        "memory_separate_lsq": {
+          "MemRead": 7946119,
+          "MemWrite": 3244878,
+          "FloatMemRead": 31804328,
+          "FloatMemWrite": 5124912
+        },
+        "unknown_zero_bins": []
+      },
+      "reason": "Histogram sums to instsIssued; memory uses separate LSQ counters. No_OpClass has no dedicated arithmetic FU; decoder/pipeline costs remain.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "cdb_accesses",
+      "value": {
+        "cdb_alu_accesses": 74698171,
+        "cdb_mul_accesses": 3679,
+        "cdb_fpu_accesses": 155163101
+      },
+      "classification": "declared_proxy",
+      "sources": {
+        "integer_rf_writes": 74701850,
+        "fp_rf_writes": 155163101,
+        "issued_mul_div": 3679
+      },
+      "reason": "Integer remainder includes load results; FP includes scalar/SIMD/load results. These are not measured class-specific broadcasts.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "duty_factors",
+      "value": {
+        "pipeline_duty_cycle": 1,
+        "IFU_duty_cycle": 1,
+        "LSU_duty_cycle": 1,
+        "MemManU_I_duty_cycle": 1,
+        "MemManU_D_duty_cycle": 1,
+        "ALU_duty_cycle": 1,
+        "MUL_duty_cycle": 1,
+        "FPU_duty_cycle": 1,
+        "ALU_cdb_duty_cycle": 1,
+        "MUL_cdb_duty_cycle": 1,
+        "FPU_cdb_duty_cycle": 1,
+        "BR_duty_cycle": 1
+      },
+      "classification": "declared_assumption",
+      "sources": {},
+      "reason": "Fixed at 1 across this model. Native pipeline runtime terms also use some of these duties; not measured activity fractions.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "predictor",
+      "value": {
+        "local_predictor_size": "11,2",
+        "local_predictor_entries": 2048,
+        "global_predictor_entries": 8192,
+        "global_predictor_bits": 2,
+        "chooser_predictor_entries": 8192,
+        "chooser_predictor_bits": 2
+      },
+      "classification": "config_representation",
+      "sources": {
+        "localHistoryTableSize": 2048,
+        "localPredictorSize": 2048,
+        "localCtrBits": 2,
+        "globalPredictorSize": 8192,
+        "choicePredictorSize": 8192
+      },
+      "reason": "11-bit history and 2-bit counters; native rounds table entries to bytes. Runtime core branch fields, not predictor_accesses, drive the native predictor.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "BTB.read_accesses",
+      "value": 10384959,
+      "classification": "direct_counter",
+      "sources": {
+        "board.processor.switch.core.branchPred.BTBLookups": 10384959
+      },
+      "reason": "Exported gem5 event count; physical access equivalence remains a model assumption.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "BTB.write_accesses",
+      "value": 78191,
+      "classification": "direct_counter",
+      "sources": {
+        "board.processor.switch.core.branchPred.BTBUpdates": 78191
+      },
+      "reason": "Exported gem5 event count; physical access equivalence remains a model assumption.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "BTB.BTB_config",
+      "value": "32768,8,1,1,1,1",
+      "classification": "declared_representation",
+      "sources": {
+        "numEntries": 4096,
+        "gem5_tagBits": 16,
+        "payload_bytes": 8
+      },
+      "reason": "Capacity, line bytes, associativity, banks, throughput cycles, latency cycles. Native tags differ from gem5's 16-bit tag assumption.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "itlb",
+      "value": {
+        "total_accesses": 16348523,
+        "total_misses": 388,
+        "total_hits": 16348135
+      },
+      "classification": "derived_counters",
+      "sources": {
+        "board.processor.switch.core.mmu.itb.rdAccesses": 0,
+        "board.processor.switch.core.mmu.itb.wrAccesses": 16348523,
+        "board.processor.switch.core.mmu.itb.rdMisses": 0,
+        "board.processor.switch.core.mmu.itb.wrMisses": 388
+      },
+      "reason": "Read+write sums preserve instruction-fetch classifications. Hits derived as accesses-misses; unmeasured unused conflicts omitted.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "dtlb",
+      "value": {
+        "total_accesses": 48011469,
+        "total_misses": 5833,
+        "total_hits": 48005636
+      },
+      "classification": "derived_counters",
+      "sources": {
+        "board.processor.switch.core.mmu.dtb.rdAccesses": 39693799,
+        "board.processor.switch.core.mmu.dtb.wrAccesses": 8317670,
+        "board.processor.switch.core.mmu.dtb.rdMisses": 4416,
+        "board.processor.switch.core.mmu.dtb.wrMisses": 1417
+      },
+      "reason": "Read+write sums preserve instruction-fetch classifications. Hits derived as accesses-misses; unmeasured unused conflicts omitted.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "coverage_exclusions",
+      "value": [
+        "Separate condition-code RF and rename circuitry: configured numPhysCCRegs=1280, nonzero measured CC accesses, no native class component.",
+        "Miscellaneous/control register circuitry and accesses are not separately modeled.",
+        "Separate SimpleIndirectPredictor storage, history, and nonzero accesses are omitted; tournament/BTB/RAS are modeled.",
+        "One configured SimdPredAlu FU and one IprAccess FU are not separate native hardware components. Require their issued activity to be observed zero for this bounded pilot; zero activity does not imply zero area/leakage.",
+        "Dedicated vector/predicate/matrix register structures are not instantiated; require their observed access counters (where exported) and vector IQ activity to be zero.",
+        "The 64-byte gem5 fetch buffer is not a second separate native structure; native instruction buffer models fetchQueueSize as packed 32-bit uops.",
+        "gem5 sharing, bypass routing, register rollback, variable x86 decoding, and precise physical stage timing are not fully represented.",
+        "Template-only context_switches, TLB conflicts, decoded_stream_buffer_size, number_of_BPT, number_of_BTB and LSU_order are omitted: no active consumer in the selected native path, no invented measurements."
+      ],
+      "classification": "explicit_omission",
+      "sources": {
+        "unmodeled_nonzero_or_zero_event_counts": {
+          "executeStats0.numCCRegReads": 30593071,
+          "executeStats0.numCCRegWrites": 28617090,
+          "executeStats0.numMiscRegReads": 90913237,
+          "executeStats0.numMiscRegWrites": 2328,
+          "branchPred.indirectLookups": 1707328,
+          "branchPred.indirectHits": 1706936,
+          "branchPred.indirectMisses": 392
+        },
+        "observed_zero_unsupported_class_counts": {
+          "vecInstQueueReads": 0,
+          "vecInstQueueWrites": 0,
+          "vecInstQueueWakeupAccesses": 0,
+          "commitStats0.numVecInsts": 0
+        },
+        "source_suppressed_zero_counters": {
+          "executeStats0.numVecRegReads": {
+            "inferred_value": 0,
+            "source_proof": "src/cpu/base.cc:1004-1005; prereq(self)"
+          },
+          "executeStats0.numVecRegWrites": {
+            "inferred_value": 0,
+            "source_proof": "src/cpu/base.cc:1006-1007; prereq(self)"
+          },
+          "executeStats0.numVecPredRegReads": {
+            "inferred_value": 0,
+            "source_proof": "src/cpu/base.cc:1000-1001; prereq(self)"
+          },
+          "executeStats0.numVecPredRegWrites": {
+            "inferred_value": 0,
+            "source_proof": "src/cpu/base.cc:1002-1003; prereq(self)"
+          }
+        },
+        "configured_phys_cc_registers": 1280
+      },
+      "reason": "This model does not cover every configured gem5 structure. Preserve these omissions beside any reported core or processor power. Four explicit self-prerequisite counters can be absent at zero in a complete audited dump; no other missing count is inferred zero.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    },
+    {
+      "field": "unused_template_fields",
+      "value": [
+        "int_instructions",
+        "fp_instructions",
+        "context_switches",
+        "decoded_stream_buffer_size",
+        "number_of_BPT",
+        "number_of_BTB",
+        "LSU_order",
+        "itlb.conflicts",
+        "dtlb.conflicts"
+      ],
+      "classification": "unconsumed_fields_omitted",
+      "sources": {},
+      "reason": "No active consumer on the chosen OoO physical-register path; absent measurements are not fabricated. Integer/FP committed flag counts are retained separately and are nonexclusive.",
+      "native_source": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc"
+    }
+  ],
+  "uncore": [
+    {
+      "component": "cache",
+      "classification": "direct_geometry_derived_demand_activity_with_declared_physical_proxy",
+      "activity": {
+        "L1I": {
+          "read_accesses": 16347057,
+          "read_misses": 7202
+        },
+        "L1D": {
+          "read_accesses": 34842275,
+          "write_accesses": 8241792,
+          "read_misses": 161754,
+          "write_misses": 28140
+        },
+        "L2": {
+          "read_accesses": 168955,
+          "write_accesses": 28140,
+          "read_misses": 1698,
+          "write_misses": 718
+        }
+      },
+      "required_inputs": "All contributing counters and demand totals are required; no missing-as-zero fallback.",
+      "excluded_retry_events": {
+        "M_I.Load": 4
+      },
+      "limitations": [
+        "Demand classes are not measured tag/data-array activations; L2 GETX is modeled as a write-class request.",
+        "L2 PUTX is not added as a data write: returned clean messages do not always write a data array.",
+        "ROI-boundary in-flight traffic means L1 instruction misses need not equal L2 instruction requests.",
+        "McPAT native cache miss/fill/writeback activity proxies are retained; no extra duplicate fill count is appended.",
+        "L1/L2 1-cycle timing is an abstract physical target, not evidence of 45-nm SRAM timing closure; preserve warnings.",
+        "Sixteen-entry auxiliary buffers are generic controller overhead. The modeled prefetch-named buffer is not measured gem5 prefetching.",
+        "Cache config output-width slot is ignored by this McPAT: L1 uses line_bits, shared L2/directory use line_bits/2.",
+        "Shared caches use one native RW port; L1 ports are inherited from the separately declared CPU contract.",
+        "Only one-core demand state classification is reviewed; reject unseen positive demand states before extending workloads or core counts."
+      ],
+      "sources": [
+        "https://github.com/gem5/gem5/blob/b9da2bfe1e21f6efa2730edd4e80e58c5d965458/src/mem/ruby/protocol/MESI_Two_Level-L1cache.sm",
+        "https://github.com/gem5/gem5/blob/b9da2bfe1e21f6efa2730edd4e80e58c5d965458/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm",
+        "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc",
+        "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/sharedcache.cc",
+        "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/array.cc"
+      ]
+    },
+    {
+      "component": "directory",
+      "classification": "declared_combined_metadata_surrogate",
+      "geometry": {
+        "type": 1,
+        "entries": 32768,
+        "entry_bytes": 8,
+        "associativity": 16,
+        "banks": 1,
+        "throughput_cycles": 1,
+        "latency_cycles": 6,
+        "activity": "one_read_and_rewrite_per_L2_and_directory_state_event",
+        "miss_policy": "declared_ideal_all_hit",
+        "scope": "combined_L2_sharer_owner_state_and_memory_directory_surrogate"
+      },
+      "L2_state_event_dispatches": 581186,
+      "memory_directory_state_event_dispatches": 11613,
+      "reads": 592799,
+      "rewrites": 592799,
+      "L2_state_events": {
+        "NP.L1_GET_INSTR": 1284,
+        "NP.L1_GETS": 414,
+        "NP.L1_GETX": 718,
+        "SS.L1_GET_INSTR": 5916,
+        "SS.L2_Replacement_clean": 216,
+        "M.L1_GET_INSTR": 1,
+        "M.L1_GETS": 161340,
+        "M.L1_GETX": 27422,
+        "M.L2_Replacement": 258,
+        "M.L2_Replacement_clean": 353,
+        "M.MEM_Inv": 1,
+        "MT.L1_PUTX": 189889,
+        "MT.MEM_Inv": 5,
+        "M_I.Mem_Ack": 833,
+        "M_I.MEM_Inv": 1,
+        "MT_I.WB_Data": 5,
+        "MT_I.MEM_Inv": 5,
+        "I_I.Ack_all": 216,
+        "ISS.Mem_Data": 414,
+        "IS.Mem_Data": 1284,
+        "IM.Mem_Data": 718,
+        "MT_MB.Exclusive_Unblock": 189893
+      },
+      "memory_directory_state_events": {
+        "I.Fetch": 2416,
+        "I.DMA_READ": 24,
+        "I.DMA_WRITE": 2815,
+        "ID.Memory_Data": 24,
+        "ID_W.Memory_Ack": 2815,
+        "M.Data": 258,
+        "M.DMA_READ": 5,
+        "M.DMA_WRITE": 1,
+        "M.CleanReplacement": 569,
+        "IM.Memory_Data": 2416,
+        "MI.Memory_Ack": 258,
+        "M_DRD.Data": 5,
+        "M_DRDI.Memory_Ack": 5,
+        "M_DWR.Data": 1,
+        "M_DWRI.Memory_Ack": 1
+      },
+      "state_event_presence_policy": "Pinned nozero state/event schema; every nonzero row observed in the corrected pilot is required. Only unobserved zero bins are omitted from the sum.",
+      "limitations": [
+        "One read/rewrite per dispatch includes retries and unchanged values; this is not exact SRAM activity or a proven energy upper bound.",
+        "All-hit directory misses=0 is a selected ideal-directory assumption, not an absent measurement filled with zero.",
+        "32768 aligned 8-byte entries cover a chosen combined metadata budget; Ruby host pointers/objects do not define hardware SRAM geometry.",
+        "McPAT adds tags according to its cache-style address interpretation; this does not implement an exact MESI directory structure.",
+        "Separate Directory_type=1 (DC) with L2 merged_dir=0 avoids the pinned merged-directory runtime path."
+      ],
+      "sources": [
+        "https://github.com/gem5/gem5/blob/b9da2bfe1e21f6efa2730edd4e80e58c5d965458/src/mem/ruby/protocol/MESI_Two_Level-dir.sm",
+        "https://github.com/gem5/gem5/blob/b9da2bfe1e21f6efa2730edd4e80e58c5d965458/src/mem/ruby/structures/DirectoryMemory.cc",
+        "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/basic_components.h",
+        "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/sharedcache.cc",
+        "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/XML_Parse.cc"
+      ]
+    },
+    {
+      "component": "NoC",
+      "classification": "topology_derived_geometry_declared_flit_and_wire_proxy",
+      "activity": {
+        "message_counts": {
+          "Control": 399022,
+          "Request_Control": 442,
+          "Response_Data": 399610,
+          "Response_Control": 762813,
+          "Writeback_Data": 58628,
+          "Writeback_Control": 332482
+        },
+        "message_bytes": {
+          "Control": 3192176,
+          "Request_Control": 3536,
+          "Response_Data": 28771920,
+          "Response_Control": 6102504,
+          "Writeback_Data": 4221216,
+          "Writeback_Control": 2659856
+        },
+        "forwarding_flit_equivalents_by_type": {
+          "Control": 399022,
+          "Request_Control": 442,
+          "Response_Data": 1998050,
+          "Response_Control": 762813,
+          "Writeback_Data": 293140,
+          "Writeback_Control": 332482
+        },
+        "forwarding_flit_equivalents": 3785949,
+        "messages": 1952997,
+        "bytes": 44951208,
+        "data_payload_bytes": 29327232
+      },
+      "policy": {
+        "type": 1,
+        "flit_bits": 128,
+        "virtual_channels_per_port": 3,
+        "buffer_entries_per_vc": 8,
+        "horizontal_nodes": 5,
+        "vertical_nodes": 1,
+        "has_global_link": 1,
+        "link_throughput_cycles": 1,
+        "link_latency_cycles": 1,
+        "chip_coverage": 1.0,
+        "link_routing_over_percentage": 0.5,
+        "activity": "sum_forwarded_messages_times_per_message_ceiling_flits",
+        "layout": "McPAT_5_by_1_wire_length_proxy_for_full_connected_network"
+      },
+      "routers": 5,
+      "input_ports": 5,
+      "output_ports": 5,
+      "limitations": [
+        "128-bit forwarding-flit equivalents use a separate ceiling for each message; gem5 SimpleNetwork did not simulate these physical flits.",
+        "Counts already cover forwarding visits across the whole network; never multiply by router count or another hop factor.",
+        "Three protocol virtual networks are mapped to three hardware VCs as a surrogate; eight-flit buffers are chosen despite unbounded simulated queues.",
+        "McPAT 5-by-1 average wire geometry is an approximation for the fully connected graph, not a layout reconstruction.",
+        "Duty cycle=1 is a peak reference; runtime uses total_accesses and the shared ROI seconds."
+      ],
+      "sources": [
+        "https://github.com/gem5/gem5/blob/b9da2bfe1e21f6efa2730edd4e80e58c5d965458/src/mem/ruby/network/simple/Throttle.cc",
+        "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/noc.cc",
+        "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/processor.cc"
+      ]
+    },
+    {
+      "component": "mc",
+      "classification": "measured_accepted_requests_declared_integrated_controller_and_PHY",
+      "reads": 2440,
+      "writes": 3079,
+      "policy": {
+        "type": 0,
+        "clock_mhz": 800,
+        "peak_transfer_rate_mb_per_s": 12800,
+        "with_phy": 1,
+        "lvds": 0,
+        "request_window_entries": 96,
+        "io_buffer_entries": 64,
+        "addressbus_width_bits": 48,
+        "ecc_policy": "retain_McPAT_native_one_eighth_overhead",
+        "activity": "accepted_64_byte_MemCtrl_requests_including_DMA",
+        "external_dram_power_included": false
+      },
+      "derived_native_ECC_line_bytes": 72,
+      "derived_native_ECC_bus_bits": 72,
+      "limitations": [
+        "Includes accepted DMA traffic; counts are not DRAM-issued bursts or L2 misses.",
+        "800 MHz is the DDR clock from tCK=1250 ps; McPAT doubles it internally. 12800 MB/s uses decimal units.",
+        "A combined 96-entry request window and equal 64-entry IO buffers are chosen proxies for 32 read/64 write queues.",
+        "48 address bits follows the configured guest CPUID LongModeAddressSize=0x3030 physical-address width; its use for McPAT MC geometry remains a proxy, not the multiplexed external DRAM pin count.",
+        "LVDS=0 explicitly selects McPAT's generic non-LVDS PHY coefficient; it is not a calibrated DDR3 PHY.",
+        "McPAT's automatic one-eighth ECC expansion and fixed background dynamic assumptions are retained; gem5 timing remains unchanged.",
+        "External DRAM-chip, peripheral-controller, host-PC and board power are excluded, while their modeled on-chip traffic is retained."
+      ],
+      "sources": [
+        "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/memoryctrl.cc",
+        "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/XML_Parse.cc"
+      ]
+    },
+    {
+      "component": "XML",
+      "classification": "pinned_native_consumer_contract",
+      "limitations": [
+        "Only fields consumed by the pinned energy paths are represented; ignored replacement/conflict/buffer statistics are not invented.",
+        "No absent measured counter is replaced by zero. Zero misses appear only in the expressly selected ideal-directory model.",
+        "Zero-count L2-directory/L3 homogeneity flags must be 0 because this parser otherwise advances past a nonexistent component.",
+        "Zero-unit niu, pcie and flashc placeholders after mc satisfy the positional parser and expressly exclude these peripheral circuits, not their observed on-chip DMA traffic."
+      ],
+      "sources": [
+        "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/XML_Parse.cc",
+        "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/processor.cc"
+      ]
+    }
+  ],
+  "system": {
+    "virtual_address_width": {
+      "value": 48,
+      "kind": "declared x86-64 canonical-address model"
+    },
+    "physical_address_width": {
+      "value": 48,
+      "kind": "configured guest CPUID physical-address width; not RAM range bits"
+    }
+  },
+  "model_scope": {
+    "power_definition": "Runtime Dynamic + ungated Subthreshold Leakage + Gate Leakage",
+    "temperature_coupling": "Fixed 350 K leakage reference; no iterative thermal feedback",
+    "physical_cpu_calibration": false,
+    "sweep_ready": false,
+    "external_dram_and_host_power_included": false
+  }
+}

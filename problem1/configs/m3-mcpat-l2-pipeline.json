@@ -1,0 +1,508 @@
+{
+  "schema_version": 1,
+  "purpose": "McPAT integration for the pipelined L2 with declared circuit proxies",
+  "scope": "pipelined_l2_simsmall",
+  "technology": {
+    "node_nm": 45,
+    "device_type": 0,
+    "voltage_v": 1.0,
+    "leakage_temperature_k": 350,
+    "interconnect_projection_type": 1,
+    "longer_channel_device": 0,
+    "power_gating": 0
+  },
+  "xml_clock_mhz": 3003,
+  "clock_policy": "Preserve exact ROI seconds with separately named analytical McPAT cycles",
+  "mcpat_opt_for_clk": 1,
+  "cpu": {
+    "schema_version": 1,
+    "model_id": "m3-x86-o3-c1w4-native-mcpat-v1",
+    "scope": "audited_single_core_x86_c1_w4_pilot_only",
+    "model_kind": "declared_comparative_analytical_model",
+    "source_pins": {
+      "gem5": "b9da2bfe1e21f6efa2730edd4e80e58c5d965458",
+      "mcpat": "74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c"
+    },
+    "source_references": {
+      "xml_parser": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/XML_Parse.cc",
+      "native_template": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/ProcessorDescriptionFiles/Xeon.xml",
+      "cpu_consumers": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/core.cc",
+      "pipeline_and_fu": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/logic.cc",
+      "cacti_minimum_array_rows": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/cacti/const.h#L135-L138",
+      "cacti_array_row_constraint": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/cacti/parameter.cc#L269-L275",
+      "cacti_full_row_output_nspd": "https://github.com/HewlettPackard/mcpat/blob/74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c/cacti/Ucache.cc#L811-L818",
+      "gem5_iq": "https://github.com/gem5/gem5/blob/b9da2bfe1e21f6efa2730edd4e80e58c5d965458/src/cpu/o3/inst_queue.cc",
+      "gem5_rename": "https://github.com/gem5/gem5/blob/b9da2bfe1e21f6efa2730edd4e80e58c5d965458/src/cpu/o3/rename.cc",
+      "gem5_branch": "https://github.com/gem5/gem5/blob/b9da2bfe1e21f6efa2730edd4e80e58c5d965458/src/cpu/pred/bpred_unit.cc",
+      "gem5_x86_int_regs": "https://github.com/gem5/gem5/blob/b9da2bfe1e21f6efa2730edd4e80e58c5d965458/src/arch/x86/regs/int.hh",
+      "gem5_x86_float_regs": "https://github.com/gem5/gem5/blob/b9da2bfe1e21f6efa2730edd4e80e58c5d965458/src/arch/x86/regs/float.hh",
+      "gem5_x86_traits": "https://github.com/gem5/gem5/blob/b9da2bfe1e21f6efa2730edd4e80e58c5d965458/src/arch/x86/x86_traits.hh",
+      "gem5_x86_cpuid_parameters": "https://github.com/gem5/gem5/blob/b9da2bfe1e21f6efa2730edd4e80e58c5d965458/src/arch/x86/X86ISA.py",
+      "gem5_zero_suppressed_register_counters": "https://github.com/gem5/gem5/blob/b9da2bfe1e21f6efa2730edd4e80e58c5d965458/src/cpu/base.cc#L1000-L1007"
+    },
+    "expected_global_model": {
+      "core_tech_node_nm": 45,
+      "device_type": 0,
+      "vdd_v": 1.0,
+      "temperature_k": 350,
+      "interconnect_projection_type": 1,
+      "longer_channel_device": 0,
+      "power_gating": 0,
+      "embedded": 0,
+      "opt_local": 0,
+      "machine_bits": 64,
+      "virtual_address_width": 48,
+      "physical_address_width": 48,
+      "virtual_memory_page_size": 4096
+    },
+    "native_params": {
+      "vdd": 1.0,
+      "power_gating_vcc": -1,
+      "opt_local": 0,
+      "instruction_length": 32,
+      "opcode_width": 16,
+      "x86": 1,
+      "micro_opcode_width": 8,
+      "machine_type": 0,
+      "number_instruction_fetch_ports": 1,
+      "prediction_width": 1,
+      "pipelines_per_core": "1,1",
+      "pipeline_depth": "12,12",
+      "instruction_window_scheme": 0,
+      "instruction_window_size": 32,
+      "fp_instruction_window_size": 32,
+      "archi_Regs_IRF_size": 38,
+      "archi_Regs_FRF_size": 48,
+      "rename_scheme": 0,
+      "checkpoint_depth": 0,
+      "register_windows_size": 0
+    },
+    "expected_core_config": {
+      "type": "BaseO3CPU",
+      "path": "board.processor.switch.core",
+      "cpu_id": 0,
+      "numThreads": 1,
+      "fetchWidth": 4,
+      "decodeWidth": 8,
+      "issueWidth": 4,
+      "commitWidth": 4,
+      "dispatchWidth": 8,
+      "renameWidth": 8,
+      "wbWidth": 8,
+      "fetchQueueSize": 32,
+      "fetchBufferSize": 64,
+      "numIQEntries": 64,
+      "numROBEntries": 192,
+      "numPhysIntRegs": 256,
+      "numPhysFloatRegs": 256,
+      "numPhysCCRegs": 1280,
+      "numPhysVecRegs": 256,
+      "numPhysVecPredRegs": 32,
+      "numPhysMatRegs": 2,
+      "LQEntries": 32,
+      "SQEntries": 32,
+      "numRobs": 1,
+      "clk_domain": "board.clk_domain",
+      "power_gating_on_idle": false
+    },
+    "expected_predictor": {
+      "type": "TournamentBP",
+      "numThreads": 1,
+      "localHistoryTableSize": 2048,
+      "localPredictorSize": 2048,
+      "localCtrBits": 2,
+      "globalPredictorSize": 8192,
+      "globalCtrBits": 2,
+      "choicePredictorSize": 8192,
+      "choiceCtrBits": 2
+    },
+    "expected_btb": {
+      "type": "SimpleBTB",
+      "numEntries": 4096,
+      "associativity": 1,
+      "tagBits": 16,
+      "instShiftAmt": 2
+    },
+    "btb_representation": {
+      "target_payload_bytes_per_entry": 8,
+      "banks": 1,
+      "throughput_cycles": 1,
+      "latency_cycles": 1,
+      "tag_policy": "native_address_geometry_not_gem5_tagBits_16"
+    },
+    "instruction_buffer_representation": {
+      "minimum_physical_bundles": 16,
+      "reason": "CACTI requires at least 16 SRAM subarray rows; native IB outputs the entire bundle, making Nspd_min=1. Eight logical packed bundles have no valid organization.",
+      "event_count_scaling": "none"
+    },
+    "fu_geometry": [
+      {
+        "count": 6,
+        "ops": [
+          "IntAlu"
+        ],
+        "bucket": "ALU"
+      },
+      {
+        "count": 2,
+        "ops": [
+          "IntMult",
+          "IntDiv"
+        ],
+        "bucket": "MUL"
+      },
+      {
+        "count": 4,
+        "ops": [
+          "FloatAdd",
+          "FloatCmp",
+          "FloatCvt"
+        ],
+        "bucket": "FPU"
+      },
+      {
+        "count": 2,
+        "ops": [
+          "FloatMult",
+          "FloatMultAcc",
+          "FloatMisc",
+          "FloatDiv",
+          "FloatSqrt"
+        ],
+        "bucket": "FPU"
+      },
+      {
+        "count": 0,
+        "ops": [
+          "MemRead",
+          "FloatMemRead",
+          "SimdUnitStrideLoad",
+          "SimdUnitStrideMaskLoad",
+          "SimdStridedLoad",
+          "SimdIndexedLoad",
+          "SimdUnitStrideFaultOnlyFirstLoad",
+          "SimdWholeRegisterLoad"
+        ],
+        "bucket": "memory"
+      },
+      {
+        "count": 4,
+        "ops": [
+          "SimdAdd",
+          "SimdAddAcc",
+          "SimdAlu",
+          "SimdCmp",
+          "SimdCvt",
+          "SimdMisc",
+          "SimdMult",
+          "SimdMultAcc",
+          "SimdMatMultAcc",
+          "SimdShift",
+          "SimdShiftAcc",
+          "SimdDiv",
+          "SimdSqrt",
+          "SimdFloatAdd",
+          "SimdFloatAlu",
+          "SimdFloatCmp",
+          "SimdFloatCvt",
+          "SimdFloatDiv",
+          "SimdFloatMisc",
+          "SimdFloatMult",
+          "SimdFloatMultAcc",
+          "SimdFloatMatMultAcc",
+          "SimdFloatSqrt",
+          "SimdReduceAdd",
+          "SimdReduceAlu",
+          "SimdReduceCmp",
+          "SimdFloatReduceAdd",
+          "SimdFloatReduceCmp",
+          "SimdExt",
+          "SimdFloatExt",
+          "SimdConfig",
+          "SimdAes",
+          "SimdAesMix",
+          "SimdSha1Hash",
+          "SimdSha1Hash2",
+          "SimdSha256Hash",
+          "SimdSha256Hash2",
+          "SimdShaSigma2",
+          "SimdShaSigma3"
+        ],
+        "bucket": "FPU"
+      },
+      {
+        "count": 1,
+        "ops": [
+          "SimdPredAlu"
+        ],
+        "bucket": "excluded"
+      },
+      {
+        "count": 0,
+        "ops": [
+          "MemWrite",
+          "FloatMemWrite",
+          "SimdUnitStrideStore",
+          "SimdUnitStrideMaskStore",
+          "SimdStridedStore",
+          "SimdIndexedStore",
+          "SimdWholeRegisterStore"
+        ],
+        "bucket": "memory"
+      },
+      {
+        "count": 4,
+        "ops": [
+          "MemRead",
+          "MemWrite",
+          "FloatMemRead",
+          "FloatMemWrite",
+          "SimdUnitStrideLoad",
+          "SimdUnitStrideMaskLoad",
+          "SimdStridedLoad",
+          "SimdIndexedLoad",
+          "SimdUnitStrideFaultOnlyFirstLoad",
+          "SimdWholeRegisterLoad",
+          "SimdUnitStrideStore",
+          "SimdUnitStrideMaskStore",
+          "SimdStridedStore",
+          "SimdIndexedStore",
+          "SimdWholeRegisterStore"
+        ],
+        "bucket": "memory"
+      },
+      {
+        "count": 1,
+        "ops": [
+          "IprAccess"
+        ],
+        "bucket": "excluded"
+      }
+    ],
+    "operation_classes": {
+      "alu": [
+        "IntAlu"
+      ],
+      "mul": [
+        "IntMult",
+        "IntDiv"
+      ],
+      "fpu": [
+        "FloatAdd",
+        "FloatCmp",
+        "FloatCvt",
+        "FloatMult",
+        "FloatMultAcc",
+        "FloatDiv",
+        "FloatMisc",
+        "FloatSqrt",
+        "SimdAdd",
+        "SimdAddAcc",
+        "SimdAlu",
+        "SimdCmp",
+        "SimdCvt",
+        "SimdMisc",
+        "SimdMult",
+        "SimdMultAcc",
+        "SimdMatMultAcc",
+        "SimdShift",
+        "SimdShiftAcc",
+        "SimdDiv",
+        "SimdSqrt",
+        "SimdFloatAdd",
+        "SimdFloatAlu",
+        "SimdFloatCmp",
+        "SimdFloatCvt",
+        "SimdFloatDiv",
+        "SimdFloatMisc",
+        "SimdFloatMult",
+        "SimdFloatMultAcc",
+        "SimdFloatMatMultAcc",
+        "SimdFloatSqrt",
+        "SimdReduceAdd",
+        "SimdReduceAlu",
+        "SimdReduceCmp",
+        "SimdFloatReduceAdd",
+        "SimdFloatReduceCmp",
+        "SimdExt",
+        "SimdFloatExt",
+        "SimdConfig",
+        "SimdAes",
+        "SimdAesMix",
+        "SimdSha1Hash",
+        "SimdSha1Hash2",
+        "SimdSha256Hash",
+        "SimdSha256Hash2",
+        "SimdShaSigma2",
+        "SimdShaSigma3"
+      ],
+      "memory_separate_lsq": [
+        "MemRead",
+        "MemWrite",
+        "FloatMemRead",
+        "FloatMemWrite"
+      ],
+      "no_dedicated_fu": [
+        "No_OpClass"
+      ],
+      "must_be_observed_zero": [
+        "SimdPredAlu",
+        "Matrix",
+        "MatrixMov",
+        "MatrixOP",
+        "IprAccess",
+        "InstPrefetch",
+        "SimdUnitStrideLoad",
+        "SimdUnitStrideMaskLoad",
+        "SimdStridedLoad",
+        "SimdIndexedLoad",
+        "SimdUnitStrideFaultOnlyFirstLoad",
+        "SimdWholeRegisterLoad",
+        "SimdUnitStrideStore",
+        "SimdUnitStrideMaskStore",
+        "SimdStridedStore",
+        "SimdIndexedStore",
+        "SimdWholeRegisterStore",
+        "SimdUnitStrideSegmentedLoad",
+        "SimdUnitStrideSegmentedStore"
+      ],
+      "missing_bin_policy": "fail_even_for_expected_zero_bins",
+      "unknown_nonzero_policy": "fail",
+      "per_operation_equivalent_weight": 1
+    },
+    "duty_factors": {
+      "pipeline_duty_cycle": 1,
+      "IFU_duty_cycle": 1,
+      "LSU_duty_cycle": 1,
+      "MemManU_I_duty_cycle": 1,
+      "MemManU_D_duty_cycle": 1,
+      "ALU_duty_cycle": 1,
+      "MUL_duty_cycle": 1,
+      "FPU_duty_cycle": 1,
+      "ALU_cdb_duty_cycle": 1,
+      "MUL_cdb_duty_cycle": 1,
+      "FPU_cdb_duty_cycle": 1,
+      "BR_duty_cycle": 1
+    },
+    "source_suppressed_zero_counters": {
+      "executeStats0.numVecRegReads": "src/cpu/base.cc:1004-1005; prereq(self)",
+      "executeStats0.numVecRegWrites": "src/cpu/base.cc:1006-1007; prereq(self)",
+      "executeStats0.numVecPredRegReads": "src/cpu/base.cc:1000-1001; prereq(self)",
+      "executeStats0.numVecPredRegWrites": "src/cpu/base.cc:1002-1003; prereq(self)"
+    },
+    "timebase_policy": "scale_only_cycles_to_integer_mhz_preserving_exact_roi_seconds",
+    "proxy_formulas": {
+      "total_instructions": "decode.decodedInsts; speculative decoded gem5 uops",
+      "rename_writes": "executeStats0.numIntRegWrites",
+      "fp_rename_writes": "executeStats0.numFpRegWrites",
+      "branch_instructions": "branchPred.condPredicted",
+      "branch_mispredictions": "branchPred.corrected_0::DirectCond + corrected_0::IndirectCond",
+      "function_calls": "(branchPred.ras.pushes + branchPred.ras.pops) / 2",
+      "load_instructions": "executeStats0.numLoadInsts",
+      "store_instructions": "executeStats0.numStoreInsts",
+      "ialu_accesses": "sum(issued ALU operation classes)",
+      "mul_accesses": "sum(issued MUL operation classes)",
+      "fpu_accesses": "sum(issued scalar FP and shared SIMD operation classes)",
+      "cdb_mul_accesses": "mul_accesses",
+      "cdb_alu_accesses": "int_regfile_writes - mul_accesses; require nonnegative",
+      "cdb_fpu_accesses": "float_regfile_writes",
+      "instruction_buffer_size": "max(ceil(fetchQueueSize / peak_issue_width), minimum_physical_bundles=16)",
+      "memory_ports": "count of shared MemRead+MemWrite FU slots; not cache request cap"
+    },
+    "assumptions": [
+      "The global 45 nm HP, 1.0 V, 350 K reference is fixed and analytical; it is not the host CPU or HotSpot ambient. Caller must enforce these global values.",
+      "The common 48-bit physical and 48-bit virtual address widths use the guest CPUID LongModeAddressSize EAX=0x3030. This represents advertised guest address widths, not the host or the simulated RAM capacity.",
+      "The native 12,12 pipeline represents McPAT's generic OoO pipeline, not a measured or exact gem5 pipeline stage count.",
+      "The shared 64-entry gem5 IQ is represented by two native 32-entry class arrays; total entries are conserved but porting and sharing are approximations.",
+      "FP issue width equals issueWidth=4; native McPAT also uses it for FP decode ports. FP and integer class ports do not prove independent 4+4 issue capacity.",
+      "ALU=6, MUL=2, FPU-equivalent=10: four scalar simple, two scalar complex, and four shared SIMD units. Shared SIMD hardware is assigned exactly once. Physical FU equivalence has high uncertainty.",
+      "Each issued operation has equivalent weight 1. Do not multiply operation latency or SIMD lane count; native energy per operation is already a model.",
+      "The 32-bit native microinstruction, opcode widths 16/8, one fetch port, and one prediction port are fixed physical-representation assumptions.",
+      "CACTI's 16-row SRAM minimum pads the instruction buffer from 8 logical bundles (32 uops, 128 B) to 16 physical bundles (64 slots, 256 B). The simulated fetchQueueSize remains 32, no activity count is scaled, and the extra native storage is an explicit power-model approximation, not a change to gem5 or a calibrated error bound.",
+      "RAM renaming with zero checkpoints invokes native RRAT heuristics. One executed RF write is the named proxy for one RAT destination update; speculative cancellation and rollback are not separately measured.",
+      "The 38 integer names include 16 architectural GPRs, 16 micro names, and 6 special names. The 48 FP names include 8 MMX/x87 aliases, 32 XMM halves, and 8 micro FP names.",
+      "Native RAS uses function_calls for both reads and writes. Their arithmetic mean conserves total push+pop activity, not separate read/write energy.",
+      "The CDB proxy subtracts issued MUL/DIV from integer RF writes; remaining integer results include loads. FP CDB uses FP writes. Neither is a measured producer-class broadcast count.",
+      "All duty factors are fixed at 1; no guessed utilization discount is applied. Runtime pipeline and FU base-energy modeling therefore remains a documented source of uncertainty.",
+      "BTB payload is 8 bytes per target, one bank, one-cycle timing; native inferred tags differ from gem5's tagBits=16. Predictor storage uses native byte granularity.",
+      "TLB accesses/misses are rd+wr sums, including the gem5 instruction-fetch classification in wr counters. Base page geometry is 4 KiB; variable page-size circuitry is not represented.",
+      "Elapsed native cycles are scaled by the supplied exact timebase; activity event counts are never scaled. The measured gem5 cycle counters are retained in notes."
+    ],
+    "coverage_exclusions": [
+      "Separate condition-code RF and rename circuitry: configured numPhysCCRegs=1280, nonzero measured CC accesses, no native class component.",
+      "Miscellaneous/control register circuitry and accesses are not separately modeled.",
+      "Separate SimpleIndirectPredictor storage, history, and nonzero accesses are omitted; tournament/BTB/RAS are modeled.",
+      "One configured SimdPredAlu FU and one IprAccess FU are not separate native hardware components. Require their issued activity to be observed zero for this bounded pilot; zero activity does not imply zero area/leakage.",
+      "Dedicated vector/predicate/matrix register structures are not instantiated; require their observed access counters (where exported) and vector IQ activity to be zero.",
+      "The 64-byte gem5 fetch buffer is not a second separate native structure; native instruction buffer models fetchQueueSize as packed 32-bit uops.",
+      "gem5 sharing, bypass routing, register rollback, variable x86 decoding, and precise physical stage timing are not fully represented.",
+      "Template-only context_switches, TLB conflicts, decoded_stream_buffer_size, number_of_BPT, number_of_BTB and LSU_order are omitted: no active consumer in the selected native path, no invented measurements."
+    ]
+  },
+  "uncore": {
+    "version": 1,
+    "scope": "pipelined_l2_simsmall",
+    "on_chip_voltage_v": 1.0,
+    "device_type": 0,
+    "cache_activity": "checked_architectural_demand_request_surrogate",
+    "cache_throughput_cycles": 1,
+    "l1_latency_cycles": 1,
+    "l2_latency_cycles": 10,
+    "cache_timing_policy": "abstract_targets_preserve_CACTI_timing_warnings",
+    "aux_buffer_entries": 16,
+    "aux_buffer_policy": "generic_miss_fill_prefetch_writeback_overhead_not_measured_prefetching",
+    "peak_reference_duty_cycle": 1.0,
+    "excluded_peripheral_circuits": [
+      "network_interface_unit",
+      "PCIe_controller",
+      "flash_controller"
+    ],
+    "directory": {
+      "type": 1,
+      "entries": 32768,
+      "entry_bytes": 8,
+      "associativity": 16,
+      "banks": 1,
+      "throughput_cycles": 1,
+      "latency_cycles": 6,
+      "activity": "one_read_and_rewrite_per_L2_and_directory_state_event",
+      "miss_policy": "declared_ideal_all_hit",
+      "scope": "combined_L2_sharer_owner_state_and_memory_directory_surrogate"
+    },
+    "noc": {
+      "type": 1,
+      "flit_bits": 128,
+      "virtual_channels_per_port": 3,
+      "buffer_entries_per_vc": 8,
+      "horizontal_nodes": 5,
+      "vertical_nodes": 1,
+      "has_global_link": 1,
+      "link_throughput_cycles": 1,
+      "link_latency_cycles": 1,
+      "chip_coverage": 1.0,
+      "link_routing_over_percentage": 0.5,
+      "activity": "sum_forwarded_messages_times_per_message_ceiling_flits",
+      "layout": "McPAT_5_by_1_wire_length_proxy_for_full_connected_network"
+    },
+    "mc": {
+      "type": 0,
+      "clock_mhz": 800,
+      "peak_transfer_rate_mb_per_s": 12800,
+      "with_phy": 1,
+      "lvds": 0,
+      "request_window_entries": 96,
+      "io_buffer_entries": 64,
+      "addressbus_width_bits": 48,
+      "ecc_policy": "retain_McPAT_native_one_eighth_overhead",
+      "activity": "accepted_64_byte_MemCtrl_requests_including_DMA",
+      "external_dram_power_included": false
+    }
+  },
+  "reporting": {
+    "power_definition": "Runtime Dynamic + ungated Subthreshold Leakage + Gate Leakage",
+    "temperature_coupling": "Fixed 350 K leakage reference; no iterative thermal feedback",
+    "physical_cpu_calibration": false,
+    "sweep_ready": false,
+    "external_dram_and_host_power_included": false
+  }
+}

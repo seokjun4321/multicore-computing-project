@@ -1,0 +1,25 @@
+diff --git a/array.cc b/array.cc
+index 85e617b..8cde0a7 100644
+--- a/array.cc
++++ b/array.cc
+@@ -59,6 +59,10 @@ ArrayST::ArrayST(const InputParameter *configure_interface,
+ 	if (l_ip.power_gating && (l_ip.assoc==0)) {l_ip.power_gating = false;}
+ 	l_ip.error_checking();//not only do the error checking but also fill some missing parameters
+ 	optimize_array();
++    if (name == "L2cache") {
++        cerr.precision(17);
++        cerr << "ARRAY_TIMING_FINAL name=" << name << " access_time_s=" << local_result.access_time << " cycle_time_s=" << local_result.cycle_time << " target_latency_s=" << l_ip.latency << " target_throughput_s=" << l_ip.throughput << endl;
++    }
+ 
+ }
+ 
+@@ -66,7 +70,9 @@ ArrayST::ArrayST(const InputParameter *configure_interface,
+ void ArrayST::compute_base_power()
+     {
+ 	//l_ip.out_w               =l_ip.line_sz*8;
++    cerr << "ARRAY_TRACE_BEGIN name=" << name << " cache_sz=" << l_ip.cache_sz << " line_sz=" << l_ip.line_sz << " assoc=" << l_ip.assoc << " banks=" << l_ip.nbanks << " out_w=" << l_ip.out_w << " rw_ports=" << l_ip.num_rw_ports << " rd_ports=" << l_ip.num_rd_ports << " wr_ports=" << l_ip.num_wr_ports << " search_ports=" << l_ip.num_search_ports << " is_cache=" << l_ip.is_cache << " pure_ram=" << l_ip.pure_ram << " pure_cam=" << l_ip.pure_cam << " tag_w=" << l_ip.tag_w << endl;
+     local_result=cacti_interface(&l_ip);
++    cerr << "ARRAY_TRACE_END name=" << name << endl;
+ 	assert(local_result.cycle_time>0);
+ 	assert(local_result.access_time>0);
+ //    if (name == "Int FrontRAT")

@@ -1,0 +1,1456 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "errors": [],
+  "host_elapsed_seconds": 38.129244643001584,
+  "mcpat_returncode": 0,
+  "roi_seconds": "0.029799544293",
+  "model_scope": {
+    "power_definition": "Runtime Dynamic + ungated Subthreshold Leakage + Gate Leakage",
+    "temperature_coupling": "Fixed 350 K leakage reference; no iterative thermal feedback",
+    "physical_cpu_calibration": false,
+    "sweep_ready": false,
+    "external_dram_and_host_power_included": false
+  },
+  "power_result": {
+    "schema_version": 1,
+    "status": "PASS",
+    "scope": "McPAT printed-output parsing and accounting only",
+    "roi_seconds": 0.029799544293,
+    "roi_seconds_decimal": "0.029799544293",
+    "processor": {
+      "area_mm2": 156.301,
+      "peak_power_w": 255.197,
+      "reported_total_leakage_w": 20.3156,
+      "peak_dynamic_w": 234.881,
+      "subthreshold_leakage_w": 19.038,
+      "gate_leakage_w": 1.2776,
+      "runtime_dynamic_w": 23.0008,
+      "static_leakage_w": 20.3156,
+      "average_power_w": 43.3164,
+      "energy_j": 1.2908089804133052,
+      "dynamic_energy_j": 0.6854133583744344,
+      "static_energy_j": 0.6053956220388708
+    },
+    "summary_groups": [
+      {
+        "name": "Total Cores",
+        "annotation": "1 cores",
+        "indent": 2,
+        "line": 21,
+        "metrics": {
+          "area_mm2": 93.0816,
+          "peak_dynamic_w": 193.791,
+          "subthreshold_leakage_w": 11.5863,
+          "gate_leakage_w": 0.751394,
+          "runtime_dynamic_w": 22.6558
+        },
+        "printed_values": {
+          "area_mm2": "93.0816",
+          "peak_dynamic_w": "193.791",
+          "subthreshold_leakage_w": "11.5863",
+          "gate_leakage_w": "0.751394",
+          "runtime_dynamic_w": "22.6558"
+        },
+        "children": []
+      },
+      {
+        "name": "Total L2s",
+        "annotation": null,
+        "indent": 2,
+        "line": 29,
+        "metrics": {
+          "area_mm2": 37.0606,
+          "peak_dynamic_w": 8.80593,
+          "subthreshold_leakage_w": 5.18469,
+          "gate_leakage_w": 0.379471,
+          "runtime_dynamic_w": 0.0122453
+        },
+        "printed_values": {
+          "area_mm2": "37.0606",
+          "peak_dynamic_w": "8.80593",
+          "subthreshold_leakage_w": "5.18469",
+          "gate_leakage_w": "0.379471",
+          "runtime_dynamic_w": "0.0122453"
+        },
+        "children": []
+      },
+      {
+        "name": "Total First Level Directory",
+        "annotation": null,
+        "indent": 2,
+        "line": 37,
+        "metrics": {
+          "area_mm2": 2.45284,
+          "peak_dynamic_w": 0.612798,
+          "subthreshold_leakage_w": 0.628314,
+          "gate_leakage_w": 0.0263099,
+          "runtime_dynamic_w": 0.00547911
+        },
+        "printed_values": {
+          "area_mm2": "2.45284",
+          "peak_dynamic_w": "0.612798",
+          "subthreshold_leakage_w": "0.628314",
+          "gate_leakage_w": "0.0263099",
+          "runtime_dynamic_w": "0.00547911"
+        },
+        "children": []
+      },
+      {
+        "name": "Total NoCs (Network/Bus)",
+        "annotation": null,
+        "indent": 2,
+        "line": 45,
+        "metrics": {
+          "area_mm2": 19.8118,
+          "peak_dynamic_w": 28.9515,
+          "subthreshold_leakage_w": 1.46486,
+          "gate_leakage_w": 0.10881,
+          "runtime_dynamic_w": 0.0526423
+        },
+        "printed_values": {
+          "area_mm2": "19.8118",
+          "peak_dynamic_w": "28.9515",
+          "subthreshold_leakage_w": "1.46486",
+          "gate_leakage_w": "0.10881",
+          "runtime_dynamic_w": "0.0526423"
+        },
+        "children": []
+      },
+      {
+        "name": "Total MCs",
+        "annotation": "1 Memory Controllers",
+        "indent": 2,
+        "line": 53,
+        "metrics": {
+          "area_mm2": 3.8945,
+          "peak_dynamic_w": 2.72013,
+          "subthreshold_leakage_w": 0.173809,
+          "gate_leakage_w": 0.0116126,
+          "runtime_dynamic_w": 0.274627
+        },
+        "printed_values": {
+          "area_mm2": "3.8945",
+          "peak_dynamic_w": "2.72013",
+          "subthreshold_leakage_w": "0.173809",
+          "gate_leakage_w": "0.0116126",
+          "runtime_dynamic_w": "0.274627"
+        },
+        "children": []
+      }
+    ],
+    "components": [
+      {
+        "name": "Processor",
+        "annotation": null,
+        "indent": 0,
+        "line": 12,
+        "metrics": {
+          "area_mm2": 156.301,
+          "peak_power_w": 255.197,
+          "reported_total_leakage_w": 20.3156,
+          "peak_dynamic_w": 234.881,
+          "subthreshold_leakage_w": 19.038,
+          "gate_leakage_w": 1.2776,
+          "runtime_dynamic_w": 23.0008
+        },
+        "printed_values": {
+          "area_mm2": "156.301",
+          "peak_power_w": "255.197",
+          "reported_total_leakage_w": "20.3156",
+          "peak_dynamic_w": "234.881",
+          "subthreshold_leakage_w": "19.038",
+          "gate_leakage_w": "1.2776",
+          "runtime_dynamic_w": "23.0008"
+        },
+        "children": [
+          {
+            "name": "Total Cores",
+            "annotation": "1 cores",
+            "indent": 2,
+            "line": 21,
+            "metrics": {
+              "area_mm2": 93.0816,
+              "peak_dynamic_w": 193.791,
+              "subthreshold_leakage_w": 11.5863,
+              "gate_leakage_w": 0.751394,
+              "runtime_dynamic_w": 22.6558
+            },
+            "printed_values": {
+              "area_mm2": "93.0816",
+              "peak_dynamic_w": "193.791",
+              "subthreshold_leakage_w": "11.5863",
+              "gate_leakage_w": "0.751394",
+              "runtime_dynamic_w": "22.6558"
+            },
+            "children": []
+          },
+          {
+            "name": "Total L2s",
+            "annotation": null,
+            "indent": 2,
+            "line": 29,
+            "metrics": {
+              "area_mm2": 37.0606,
+              "peak_dynamic_w": 8.80593,
+              "subthreshold_leakage_w": 5.18469,
+              "gate_leakage_w": 0.379471,
+              "runtime_dynamic_w": 0.0122453
+            },
+            "printed_values": {
+              "area_mm2": "37.0606",
+              "peak_dynamic_w": "8.80593",
+              "subthreshold_leakage_w": "5.18469",
+              "gate_leakage_w": "0.379471",
+              "runtime_dynamic_w": "0.0122453"
+            },
+            "children": []
+          },
+          {
+            "name": "Total First Level Directory",
+            "annotation": null,
+            "indent": 2,
+            "line": 37,
+            "metrics": {
+              "area_mm2": 2.45284,
+              "peak_dynamic_w": 0.612798,
+              "subthreshold_leakage_w": 0.628314,
+              "gate_leakage_w": 0.0263099,
+              "runtime_dynamic_w": 0.00547911
+            },
+            "printed_values": {
+              "area_mm2": "2.45284",
+              "peak_dynamic_w": "0.612798",
+              "subthreshold_leakage_w": "0.628314",
+              "gate_leakage_w": "0.0263099",
+              "runtime_dynamic_w": "0.00547911"
+            },
+            "children": []
+          },
+          {
+            "name": "Total NoCs (Network/Bus)",
+            "annotation": null,
+            "indent": 2,
+            "line": 45,
+            "metrics": {
+              "area_mm2": 19.8118,
+              "peak_dynamic_w": 28.9515,
+              "subthreshold_leakage_w": 1.46486,
+              "gate_leakage_w": 0.10881,
+              "runtime_dynamic_w": 0.0526423
+            },
+            "printed_values": {
+              "area_mm2": "19.8118",
+              "peak_dynamic_w": "28.9515",
+              "subthreshold_leakage_w": "1.46486",
+              "gate_leakage_w": "0.10881",
+              "runtime_dynamic_w": "0.0526423"
+            },
+            "children": []
+          },
+          {
+            "name": "Total MCs",
+            "annotation": "1 Memory Controllers",
+            "indent": 2,
+            "line": 53,
+            "metrics": {
+              "area_mm2": 3.8945,
+              "peak_dynamic_w": 2.72013,
+              "subthreshold_leakage_w": 0.173809,
+              "gate_leakage_w": 0.0116126,
+              "runtime_dynamic_w": 0.274627
+            },
+            "printed_values": {
+              "area_mm2": "3.8945",
+              "peak_dynamic_w": "2.72013",
+              "subthreshold_leakage_w": "0.173809",
+              "gate_leakage_w": "0.0116126",
+              "runtime_dynamic_w": "0.274627"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Core",
+        "annotation": null,
+        "indent": 0,
+        "line": 62,
+        "metrics": {
+          "area_mm2": 93.0816,
+          "peak_dynamic_w": 193.791,
+          "subthreshold_leakage_w": 11.5863,
+          "gate_leakage_w": 0.751394,
+          "runtime_dynamic_w": 22.6558
+        },
+        "printed_values": {
+          "area_mm2": "93.0816",
+          "peak_dynamic_w": "193.791",
+          "subthreshold_leakage_w": "11.5863",
+          "gate_leakage_w": "0.751394",
+          "runtime_dynamic_w": "22.6558"
+        },
+        "children": [
+          {
+            "name": "Instruction Fetch Unit",
+            "annotation": null,
+            "indent": 6,
+            "line": 69,
+            "metrics": {
+              "area_mm2": 8.3957,
+              "peak_dynamic_w": 8.83138,
+              "subthreshold_leakage_w": 0.824319,
+              "gate_leakage_w": 0.048912,
+              "runtime_dynamic_w": 1.66172
+            },
+            "printed_values": {
+              "area_mm2": "8.3957",
+              "peak_dynamic_w": "8.83138",
+              "subthreshold_leakage_w": "0.824319",
+              "gate_leakage_w": "0.048912",
+              "runtime_dynamic_w": "1.66172"
+            },
+            "children": [
+              {
+                "name": "Instruction Cache",
+                "annotation": null,
+                "indent": 10,
+                "line": 76,
+                "metrics": {
+                  "area_mm2": 3.55385,
+                  "peak_dynamic_w": 6.09906,
+                  "subthreshold_leakage_w": 0.319752,
+                  "gate_leakage_w": 0.0241017,
+                  "runtime_dynamic_w": 0.54858
+                },
+                "printed_values": {
+                  "area_mm2": "3.55385",
+                  "peak_dynamic_w": "6.09906",
+                  "subthreshold_leakage_w": "0.319752",
+                  "gate_leakage_w": "0.0241017",
+                  "runtime_dynamic_w": "0.54858"
+                },
+                "children": []
+              },
+              {
+                "name": "Branch Target Buffer",
+                "annotation": null,
+                "indent": 10,
+                "line": 83,
+                "metrics": {
+                  "area_mm2": 1.06624,
+                  "peak_dynamic_w": 0.21074,
+                  "subthreshold_leakage_w": 0.101819,
+                  "gate_leakage_w": 0.00374736,
+                  "runtime_dynamic_w": 0.0246837
+                },
+                "printed_values": {
+                  "area_mm2": "1.06624",
+                  "peak_dynamic_w": "0.21074",
+                  "subthreshold_leakage_w": "0.101819",
+                  "gate_leakage_w": "0.00374736",
+                  "runtime_dynamic_w": "0.0246837"
+                },
+                "children": []
+              },
+              {
+                "name": "Branch Predictor",
+                "annotation": null,
+                "indent": 10,
+                "line": 90,
+                "metrics": {
+                  "area_mm2": 0.0101662,
+                  "peak_dynamic_w": 0.00819555,
+                  "subthreshold_leakage_w": 0.000834892,
+                  "gate_leakage_w": 6.15914e-05,
+                  "runtime_dynamic_w": 0.000459476
+                },
+                "printed_values": {
+                  "area_mm2": "0.0101662",
+                  "peak_dynamic_w": "0.00819555",
+                  "subthreshold_leakage_w": "0.000834892",
+                  "gate_leakage_w": "6.15914e-05",
+                  "runtime_dynamic_w": "0.000459476"
+                },
+                "children": [
+                  {
+                    "name": "Global Predictor",
+                    "annotation": null,
+                    "indent": 14,
+                    "line": 97,
+                    "metrics": {
+                      "area_mm2": 0.00168325,
+                      "peak_dynamic_w": 0.000938236,
+                      "subthreshold_leakage_w": 0.000162091,
+                      "gate_leakage_w": 1.32437e-05,
+                      "runtime_dynamic_w": 6.4192e-05
+                    },
+                    "printed_values": {
+                      "area_mm2": "0.00168325",
+                      "peak_dynamic_w": "0.000938236",
+                      "subthreshold_leakage_w": "0.000162091",
+                      "gate_leakage_w": "1.32437e-05",
+                      "runtime_dynamic_w": "6.4192e-05"
+                    },
+                    "children": []
+                  },
+                  {
+                    "name": "Local Predictor",
+                    "annotation": null,
+                    "indent": 14,
+                    "line": 104,
+                    "metrics": {},
+                    "printed_values": {},
+                    "children": []
+                  },
+                  {
+                    "name": "L1_Local Predictor",
+                    "annotation": null,
+                    "indent": 14,
+                    "line": 105,
+                    "metrics": {
+                      "area_mm2": 0.00168325,
+                      "peak_dynamic_w": 0.000938236,
+                      "subthreshold_leakage_w": 0.000162091,
+                      "gate_leakage_w": 1.32437e-05,
+                      "runtime_dynamic_w": 6.4192e-05
+                    },
+                    "printed_values": {
+                      "area_mm2": "0.00168325",
+                      "peak_dynamic_w": "0.000938236",
+                      "subthreshold_leakage_w": "0.000162091",
+                      "gate_leakage_w": "1.32437e-05",
+                      "runtime_dynamic_w": "6.4192e-05"
+                    },
+                    "children": []
+                  },
+                  {
+                    "name": "L2_Local Predictor",
+                    "annotation": null,
+                    "indent": 14,
+                    "line": 112,
+                    "metrics": {
+                      "area_mm2": 0.00168325,
+                      "peak_dynamic_w": 0.000938236,
+                      "subthreshold_leakage_w": 0.000162091,
+                      "gate_leakage_w": 1.32437e-05,
+                      "runtime_dynamic_w": 6.4192e-05
+                    },
+                    "printed_values": {
+                      "area_mm2": "0.00168325",
+                      "peak_dynamic_w": "0.000938236",
+                      "subthreshold_leakage_w": "0.000162091",
+                      "gate_leakage_w": "1.32437e-05",
+                      "runtime_dynamic_w": "6.4192e-05"
+                    },
+                    "children": []
+                  },
+                  {
+                    "name": "Chooser",
+                    "annotation": null,
+                    "indent": 14,
+                    "line": 119,
+                    "metrics": {
+                      "area_mm2": 0.00168325,
+                      "peak_dynamic_w": 0.000938236,
+                      "subthreshold_leakage_w": 0.000162091,
+                      "gate_leakage_w": 1.32437e-05,
+                      "runtime_dynamic_w": 6.4192e-05
+                    },
+                    "printed_values": {
+                      "area_mm2": "0.00168325",
+                      "peak_dynamic_w": "0.000938236",
+                      "subthreshold_leakage_w": "0.000162091",
+                      "gate_leakage_w": "1.32437e-05",
+                      "runtime_dynamic_w": "6.4192e-05"
+                    },
+                    "children": []
+                  },
+                  {
+                    "name": "RAS",
+                    "annotation": null,
+                    "indent": 14,
+                    "line": 126,
+                    "metrics": {
+                      "area_mm2": 0.00343315,
+                      "peak_dynamic_w": 0.00444261,
+                      "subthreshold_leakage_w": 0.000186528,
+                      "gate_leakage_w": 8.61641e-06,
+                      "runtime_dynamic_w": 0.000202708
+                    },
+                    "printed_values": {
+                      "area_mm2": "0.00343315",
+                      "peak_dynamic_w": "0.00444261",
+                      "subthreshold_leakage_w": "0.000186528",
+                      "gate_leakage_w": "8.61641e-06",
+                      "runtime_dynamic_w": "0.000202708"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "name": "Instruction Buffer",
+                "annotation": null,
+                "indent": 10,
+                "line": 133,
+                "metrics": {
+                  "area_mm2": 0.00716867,
+                  "peak_dynamic_w": 0.140461,
+                  "subthreshold_leakage_w": 0.000502888,
+                  "gate_leakage_w": 2.27951e-05,
+                  "runtime_dynamic_w": 0.100354
+                },
+                "printed_values": {
+                  "area_mm2": "0.00716867",
+                  "peak_dynamic_w": "0.140461",
+                  "subthreshold_leakage_w": "0.000502888",
+                  "gate_leakage_w": "2.27951e-05",
+                  "runtime_dynamic_w": "0.100354"
+                },
+                "children": []
+              },
+              {
+                "name": "Instruction Decoder",
+                "annotation": null,
+                "indent": 10,
+                "line": 140,
+                "metrics": {
+                  "area_mm2": 3.71876,
+                  "peak_dynamic_w": 2.15517,
+                  "subthreshold_leakage_w": 0.386154,
+                  "gate_leakage_w": 0.0185562,
+                  "runtime_dynamic_w": 0.769891
+                },
+                "printed_values": {
+                  "area_mm2": "3.71876",
+                  "peak_dynamic_w": "2.15517",
+                  "subthreshold_leakage_w": "0.386154",
+                  "gate_leakage_w": "0.0185562",
+                  "runtime_dynamic_w": "0.769891"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Renaming Unit",
+            "annotation": null,
+            "indent": 6,
+            "line": 147,
+            "metrics": {
+              "area_mm2": 0.41358,
+              "peak_dynamic_w": 5.68599,
+              "subthreshold_leakage_w": 0.0203791,
+              "gate_leakage_w": 0.00268448,
+              "runtime_dynamic_w": 1.18877
+            },
+            "printed_values": {
+              "area_mm2": "0.41358",
+              "peak_dynamic_w": "5.68599",
+              "subthreshold_leakage_w": "0.0203791",
+              "gate_leakage_w": "0.00268448",
+              "runtime_dynamic_w": "1.18877"
+            },
+            "children": [
+              {
+                "name": "Int Front End RAT with 0 internal checkpoints",
+                "annotation": null,
+                "indent": 10,
+                "line": 154,
+                "metrics": {
+                  "area_mm2": 0.0882945,
+                  "peak_dynamic_w": 3.46829,
+                  "subthreshold_leakage_w": 0.000863482,
+                  "gate_leakage_w": 4.68793e-05,
+                  "runtime_dynamic_w": 0.27762
+                },
+                "printed_values": {
+                  "area_mm2": "0.0882945",
+                  "peak_dynamic_w": "3.46829",
+                  "subthreshold_leakage_w": "0.000863482",
+                  "gate_leakage_w": "4.68793e-05",
+                  "runtime_dynamic_w": "0.27762"
+                },
+                "children": []
+              },
+              {
+                "name": "FP Front End RAT with 0 internal checkpoints",
+                "annotation": null,
+                "indent": 10,
+                "line": 161,
+                "metrics": {
+                  "area_mm2": 0.0260422,
+                  "peak_dynamic_w": 1.71187,
+                  "subthreshold_leakage_w": 0.000399653,
+                  "gate_leakage_w": 2.33299e-05,
+                  "runtime_dynamic_w": 0.616656
+                },
+                "printed_values": {
+                  "area_mm2": "0.0260422",
+                  "peak_dynamic_w": "1.71187",
+                  "subthreshold_leakage_w": "0.000399653",
+                  "gate_leakage_w": "2.33299e-05",
+                  "runtime_dynamic_w": "0.616656"
+                },
+                "children": []
+              },
+              {
+                "name": "Free List",
+                "annotation": null,
+                "indent": 10,
+                "line": 168,
+                "metrics": {
+                  "area_mm2": 0.164831,
+                  "peak_dynamic_w": 0.140502,
+                  "subthreshold_leakage_w": 0.00189888,
+                  "gate_leakage_w": 8.62636e-05,
+                  "runtime_dynamic_w": 0.0246863
+                },
+                "printed_values": {
+                  "area_mm2": "0.164831",
+                  "peak_dynamic_w": "0.140502",
+                  "subthreshold_leakage_w": "0.00189888",
+                  "gate_leakage_w": "8.62636e-05",
+                  "runtime_dynamic_w": "0.0246863"
+                },
+                "children": []
+              },
+              {
+                "name": "Int Retire RAT",
+                "annotation": null,
+                "indent": 10,
+                "line": 175,
+                "metrics": {
+                  "area_mm2": 0.0171418,
+                  "peak_dynamic_w": 0.0215636,
+                  "subthreshold_leakage_w": 0.000340913,
+                  "gate_leakage_w": 2.53681e-05,
+                  "runtime_dynamic_w": 0.00416574
+                },
+                "printed_values": {
+                  "area_mm2": "0.0171418",
+                  "peak_dynamic_w": "0.0215636",
+                  "subthreshold_leakage_w": "0.000340913",
+                  "gate_leakage_w": "2.53681e-05",
+                  "runtime_dynamic_w": "0.00416574"
+                },
+                "children": []
+              },
+              {
+                "name": "FP Retire RAT",
+                "annotation": null,
+                "indent": 10,
+                "line": 182,
+                "metrics": {
+                  "area_mm2": 0.0135596,
+                  "peak_dynamic_w": 0.0259651,
+                  "subthreshold_leakage_w": 0.000357769,
+                  "gate_leakage_w": 1.93396e-05,
+                  "runtime_dynamic_w": 0.010157
+                },
+                "printed_values": {
+                  "area_mm2": "0.0135596",
+                  "peak_dynamic_w": "0.0259651",
+                  "subthreshold_leakage_w": "0.000357769",
+                  "gate_leakage_w": "1.93396e-05",
+                  "runtime_dynamic_w": "0.010157"
+                },
+                "children": []
+              },
+              {
+                "name": "FP Free List",
+                "annotation": null,
+                "indent": 10,
+                "line": 189,
+                "metrics": {
+                  "area_mm2": 0.0641928,
+                  "peak_dynamic_w": 0.100041,
+                  "subthreshold_leakage_w": 0.0012627,
+                  "gate_leakage_w": 6.10214e-05,
+                  "runtime_dynamic_w": 0.0377231
+                },
+                "printed_values": {
+                  "area_mm2": "0.0641928",
+                  "peak_dynamic_w": "0.100041",
+                  "subthreshold_leakage_w": "0.0012627",
+                  "gate_leakage_w": "6.10214e-05",
+                  "runtime_dynamic_w": "0.0377231"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Load Store Unit",
+            "annotation": null,
+            "indent": 6,
+            "line": 196,
+            "metrics": {
+              "area_mm2": 53.6026,
+              "peak_dynamic_w": 153.899,
+              "subthreshold_leakage_w": 3.92547,
+              "gate_leakage_w": 0.267516,
+              "runtime_dynamic_w": 11.9656
+            },
+            "printed_values": {
+              "area_mm2": "53.6026",
+              "peak_dynamic_w": "153.899",
+              "subthreshold_leakage_w": "3.92547",
+              "gate_leakage_w": "0.267516",
+              "runtime_dynamic_w": "11.9656"
+            },
+            "children": [
+              {
+                "name": "Data Cache",
+                "annotation": null,
+                "indent": 10,
+                "line": 203,
+                "metrics": {
+                  "area_mm2": 46.9943,
+                  "peak_dynamic_w": 150.065,
+                  "subthreshold_leakage_w": 3.78583,
+                  "gate_leakage_w": 0.257286,
+                  "runtime_dynamic_w": 11.0204
+                },
+                "printed_values": {
+                  "area_mm2": "46.9943",
+                  "peak_dynamic_w": "150.065",
+                  "subthreshold_leakage_w": "3.78583",
+                  "gate_leakage_w": "0.257286",
+                  "runtime_dynamic_w": "11.0204"
+                },
+                "children": []
+              },
+              {
+                "name": "LoadQ",
+                "annotation": null,
+                "indent": 10,
+                "line": 210,
+                "metrics": {
+                  "area_mm2": 0.849699,
+                  "peak_dynamic_w": 1.80816,
+                  "subthreshold_leakage_w": 0.0621942,
+                  "gate_leakage_w": 0.00390374,
+                  "runtime_dynamic_w": 0.242496
+                },
+                "printed_values": {
+                  "area_mm2": "0.849699",
+                  "peak_dynamic_w": "1.80816",
+                  "subthreshold_leakage_w": "0.0621942",
+                  "gate_leakage_w": "0.00390374",
+                  "runtime_dynamic_w": "0.242496"
+                },
+                "children": []
+              },
+              {
+                "name": "StoreQ",
+                "annotation": null,
+                "indent": 10,
+                "line": 217,
+                "metrics": {
+                  "area_mm2": 0.849699,
+                  "peak_dynamic_w": 1.80816,
+                  "subthreshold_leakage_w": 0.0621942,
+                  "gate_leakage_w": 0.00390374,
+                  "runtime_dynamic_w": 0.484992
+                },
+                "printed_values": {
+                  "area_mm2": "0.849699",
+                  "peak_dynamic_w": "1.80816",
+                  "subthreshold_leakage_w": "0.0621942",
+                  "gate_leakage_w": "0.00390374",
+                  "runtime_dynamic_w": "0.484992"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Memory Management Unit",
+            "annotation": null,
+            "indent": 6,
+            "line": 224,
+            "metrics": {
+              "area_mm2": 0.489825,
+              "peak_dynamic_w": 0.623589,
+              "subthreshold_leakage_w": 0.0470495,
+              "runtime_dynamic_w": 0.274223
+            },
+            "printed_values": {
+              "area_mm2": "0.489825",
+              "peak_dynamic_w": "0.623589",
+              "subthreshold_leakage_w": "0.0470495",
+              "runtime_dynamic_w": "0.274223"
+            },
+            "children": [
+              {
+                "name": "Itlb",
+                "annotation": null,
+                "indent": 10,
+                "line": 230,
+                "metrics": {
+                  "area_mm2": 0.0371199,
+                  "peak_dynamic_w": 0.0417437,
+                  "subthreshold_leakage_w": 0.00407304,
+                  "gate_leakage_w": 0.00023604,
+                  "runtime_dynamic_w": 0.00762625
+                },
+                "printed_values": {
+                  "area_mm2": "0.0371199",
+                  "peak_dynamic_w": "0.0417437",
+                  "subthreshold_leakage_w": "0.00407304",
+                  "gate_leakage_w": "0.00023604",
+                  "runtime_dynamic_w": "0.00762625"
+                },
+                "children": []
+              },
+              {
+                "name": "Dtlb",
+                "annotation": null,
+                "indent": 10,
+                "line": 237,
+                "metrics": {
+                  "area_mm2": 0.413188,
+                  "peak_dynamic_w": 0.364088,
+                  "subthreshold_leakage_w": 0.0277208,
+                  "gate_leakage_w": 0.00169437,
+                  "runtime_dynamic_w": 0.0488396
+                },
+                "printed_values": {
+                  "area_mm2": "0.413188",
+                  "peak_dynamic_w": "0.364088",
+                  "subthreshold_leakage_w": "0.0277208",
+                  "gate_leakage_w": "0.00169437",
+                  "runtime_dynamic_w": "0.0488396"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Execution Unit",
+            "annotation": null,
+            "indent": 6,
+            "line": 244,
+            "metrics": {
+              "area_mm2": 26.0798,
+              "peak_dynamic_w": 24.751,
+              "subthreshold_leakage_w": 5.24354,
+              "runtime_dynamic_w": 7.56545
+            },
+            "printed_values": {
+              "area_mm2": "26.0798",
+              "peak_dynamic_w": "24.751",
+              "subthreshold_leakage_w": "5.24354",
+              "runtime_dynamic_w": "7.56545"
+            },
+            "children": [
+              {
+                "name": "Register Files",
+                "annotation": null,
+                "indent": 10,
+                "line": 250,
+                "metrics": {
+                  "area_mm2": 1.29873,
+                  "peak_dynamic_w": 2.75642,
+                  "subthreshold_leakage_w": 0.0260724,
+                  "gate_leakage_w": 0.00115688,
+                  "runtime_dynamic_w": 0.475853
+                },
+                "printed_values": {
+                  "area_mm2": "1.29873",
+                  "peak_dynamic_w": "2.75642",
+                  "subthreshold_leakage_w": "0.0260724",
+                  "gate_leakage_w": "0.00115688",
+                  "runtime_dynamic_w": "0.475853"
+                },
+                "children": [
+                  {
+                    "name": "Integer RF",
+                    "annotation": null,
+                    "indent": 14,
+                    "line": 257,
+                    "metrics": {
+                      "area_mm2": 0.649364,
+                      "peak_dynamic_w": 1.81725,
+                      "subthreshold_leakage_w": 0.0130362,
+                      "gate_leakage_w": 0.000578438,
+                      "runtime_dynamic_w": 0.150379
+                    },
+                    "printed_values": {
+                      "area_mm2": "0.649364",
+                      "peak_dynamic_w": "1.81725",
+                      "subthreshold_leakage_w": "0.0130362",
+                      "gate_leakage_w": "0.000578438",
+                      "runtime_dynamic_w": "0.150379"
+                    },
+                    "children": []
+                  },
+                  {
+                    "name": "Floating Point RF",
+                    "annotation": null,
+                    "indent": 14,
+                    "line": 264,
+                    "metrics": {
+                      "area_mm2": 0.649364,
+                      "peak_dynamic_w": 0.93917,
+                      "subthreshold_leakage_w": 0.0130362,
+                      "gate_leakage_w": 0.000578438,
+                      "runtime_dynamic_w": 0.325474
+                    },
+                    "printed_values": {
+                      "area_mm2": "0.649364",
+                      "peak_dynamic_w": "0.93917",
+                      "subthreshold_leakage_w": "0.0130362",
+                      "gate_leakage_w": "0.000578438",
+                      "runtime_dynamic_w": "0.325474"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "name": "Instruction Scheduler",
+                "annotation": null,
+                "indent": 10,
+                "line": 271,
+                "metrics": {
+                  "area_mm2": 0.435918,
+                  "peak_dynamic_w": 1.04036,
+                  "subthreshold_leakage_w": 0.0214908,
+                  "gate_leakage_w": 0.00123156,
+                  "runtime_dynamic_w": 0.847548
+                },
+                "printed_values": {
+                  "area_mm2": "0.435918",
+                  "peak_dynamic_w": "1.04036",
+                  "subthreshold_leakage_w": "0.0214908",
+                  "gate_leakage_w": "0.00123156",
+                  "runtime_dynamic_w": "0.847548"
+                },
+                "children": [
+                  {
+                    "name": "Instruction Window",
+                    "annotation": null,
+                    "indent": 14,
+                    "line": 278,
+                    "metrics": {
+                      "area_mm2": 0.0535314,
+                      "peak_dynamic_w": 0.184274,
+                      "subthreshold_leakage_w": 0.00305051,
+                      "gate_leakage_w": 0.000208227,
+                      "runtime_dynamic_w": 0.090676
+                    },
+                    "printed_values": {
+                      "area_mm2": "0.0535314",
+                      "peak_dynamic_w": "0.184274",
+                      "subthreshold_leakage_w": "0.00305051",
+                      "gate_leakage_w": "0.000208227",
+                      "runtime_dynamic_w": "0.090676"
+                    },
+                    "children": []
+                  },
+                  {
+                    "name": "FP Instruction Window",
+                    "annotation": null,
+                    "indent": 14,
+                    "line": 285,
+                    "metrics": {
+                      "area_mm2": 0.1839,
+                      "peak_dynamic_w": 0.466448,
+                      "subthreshold_leakage_w": 0.0120747,
+                      "gate_leakage_w": 0.0007753,
+                      "runtime_dynamic_w": 0.274847
+                    },
+                    "printed_values": {
+                      "area_mm2": "0.1839",
+                      "peak_dynamic_w": "0.466448",
+                      "subthreshold_leakage_w": "0.0120747",
+                      "gate_leakage_w": "0.0007753",
+                      "runtime_dynamic_w": "0.274847"
+                    },
+                    "children": []
+                  },
+                  {
+                    "name": "ROB",
+                    "annotation": null,
+                    "indent": 14,
+                    "line": 292,
+                    "metrics": {
+                      "area_mm2": 0.198487,
+                      "peak_dynamic_w": 0.389636,
+                      "subthreshold_leakage_w": 0.00636564,
+                      "gate_leakage_w": 0.00024803,
+                      "runtime_dynamic_w": 0.482026
+                    },
+                    "printed_values": {
+                      "area_mm2": "0.198487",
+                      "peak_dynamic_w": "0.389636",
+                      "subthreshold_leakage_w": "0.00636564",
+                      "gate_leakage_w": "0.00024803",
+                      "runtime_dynamic_w": "0.482026"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "name": "Integer ALUs (Count: 6 )",
+                "annotation": null,
+                "indent": 10,
+                "line": 299,
+                "metrics": {
+                  "area_mm2": 0.47087,
+                  "peak_dynamic_w": 1.81555,
+                  "subthreshold_leakage_w": 0.350396,
+                  "gate_leakage_w": 0.0221076,
+                  "runtime_dynamic_w": 0.365948
+                },
+                "printed_values": {
+                  "area_mm2": "0.47087",
+                  "peak_dynamic_w": "1.81555",
+                  "subthreshold_leakage_w": "0.350396",
+                  "gate_leakage_w": "0.0221076",
+                  "runtime_dynamic_w": "0.365948"
+                },
+                "children": []
+              },
+              {
+                "name": "Floating Point Units (FPUs) (Count: 10 )",
+                "annotation": null,
+                "indent": 10,
+                "line": 306,
+                "metrics": {
+                  "area_mm2": 23.2925,
+                  "peak_dynamic_w": 8.93697,
+                  "subthreshold_leakage_w": 4.33325,
+                  "gate_leakage_w": 0.273398,
+                  "runtime_dynamic_w": 1.33715
+                },
+                "printed_values": {
+                  "area_mm2": "23.2925",
+                  "peak_dynamic_w": "8.93697",
+                  "subthreshold_leakage_w": "4.33325",
+                  "gate_leakage_w": "0.273398",
+                  "runtime_dynamic_w": "1.33715"
+                },
+                "children": []
+              },
+              {
+                "name": "Complex ALUs (Mul/Div) (Count: 2 )",
+                "annotation": null,
+                "indent": 10,
+                "line": 313,
+                "metrics": {
+                  "area_mm2": 0.47087,
+                  "peak_dynamic_w": 1.3042,
+                  "subthreshold_leakage_w": 0.350396,
+                  "gate_leakage_w": 0.0221076,
+                  "runtime_dynamic_w": 0.14078
+                },
+                "printed_values": {
+                  "area_mm2": "0.47087",
+                  "peak_dynamic_w": "1.3042",
+                  "subthreshold_leakage_w": "0.350396",
+                  "gate_leakage_w": "0.0221076",
+                  "runtime_dynamic_w": "0.14078"
+                },
+                "children": []
+              },
+              {
+                "name": "Results Broadcast Bus",
+                "annotation": null,
+                "indent": 10,
+                "line": 320,
+                "metrics": {
+                  "area_overhead_mm2": 0.0714291,
+                  "peak_dynamic_w": 8.67975,
+                  "subthreshold_leakage_w": 0.146675,
+                  "gate_leakage_w": 0.0092542,
+                  "runtime_dynamic_w": 4.18042
+                },
+                "printed_values": {
+                  "area_overhead_mm2": "0.0714291",
+                  "peak_dynamic_w": "8.67975",
+                  "subthreshold_leakage_w": "0.146675",
+                  "gate_leakage_w": "0.0092542",
+                  "runtime_dynamic_w": "4.18042"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "L2",
+        "annotation": null,
+        "indent": 0,
+        "line": 328,
+        "metrics": {
+          "area_mm2": 37.0606,
+          "peak_dynamic_w": 8.80593,
+          "subthreshold_leakage_w": 5.18469,
+          "gate_leakage_w": 0.379471,
+          "runtime_dynamic_w": 0.0122453
+        },
+        "printed_values": {
+          "area_mm2": "37.0606",
+          "peak_dynamic_w": "8.80593",
+          "subthreshold_leakage_w": "5.18469",
+          "gate_leakage_w": "0.379471",
+          "runtime_dynamic_w": "0.0122453"
+        },
+        "children": []
+      },
+      {
+        "name": "First Level Directory",
+        "annotation": null,
+        "indent": 0,
+        "line": 336,
+        "metrics": {
+          "area_mm2": 2.45284,
+          "peak_dynamic_w": 0.612798,
+          "subthreshold_leakage_w": 0.628314,
+          "gate_leakage_w": 0.0263099,
+          "runtime_dynamic_w": 0.00547911
+        },
+        "printed_values": {
+          "area_mm2": "2.45284",
+          "peak_dynamic_w": "0.612798",
+          "subthreshold_leakage_w": "0.628314",
+          "gate_leakage_w": "0.0263099",
+          "runtime_dynamic_w": "0.00547911"
+        },
+        "children": []
+      },
+      {
+        "name": "Memory Controller",
+        "annotation": null,
+        "indent": 0,
+        "line": 344,
+        "metrics": {
+          "area_mm2": 3.8945,
+          "peak_dynamic_w": 2.72013,
+          "subthreshold_leakage_w": 0.173809,
+          "gate_leakage_w": 0.0116126,
+          "runtime_dynamic_w": 0.274627
+        },
+        "printed_values": {
+          "area_mm2": "3.8945",
+          "peak_dynamic_w": "2.72013",
+          "subthreshold_leakage_w": "0.173809",
+          "gate_leakage_w": "0.0116126",
+          "runtime_dynamic_w": "0.274627"
+        },
+        "children": [
+          {
+            "name": "Front End Engine",
+            "annotation": null,
+            "indent": 6,
+            "line": 351,
+            "metrics": {
+              "area_mm2": 0.288737,
+              "peak_dynamic_w": 0.313333,
+              "subthreshold_leakage_w": 0.0262328,
+              "gate_leakage_w": 0.00230154,
+              "runtime_dynamic_w": 0.0314853
+            },
+            "printed_values": {
+              "area_mm2": "0.288737",
+              "peak_dynamic_w": "0.313333",
+              "subthreshold_leakage_w": "0.0262328",
+              "gate_leakage_w": "0.00230154",
+              "runtime_dynamic_w": "0.0314853"
+            },
+            "children": []
+          },
+          {
+            "name": "Transaction Engine",
+            "annotation": null,
+            "indent": 6,
+            "line": 358,
+            "metrics": {
+              "area_mm2": 1.19319,
+              "peak_dynamic_w": 0.395474,
+              "subthreshold_leakage_w": 0.0488347,
+              "gate_leakage_w": 0.00308113,
+              "runtime_dynamic_w": 0.0399136
+            },
+            "printed_values": {
+              "area_mm2": "1.19319",
+              "peak_dynamic_w": "0.395474",
+              "subthreshold_leakage_w": "0.0488347",
+              "gate_leakage_w": "0.00308113",
+              "runtime_dynamic_w": "0.0399136"
+            },
+            "children": []
+          },
+          {
+            "name": "PHY",
+            "annotation": null,
+            "indent": 6,
+            "line": 365,
+            "metrics": {
+              "area_mm2": 2.41257,
+              "peak_dynamic_w": 2.01133,
+              "subthreshold_leakage_w": 0.0987418,
+              "gate_leakage_w": 0.00622993,
+              "runtime_dynamic_w": 0.203228
+            },
+            "printed_values": {
+              "area_mm2": "2.41257",
+              "peak_dynamic_w": "2.01133",
+              "subthreshold_leakage_w": "0.0987418",
+              "gate_leakage_w": "0.00622993",
+              "runtime_dynamic_w": "0.203228"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "NOC",
+        "annotation": null,
+        "indent": 0,
+        "line": 373,
+        "metrics": {
+          "area_mm2": 19.8118,
+          "peak_dynamic_w": 28.9515,
+          "subthreshold_leakage_w": 1.46486,
+          "gate_leakage_w": 0.10881,
+          "runtime_dynamic_w": 0.0526423
+        },
+        "printed_values": {
+          "area_mm2": "19.8118",
+          "peak_dynamic_w": "28.9515",
+          "subthreshold_leakage_w": "1.46486",
+          "gate_leakage_w": "0.10881",
+          "runtime_dynamic_w": "0.0526423"
+        },
+        "children": [
+          {
+            "name": "Router",
+            "annotation": null,
+            "indent": 6,
+            "line": 380,
+            "metrics": {
+              "area_mm2": 3.54299,
+              "peak_dynamic_w": 4.06546,
+              "subthreshold_leakage_w": 0.234679,
+              "gate_leakage_w": 0.0180841,
+              "runtime_dynamic_w": 0.0343993
+            },
+            "printed_values": {
+              "area_mm2": "3.54299",
+              "peak_dynamic_w": "4.06546",
+              "subthreshold_leakage_w": "0.234679",
+              "gate_leakage_w": "0.0180841",
+              "runtime_dynamic_w": "0.0343993"
+            },
+            "children": [
+              {
+                "name": "Virtual Channel Buffer",
+                "annotation": null,
+                "indent": 12,
+                "line": 387,
+                "metrics": {
+                  "area_mm2": 2.68541,
+                  "peak_dynamic_w": 2.91113,
+                  "subthreshold_leakage_w": 0.0773899,
+                  "gate_leakage_w": 0.00456194,
+                  "runtime_dynamic_w": 0.0246321
+                },
+                "printed_values": {
+                  "area_mm2": "2.68541",
+                  "peak_dynamic_w": "2.91113",
+                  "subthreshold_leakage_w": "0.0773899",
+                  "gate_leakage_w": "0.00456194",
+                  "runtime_dynamic_w": "0.0246321"
+                },
+                "children": []
+              },
+              {
+                "name": "Crossbar",
+                "annotation": null,
+                "indent": 12,
+                "line": 394,
+                "metrics": {
+                  "area_mm2": 0.118299,
+                  "peak_dynamic_w": 1.12726,
+                  "subthreshold_leakage_w": 0.15728,
+                  "gate_leakage_w": 0.0135216,
+                  "runtime_dynamic_w": 0.00953818
+                },
+                "printed_values": {
+                  "area_mm2": "0.118299",
+                  "peak_dynamic_w": "1.12726",
+                  "subthreshold_leakage_w": "0.15728",
+                  "gate_leakage_w": "0.0135216",
+                  "runtime_dynamic_w": "0.00953818"
+                },
+                "children": []
+              },
+              {
+                "name": "Arbiter",
+                "annotation": null,
+                "indent": 12,
+                "line": 401,
+                "metrics": {
+                  "peak_dynamic_w": 0.0270715,
+                  "subthreshold_leakage_w": 8.4755e-06,
+                  "gate_leakage_w": 5.57551e-07,
+                  "runtime_dynamic_w": 0.000229061
+                },
+                "printed_values": {
+                  "peak_dynamic_w": "0.0270715",
+                  "subthreshold_leakage_w": "8.4755e-06",
+                  "gate_leakage_w": "5.57551e-07",
+                  "runtime_dynamic_w": "0.000229061"
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Per Router Links",
+            "annotation": null,
+            "indent": 6,
+            "line": 407,
+            "metrics": {
+              "area_mm2": 0.419362,
+              "peak_dynamic_w": 1.72483,
+              "subthreshold_leakage_w": 0.0582942,
+              "gate_leakage_w": 0.00367797,
+              "runtime_dynamic_w": 0.018243
+            },
+            "printed_values": {
+              "area_mm2": "0.419362",
+              "peak_dynamic_w": "1.72483",
+              "subthreshold_leakage_w": "0.0582942",
+              "gate_leakage_w": "0.00367797",
+              "runtime_dynamic_w": "0.018243"
+            },
+            "children": []
+          }
+        ]
+      }
+    ],
+    "accounting_checks": [
+      {
+        "name": "processor_total_leakage",
+        "status": "PASS",
+        "reported": 20.3156,
+        "sum": 20.3156,
+        "absolute_difference": 0.0,
+        "printed_rounding_allowance": 0.000105
+      },
+      {
+        "name": "processor_groups_area_mm2",
+        "status": "PASS",
+        "reported": 156.301,
+        "sum": 156.30134,
+        "absolute_difference": 0.00034,
+        "printed_rounding_allowance": 0.00066
+      },
+      {
+        "name": "processor_groups_runtime_dynamic_w",
+        "status": "PASS",
+        "reported": 23.0008,
+        "sum": 23.00079371,
+        "absolute_difference": 6.29e-06,
+        "printed_rounding_allowance": 0.000100605
+      },
+      {
+        "name": "processor_groups_subthreshold_leakage_w",
+        "status": "PASS",
+        "reported": 19.038,
+        "sum": 19.037973,
+        "absolute_difference": 2.7e-05,
+        "printed_rounding_allowance": 0.000111
+      },
+      {
+        "name": "processor_groups_gate_leakage_w",
+        "status": "PASS",
+        "reported": 1.2776,
+        "sum": 1.2775975,
+        "absolute_difference": 2.5e-06,
+        "printed_rounding_allowance": 6.6e-06
+      },
+      {
+        "name": "processor_groups_peak_dynamic_w",
+        "status": "PASS",
+        "reported": 234.881,
+        "sum": 234.881358,
+        "absolute_difference": 0.000358,
+        "printed_rounding_allowance": 0.0010605
+      },
+      {
+        "name": "processor_peak_power",
+        "status": "PASS",
+        "reported": 255.197,
+        "sum": 255.1966,
+        "absolute_difference": 0.0004,
+        "printed_rounding_allowance": 0.001055
+      }
+    ],
+    "source_warnings": [
+      {
+        "line": 3,
+        "text": "Warning: L2cache array structure cannot satisfy latency constraint."
+      }
+    ],
+    "timing_constraint_warnings": [
+      {
+        "line": 3,
+        "text": "Warning: L2cache array structure cannot satisfy latency constraint."
+      }
+    ],
+    "timing_warning_free": false,
+    "timing_constraints_satisfied": false,
+    "unparsed_metadata": [
+      {
+        "line": 22,
+        "text": "Device Type= ITRS high performance device type"
+      },
+      {
+        "line": 30,
+        "text": "Device Type= ITRS high performance device type"
+      },
+      {
+        "line": 38,
+        "text": "Device Type= ITRS high performance device type"
+      },
+      {
+        "line": 46,
+        "text": "Device Type= ITRS high performance device type"
+      },
+      {
+        "line": 54,
+        "text": "Device Type= ITRS high performance device type"
+      }
+    ],
+    "leakage_policy": {
+      "longer_channel_device": 0,
+      "power_gating": 0,
+      "formula": "Runtime Dynamic + Subthreshold Leakage + Gate Leakage"
+    },
+    "coverage_warnings": [
+      "These are an abstract McPAT model's estimates, not measurements or calibration to a physical CPU.",
+      "Leakage uses the configured fixed evaluation temperature; no HotSpot temperature feedback is included.",
+      "Processor totals and Total groups overlap detailed Core/cache/NoC nodes. Do not sum flattened components.",
+      "Detailed nodes may represent homogeneous components with mixed per-instance/aggregate reporting; do not infer multiplicities from indentation.",
+      "Some nested McPAT nodes omit area or gate leakage; absent fields are unreported, never assumed zero.",
+      "Printed values have six significant digits; energy uses the exact supplied simulated ROI duration.",
+      "No stdout timing warning is not timing signoff. The caller must retain stderr, return code and input-model provenance."
+    ]
+  },
+  "stderr": "",
+  "power_is_declared_model_estimate": true,
+  "physical_accuracy_validated": false,
+  "sweep_ready": false,
+  "power_thermal_metrics_valid": false,
+  "full_experiment_row_complete": false,
+  "note": "PASS checks conversion and output accounting for the declared proxy model, not silicon accuracy or all 20 cases."
+}

@@ -1,0 +1,543 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "summary_sha256": "f770079820b3658267b2e8e1c98021d07b806440aef30dcc4bed961ec175c387",
+  "summary_csv_sha256": "62ccf5e00976790fd4fd00c23b2b04440345960b416bd0bde2cb57778563b2d8",
+  "verified_cases": 20,
+  "total_cases": 20,
+  "cases": {
+    "blackscholes_c1_w4": {
+      "status": "PASS",
+      "directories": {
+        "gem5": "/home/seokj/multicore-computing-project/problem1/results/m2-blackscholes-c1w4-mwjzcyx_",
+        "mcpat": "/home/seokj/multicore-computing-project/problem1/results/m3-mcpat-c1w4-o_7_1ji3",
+        "hotspot": "/home/seokj/multicore-computing-project/problem1/results/m4-hotspot-svudii_d"
+      },
+      "component_power_w": {
+        "core0_logic": 19.025273672153617,
+        "core0_l1i": 0.8919962524587658,
+        "core0_l1d": 15.026002874294456,
+        "shared_l2": 5.576393674423602,
+        "directory1": 0.6601015330958787,
+        "noc": 1.6262615994407958,
+        "memory_controllers": 0.46007039413288714
+      }
+    },
+    "blackscholes_c4_w4": {
+      "status": "PASS",
+      "directories": {
+        "gem5": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/blackscholes_c4_w4/attempt-20261120T202853206829Z-zlnsol8v/gem5",
+        "mcpat": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/blackscholes_c4_w4/attempt-20261120T202853206829Z-zlnsol8v/mcpat",
+        "hotspot": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/blackscholes_c4_w4/attempt-20261120T202853206829Z-zlnsol8v/hotspot"
+      },
+      "component_power_w": {
+        "core0_logic": 18.788324100246296,
+        "core0_l1i": 0.8802548092162605,
+        "core0_l1d": 14.80982172028999,
+        "core1_logic": 18.763648075448433,
+        "core1_l1i": 0.878230807182265,
+        "core1_l1d": 14.781621691950726,
+        "core2_logic": 18.788396100318653,
+        "core2_l1i": 0.8805828095458803,
+        "core2_l1d": 14.869421780184323,
+        "core3_logic": 18.75736006912938,
+        "core3_l1i": 0.8771188060647734,
+        "core3_l1d": 14.764221674464794,
+        "shared_l2": 5.57767613975838,
+        "directory1": 0.6601180431032947,
+        "noc": 8.86026071821268,
+        "memory_controllers": 0.4730826548838881
+      }
+    },
+    "blackscholes_c8_w4": {
+      "status": "PASS",
+      "directories": {
+        "gem5": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/blackscholes_c8_w4/attempt-20261122T154304113123Z-6b4p1o6t/gem5",
+        "mcpat": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/blackscholes_c8_w4/attempt-20261122T163043212511Z-_damgc7r/mcpat",
+        "hotspot": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/blackscholes_c8_w4/attempt-20261122T163043212511Z-_damgc7r/hotspot"
+      },
+      "component_power_w": {
+        "core0_logic": 17.838195245913564,
+        "core0_l1i": 0.8212721288560342,
+        "core0_l1d": 13.715899047449726,
+        "core1_logic": 17.905660074637016,
+        "core1_l1i": 0.8338870968297448,
+        "core1_l1d": 13.790418858262322,
+        "core2_logic": 17.83461025501497,
+        "core2_l1i": 0.8206971303158135,
+        "core2_l1d": 13.70715906963837,
+        "core3_logic": 17.84011624103663,
+        "core3_l1i": 0.8215011282746612,
+        "core3_l1d": 13.714349051384783,
+        "core4_logic": 17.906074073585977,
+        "core4_l1i": 0.8329230992770966,
+        "core4_l1d": 13.785368871082992,
+        "core5_logic": 18.03972973426725,
+        "core5_l1i": 0.84973705659061,
+        "core5_l1d": 14.204397807271976,
+        "core6_logic": 17.87504015237344,
+        "core6_l1i": 0.8256671176982425,
+        "core6_l1d": 13.775758895480347,
+        "core7_logic": 17.94433697644591,
+        "core7_l1i": 0.8376600872510537,
+        "core7_l1d": 13.8398687327213,
+        "shared_l2": 5.595858418070189,
+        "directory1": 0.666741940630048,
+        "noc": 44.93621455515688,
+        "memory_controllers": 0.49846715448309264
+      }
+    },
+    "blackscholes_c4_w2": {
+      "status": "PASS",
+      "directories": {
+        "gem5": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/blackscholes_c4_w2/attempt-20261120T211117604333Z-3kd1dts0/gem5",
+        "mcpat": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/blackscholes_c4_w2/attempt-20261120T211117604333Z-3kd1dts0/mcpat",
+        "hotspot": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/blackscholes_c4_w2/attempt-20261120T211117604333Z-3kd1dts0/hotspot"
+      },
+      "component_power_w": {
+        "core0_logic": 13.956461830962011,
+        "core0_l1i": 0.6507477120218772,
+        "core0_l1d": 10.4998098345661,
+        "core1_logic": 13.99104575398885,
+        "core1_l1i": 0.6540537046637557,
+        "core1_l1d": 10.57691966294337,
+        "core2_logic": 13.97298379418921,
+        "core2_l1i": 0.6526757077307526,
+        "core2_l1d": 10.528359771022735,
+        "core3_logic": 13.963233815889659,
+        "core3_l1i": 0.6517657097561278,
+        "core3_l1d": 10.512919805387344,
+        "shared_l2": 5.573719039294514,
+        "directory1": 0.6583821991495483,
+        "noc": 8.830314308983857,
+        "memory_controllers": 0.4671673494502906
+      }
+    },
+    "blackscholes_c4_w8": {
+      "status": "PASS",
+      "directories": {
+        "gem5": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/blackscholes_c4_w8/attempt-20261120T213720437038Z-5y5ii27_/gem5",
+        "mcpat": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/blackscholes_c4_w8/attempt-20261120T213720437038Z-5y5ii27_/mcpat",
+        "hotspot": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/blackscholes_c4_w8/attempt-20261120T213720437038Z-5y5ii27_/hotspot"
+      },
+      "component_power_w": {
+        "core0_logic": 26.702801646064827,
+        "core0_l1i": 1.1494209641830373,
+        "core0_l1d": 18.50638938774961,
+        "core1_logic": 26.770141563255127,
+        "core1_l1i": 1.1542809582065723,
+        "core1_l1d": 18.642789220015075,
+        "core2_logic": 26.680491673500004,
+        "core2_l1i": 1.1463309679828888,
+        "core2_l1d": 18.47418942734677,
+        "core3_logic": 26.744347594974656,
+        "core3_l1i": 1.1516749614112365,
+        "core3_l1d": 18.543789341757883,
+        "shared_l2": 5.583906291304145,
+        "directory1": 0.6623363636573548,
+        "noc": 8.917447808328854,
+        "memory_controllers": 0.4818218302619636
+      }
+    },
+    "canneal_c1_w4": {
+      "status": "PASS",
+      "directories": {
+        "gem5": "/home/seokj/multicore-computing-project/problem1/results/m2-canneal-c1w4-20261121-recovered",
+        "mcpat": "/home/seokj/multicore-computing-project/problem1/results/p1-early-model-20261121/canneal_c1_w4/attempt-20261120T202813768138Z-du8rxssp/mcpat",
+        "hotspot": "/home/seokj/multicore-computing-project/problem1/results/p1-early-model-20261121/canneal_c1_w4/attempt-20261120T202813768138Z-du8rxssp/hotspot"
+      },
+      "component_power_w": {
+        "core0_logic": 10.766398601458533,
+        "core0_l1i": 0.43832778228117847,
+        "core0_l1d": 6.256639099434861,
+        "shared_l2": 5.597457853864732,
+        "directory1": 0.6865324025948485,
+        "noc": 1.8073519976499755,
+        "memory_controllers": 0.6695322627158693
+      }
+    },
+    "canneal_c4_w4": {
+      "status": "PASS",
+      "directories": {
+        "gem5": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/canneal_c4_w4/attempt-20261120T220257776084Z-60d7fnge/gem5",
+        "mcpat": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/canneal_c4_w4/attempt-20261120T220257776084Z-60d7fnge/mcpat",
+        "hotspot": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/canneal_c4_w4/attempt-20261120T220257776084Z-60d7fnge/hotspot"
+      },
+      "component_power_w": {
+        "core0_logic": 10.568586045505553,
+        "core0_l1i": 0.42424446033836904,
+        "core0_l1d": 5.903672987349256,
+        "core1_logic": 10.570732547913213,
+        "core1_l1i": 0.42429796039837825,
+        "core1_l1d": 5.909262993619381,
+        "core2_logic": 10.567173543921196,
+        "core2_l1i": 0.42413696021778974,
+        "core2_l1d": 5.899562982739201,
+        "core3_logic": 10.567308344072398,
+        "core3_l1i": 0.4241421602236224,
+        "core3_l1d": 5.899512982683118,
+        "shared_l2": 5.675686151271372,
+        "directory1": 0.7597641655144585,
+        "noc": 9.841409227632871,
+        "memory_controllers": 1.1846464865998192
+      }
+    },
+    "canneal_c8_w4": {
+      "status": "PASS",
+      "directories": {
+        "gem5": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/canneal_c8_w4/attempt-20261121T023044568964Z-mwjxooeh/gem5",
+        "mcpat": "/home/seokj/multicore-computing-project/problem1/results/p1-noc-vector-recovery-20261121/matrix/canneal_c8_w4/attempt-20261121T065548279078Z-s_ao3qp9/mcpat",
+        "hotspot": "/home/seokj/multicore-computing-project/problem1/results/p1-noc-vector-recovery-20261121/matrix/canneal_c8_w4/attempt-20261121T065548279078Z-s_ao3qp9/hotspot"
+      },
+      "component_power_w": {
+        "core0_logic": 10.294235938371635,
+        "core0_l1i": 0.40391681759577586,
+        "core0_l1d": 5.43080306577466,
+        "core1_logic": 10.263615750253244,
+        "core1_l1i": 0.4014570185502564,
+        "core1_l1d": 5.378923085905748,
+        "core2_logic": 10.265643949466238,
+        "core2_l1i": 0.4014488185534382,
+        "core2_l1d": 5.38199308471449,
+        "core3_logic": 10.315961729941334,
+        "core3_l1i": 0.40517101710910647,
+        "core3_l1d": 5.464823052573821,
+        "core4_logic": 10.3160123299217,
+        "core4_l1i": 0.40488041722186846,
+        "core4_l1d": 5.465393052352642,
+        "core5_logic": 10.263183750420874,
+        "core5_l1i": 0.4014090185688819,
+        "core5_l1d": 5.378533086057081,
+        "core6_logic": 10.264243250009754,
+        "core6_l1i": 0.40151951852600437,
+        "core6_l1d": 5.379593085645767,
+        "core7_logic": 10.152936693200248,
+        "core7_l1i": 0.3936261215888942,
+        "core7_l1d": 5.228653144215279,
+        "shared_l2": 5.728001334944467,
+        "directory1": 0.809128111439464,
+        "noc": 46.78690233075359,
+        "memory_controllers": 1.5330014263237564
+      }
+    },
+    "canneal_c4_w2": {
+      "status": "PASS",
+      "directories": {
+        "gem5": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/canneal_c4_w2/attempt-20261121T064749197952Z-5g1tgsod/gem5",
+        "mcpat": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/canneal_c4_w2/attempt-20261122T163109382056Z-8pthjad2/mcpat",
+        "hotspot": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/canneal_c4_w2/attempt-20261122T163109382056Z-8pthjad2/hotspot"
+      },
+      "component_power_w": {
+        "core0_logic": 9.85425066649778,
+        "core0_l1i": 0.41634925966809516,
+        "core0_l1d": 5.899860737201552,
+        "core1_logic": 9.85656876216811,
+        "core1_l1i": 0.4163511596645464,
+        "core1_l1d": 5.902680731934447,
+        "core2_logic": 9.855610363958178,
+        "core2_l1i": 0.41609956013447663,
+        "core2_l1d": 5.900870735315106,
+        "core3_logic": 9.858729558132238,
+        "core3_l1i": 0.41682035878818996,
+        "core3_l1d": 5.912650713312807,
+        "shared_l2": 5.670500061946738,
+        "directory1": 0.7532002633958268,
+        "noc": 9.771327870343685,
+        "memory_controllers": 1.1378891975382344
+      }
+    },
+    "canneal_c4_w8": {
+      "status": "PASS",
+      "directories": {
+        "gem5": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/canneal_c4_w8/attempt-20261121T102901277290Z-mybpufi2/gem5",
+        "mcpat": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/canneal_c4_w8/attempt-20261122T163130020378Z-y4c5rkk7/mcpat",
+        "hotspot": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/canneal_c4_w8/attempt-20261122T163130020378Z-y4c5rkk7/hotspot"
+      },
+      "component_power_w": {
+        "core0_logic": 11.93937317871257,
+        "core0_l1i": 0.42815030657868614,
+        "core0_l1d": 5.935280580262127,
+        "core1_logic": 11.949608997140905,
+        "core1_l1i": 0.4281345065502401,
+        "core1_l1d": 5.949150605233405,
+        "core2_logic": 11.946842792160691,
+        "core2_l1i": 0.4279507062193301,
+        "core2_l1d": 5.941080590704335,
+        "core3_logic": 11.939378978723012,
+        "core3_l1i": 0.42788450610014495,
+        "core3_l1d": 5.933030576211271,
+        "shared_l2": 5.679659123562276,
+        "directory1": 0.7618966262774041,
+        "noc": 9.897904907726481,
+        "memory_controllers": 1.1980330178371197
+      }
+    },
+    "freqmine_c1_w4": {
+      "status": "PASS",
+      "directories": {
+        "gem5": "/home/seokj/multicore-computing-project/problem1/results/m2-freqmine-c1w4-20261121-recovered",
+        "mcpat": "/home/seokj/multicore-computing-project/problem1/results/p1-early-model-20261121/freqmine_c1_w4/attempt-20261120T192427166081Z-m_ek1n6m/mcpat",
+        "hotspot": "/home/seokj/multicore-computing-project/problem1/results/p1-early-model-20261121/freqmine_c1_w4/attempt-20261120T192427166081Z-m_ek1n6m/hotspot"
+      },
+      "component_power_w": {
+        "core0_logic": 13.044839024390503,
+        "core0_l1i": 0.8765156393286503,
+        "core0_l1d": 12.074068486702863,
+        "shared_l2": 5.592901919233528,
+        "directory1": 0.6728123575483538,
+        "noc": 1.733279421859264,
+        "memory_controllers": 0.5274831509368385
+      }
+    },
+    "freqmine_c4_w4": {
+      "status": "PASS",
+      "directories": {
+        "gem5": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/freqmine_c4_w4/attempt-20261121T141333791738Z-bhuhybpj/gem5",
+        "mcpat": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/freqmine_c4_w4/attempt-20261122T163150480375Z-ld3pfkds/mcpat",
+        "hotspot": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/freqmine_c4_w4/attempt-20261122T163150480375Z-ld3pfkds/hotspot"
+      },
+      "component_power_w": {
+        "core0_logic": 11.352757086691495,
+        "core0_l1i": 0.6136848638825279,
+        "core0_l1d": 8.260144550857884,
+        "core1_logic": 11.26379222064533,
+        "core1_l1i": 0.5938298937780304,
+        "core1_l1d": 8.012874923170196,
+        "core2_logic": 11.301537163813009,
+        "core2_l1i": 0.6046448774939781,
+        "core2_l1d": 8.062504848442732,
+        "core3_logic": 12.527527317847404,
+        "core3_l1i": 0.8044025767200765,
+        "core3_l1d": 11.172130166299603,
+        "shared_l2": 5.642471408247516,
+        "directory1": 0.7039123733665423,
+        "noc": 9.367439163165178,
+        "memory_controllers": 0.7168865655784937
+      }
+    },
+    "freqmine_c8_w4": {
+      "status": "PASS",
+      "directories": {
+        "gem5": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/freqmine_c8_w4/attempt-20261121T172509195349Z-z0b0slwl/gem5",
+        "mcpat": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/freqmine_c8_w4/attempt-20261122T163207490445Z-gm91lfl4/mcpat",
+        "hotspot": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/freqmine_c8_w4/attempt-20261122T163207490445Z-gm91lfl4/hotspot"
+      },
+      "component_power_w": {
+        "core0_logic": 10.760949832723524,
+        "core0_l1i": 0.523925436056961,
+        "core0_l1d": 6.962855147113261,
+        "core1_logic": 10.65228677530267,
+        "core1_l1i": 0.5037884254159538,
+        "core1_l1d": 6.605674958368416,
+        "core2_logic": 10.623505760093908,
+        "core2_l1i": 0.49904942291172116,
+        "core2_l1d": 6.520154913177031,
+        "core3_logic": 10.72092481157309,
+        "core3_l1i": 0.4991704229756613,
+        "core3_l1d": 6.925745127503201,
+        "core4_logic": 12.061849520158374,
+        "core4_l1i": 0.7521065566347855,
+        "core4_l1d": 9.995466749637208,
+        "core5_logic": 10.732497817688616,
+        "core5_l1i": 0.5011974240467901,
+        "core5_l1d": 6.930555130044953,
+        "core6_logic": 10.662597780751318,
+        "core6_l1i": 0.5042574256637877,
+        "core6_l1d": 6.600044955393352,
+        "core7_logic": 10.586935740769201,
+        "core7_l1i": 0.49355942001063713,
+        "core7_l1d": 6.45099487663077,
+        "shared_l2": 5.675727457465314,
+        "directory1": 0.731268011891935,
+        "noc": 45.8631837491025,
+        "memory_controllers": 0.9455363508950874
+      }
+    },
+    "freqmine_c4_w2": {
+      "status": "PASS",
+      "directories": {
+        "gem5": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/freqmine_c4_w2/attempt-20261121T214704109423Z-mk9b5l6z/gem5",
+        "mcpat": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/freqmine_c4_w2/attempt-20261122T163233799116Z-fns7zdrt/mcpat",
+        "hotspot": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/freqmine_c4_w2/attempt-20261122T163233799116Z-fns7zdrt/hotspot"
+      },
+      "component_power_w": {
+        "core0_logic": 10.172985290278572,
+        "core0_l1i": 0.5327451428595487,
+        "core0_l1d": 7.335449809152381,
+        "core1_logic": 10.910526305492672,
+        "core1_l1i": 0.6783029485065952,
+        "core1_l1d": 9.501066917558356,
+        "core2_logic": 10.128503349672133,
+        "core2_l1i": 0.5259371519497732,
+        "core2_l1d": 7.190300002960562,
+        "core3_logic": 10.097631390893257,
+        "core3_l1i": 0.5180891624286338,
+        "core3_l1d": 7.145430062872192,
+        "shared_l2": 5.622803282256883,
+        "directory1": 0.691976697638639,
+        "noc": 9.216692140245014,
+        "memory_controllers": 0.6582203452347918
+      }
+    },
+    "freqmine_c4_w8": {
+      "status": "PASS",
+      "directories": {
+        "gem5": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/freqmine_c4_w8/attempt-20261122T005205494544Z-1mqskzvm/gem5",
+        "mcpat": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/freqmine_c4_w8/attempt-20261122T163252063091Z-mreca9mn/mcpat",
+        "hotspot": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/freqmine_c4_w8/attempt-20261122T163252063091Z-mreca9mn/hotspot"
+      },
+      "component_power_w": {
+        "core0_logic": 15.251134204879808,
+        "core0_l1i": 0.9327254351108529,
+        "core0_l1d": 12.03128012379088,
+        "core1_logic": 13.382698853840099,
+        "core1_l1i": 0.6721326650931908,
+        "core1_l1d": 8.63821311829254,
+        "core2_logic": 13.46446378167966,
+        "core2_l1i": 0.6739976634472639,
+        "core2_l1d": 8.838482941547337,
+        "core3_logic": 13.388276848917322,
+        "core3_l1i": 0.6632646729195075,
+        "core3_l1d": 8.709303055553155,
+        "shared_l2": 5.655314235143701,
+        "directory1": 0.7126253819537282,
+        "noc": 9.494821337069727,
+        "memory_controllers": 0.7678256807612223
+      }
+    },
+    "streamcluster_c1_w4": {
+      "status": "PASS",
+      "directories": {
+        "gem5": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/streamcluster_c1_w4/attempt-20261120T162940391914Z-ygz63r6g/gem5",
+        "mcpat": "/home/seokj/multicore-computing-project/problem1/results/p1-early-model-20261121/streamcluster_c1_w4/attempt-20261120T183007236842Z-yhdjc5ll/mcpat",
+        "hotspot": "/home/seokj/multicore-computing-project/problem1/results/p1-early-model-20261121/streamcluster_c1_w4/attempt-20261120T183007236842Z-yhdjc5ll/hotspot"
+      },
+      "component_power_w": {
+        "core0_logic": 18.672526694169818,
+        "core0_l1i": 0.7955611107003864,
+        "core0_l1d": 18.46441900114885,
+        "shared_l2": 5.698012068920171,
+        "directory1": 0.715804130388034,
+        "noc": 2.129012179835941,
+        "memory_controllers": 0.4585648148367967
+      }
+    },
+    "streamcluster_c4_w4": {
+      "status": "PASS",
+      "directories": {
+        "gem5": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/streamcluster_c4_w4/attempt-20261122T041101295506Z-fai2ksct/gem5",
+        "mcpat": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/streamcluster_c4_w4/attempt-20261122T163310170128Z-sh320x4e/mcpat",
+        "hotspot": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/streamcluster_c4_w4/attempt-20261122T163310170128Z-sh320x4e/hotspot"
+      },
+      "component_power_w": {
+        "core0_logic": 16.901763639309525,
+        "core0_l1i": 0.7346053325999558,
+        "core0_l1d": 16.17361283860993,
+        "core1_logic": 16.203837527796065,
+        "core1_l1i": 0.6896313254140845,
+        "core1_l1d": 15.093312666001385,
+        "core2_logic": 16.98595465276142,
+        "core2_l1i": 0.7330143323457484,
+        "core2_l1d": 16.18281284007989,
+        "core3_logic": 17.11217067292801,
+        "core3_l1i": 0.74139833368533,
+        "core3_l1d": 16.339112865053245,
+        "shared_l2": 5.998106095505634,
+        "directory1": 0.8070510719358613,
+        "noc": 11.002208396020734,
+        "memory_controllers": 0.4617474099531872
+      }
+    },
+    "streamcluster_c8_w4": {
+      "status": "PASS",
+      "directories": {
+        "gem5": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/streamcluster_c8_w4/attempt-20261122T061544953620Z-iibf6wa3/gem5",
+        "mcpat": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/streamcluster_c8_w4/attempt-20261122T163326399532Z-v1l2shi1/mcpat",
+        "hotspot": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/streamcluster_c8_w4/attempt-20261122T163326399532Z-v1l2shi1/hotspot"
+      },
+      "component_power_w": {
+        "core0_logic": 15.545242584079237,
+        "core0_l1i": 0.6479419900013187,
+        "core0_l1d": 14.221411859047292,
+        "core1_logic": 15.441523703765188,
+        "core1_l1i": 0.6396609995571314,
+        "core1_l1d": 14.24151183585301,
+        "core2_logic": 15.56333456320208,
+        "core2_l1i": 0.6431499955310197,
+        "core2_l1d": 14.217511863547674,
+        "core3_logic": 15.672917436749401,
+        "core3_l1i": 0.6510669863952427,
+        "core3_l1d": 14.402411650183373,
+        "core4_logic": 15.568354557409277,
+        "core4_l1i": 0.6470299910537158,
+        "core4_l1d": 14.208111874394751,
+        "core5_logic": 15.553680574342257,
+        "core5_l1i": 0.6453039930454236,
+        "core5_l1d": 14.26301181104321,
+        "core6_logic": 15.53179959959171,
+        "core6_l1i": 0.6463849917980099,
+        "core6_l1d": 14.189911895396538,
+        "core7_logic": 15.53414259688802,
+        "core7_l1i": 0.6463419918476295,
+        "core7_l1d": 14.241411835968405,
+        "shared_l2": 6.278404574329455,
+        "directory1": 0.8882379018151438,
+        "noc": 49.4038177176841,
+        "memory_controllers": 0.46597862548043323
+      }
+    },
+    "streamcluster_c4_w2": {
+      "status": "PASS",
+      "directories": {
+        "gem5": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/streamcluster_c4_w2/attempt-20261122T100618157692Z-x96v37zz/gem5",
+        "mcpat": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/streamcluster_c4_w2/attempt-20261122T163351553902Z-goz94ddc/mcpat",
+        "hotspot": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/streamcluster_c4_w2/attempt-20261122T163351553902Z-goz94ddc/hotspot"
+      },
+      "component_power_w": {
+        "core0_logic": 13.64773123848499,
+        "core0_l1i": 0.5980844785034708,
+        "core0_l1d": 11.932936794387482,
+        "core1_logic": 13.603242223884873,
+        "core1_l1i": 0.5945534773446898,
+        "core1_l1d": 11.858156769846659,
+        "core2_logic": 13.599821222762191,
+        "core2_l1i": 0.5948644774467517,
+        "core2_l1d": 11.869466773558303,
+        "core3_logic": 13.661624243044308,
+        "core3_l1i": 0.6038314803894846,
+        "core3_l1d": 12.04349683067036,
+        "shared_l2": 5.888405366947424,
+        "directory1": 0.7681102847541503,
+        "noc": 10.435639271075983,
+        "memory_controllers": 0.46079506689888056
+      }
+    },
+    "streamcluster_c4_w8": {
+      "status": "PASS",
+      "directories": {
+        "gem5": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/streamcluster_c4_w8/attempt-20261122T123546984940Z-cty_k63_/gem5",
+        "mcpat": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/streamcluster_c4_w8/attempt-20261122T163409510843Z-vr8y4c1q/mcpat",
+        "hotspot": "/home/seokj/multicore-computing-project/problem1/results/p1-matrix/streamcluster_c4_w8/attempt-20261122T163409510843Z-vr8y4c1q/hotspot"
+      },
+      "component_power_w": {
+        "core0_logic": 20.253587273488904,
+        "core0_l1i": 0.7893454692634849,
+        "core0_l1d": 17.85979211464907,
+        "core1_logic": 19.24911936827171,
+        "core1_l1i": 0.7169145482069004,
+        "core1_l1d": 16.334193777418804,
+        "core2_logic": 20.271180254314082,
+        "core2_l1i": 0.7885524701277851,
+        "core2_l1d": 17.90649206375018,
+        "core3_logic": 20.772296708140654,
+        "core3_l1i": 0.800435457176361,
+        "core3_l1d": 18.35349157655952,
+        "shared_l2": 6.0302164076272184,
+        "directory1": 0.8179042551803725,
+        "noc": 11.175390362788235,
+        "memory_controllers": 0.46224789303671643
+      }
+    }
+  },
+  "errors": []
+}

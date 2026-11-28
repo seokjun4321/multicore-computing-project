@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "purpose": "m1_boot_inventory_only",
+  "status": "Temporary boot/inspection settings; not the O3 experimental baseline.",
+  "hardware": {
+    "isa": "X86",
+    "cpu_type": "KVM",
+    "cores": 1,
+    "threads_per_core": 1,
+    "clock": "3GHz",
+    "coherence_protocol": "MESI_Two_Level",
+    "cache_line_bytes": 64,
+    "cache": {
+      "l1i_size": "32KiB",
+      "l1i_assoc": 8,
+      "l1d_size": "32KiB",
+      "l1d_assoc": 8,
+      "l2_size": "256KiB",
+      "l2_assoc": 16,
+      "num_l2_banks": 1,
+      "prefetch_policy": "Disabled by the pinned MESI L1 controller implementation."
+    },
+    "memory": {
+      "model": "SingleChannelSimpleMemory",
+      "size": "2GiB",
+      "latency": "30ns",
+      "latency_var": "0ns",
+      "bandwidth": "12.8GiB/s"
+    }
+  },
+  "execution": {
+    "use_perf": false,
+    "resource_lock": "resources.lock.json",
+    "guest_script": "scripts/m1_guest_inventory.sh",
+    "kvm_quantum_policy": "gem5 v24.1.0.3 stdlib default: 0.001 simulated seconds",
+    "benchmark_execution": false,
+    "roi_measurement": false
+  },
+  "rationale": {
+    "cpu": "One KVM vCPU is sufficient for this boot and file inspection; no O3 widths are selected here.",
+    "memory": "2 GiB leaves host headroom. SimpleMemory avoids imposing a DRAM geometry for a boot-only run.",
+    "cache": "Retain the available MESI protocol; one L2 bank means 256 KiB total. KVM uses noncaching accesses, so this run is not a cache-performance experiment.",
+    "clock": "3 GHz is a temporary board clock following the reference example; it is not a measured KVM execution frequency.",
+    "remaining_defaults": "Other device, Ruby and kernel-argument defaults come from gem5 v24.1.0.3 and are preserved in config.json/config.ini. Revisit architecture/model assumptions before M2."
+  }
+}

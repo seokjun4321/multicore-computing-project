@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "kind": "actual_cloud_McPAT_execution_of_user_WSL_gem5_ROI",
+  "recorded_at_utc": "2026-11-19T13:17:33.708831+00:00",
+  "not_user_WSL_McPAT_execution": true,
+  "gem5_executed_in_this_validation": false,
+  "source_evidence_zip": {
+    "name": "m3-network-reset-409eux8o-evidence.zip",
+    "sha256": "7b5388b67b436e1005103bc76577e44680198c5f10202cbeb14f8f2380eba340"
+  },
+  "source_evidence_directory": "m2-blackscholes-c1w4-409eux8o",
+  "audited_inputs_sha256": {
+    "host_run.json": "9516f0185dc00419bfe03e019295dac664b2d36be81045b6e7e836906a89b607",
+    "m2_requested.json": "8f22eaa2da8b0291d959bf3543af3dbff788ae8780ec064562012323f2f9f623",
+    "m2_summary.json": "4e14318339c9afce67263a3457c91b28d346d12af9bb6def769af3ef4f0ced6f",
+    "m2_event_record.json": "d160e2a23afaaa0c46d62ba0857a61a701ad58fefb16a6dfe358ca8ba9b8a556",
+    "m2_config_check.json": "bbf187de4030c93f031f123681cb0adbf86c25ba56f2b0c09ad91ce66afc1e05",
+    "config.json": "37d228fab86329c589972274917df7b74ecdde086cea66c5ae7d50a7f1f8f87d",
+    "inputs/00-m2-o3-pilot.json": "63bcf572201dede3f3ca29c87c02cfcbc22835affa63b53fa5e2e648fb585c70",
+    "inputs/01-m2_o3_pilot.py": "5db50253372bcf3a6c4c879abd5fd4f3ad067fc95a95617317ba6c8e1727bae6",
+    "inputs/02-m2_guest_blackscholes.sh": "2df8de7de6c92fbf6e35d99d928ab05248506c5d97d9df886c80397194570cca",
+    "inputs/03-run_m2_pilot.py": "25991f14692f3f7ad1c2087d7e490c76b573f1eb88d33ab4fe7f534ce2962dd8",
+    "inputs/04-m2_contract.py": "029b9aefd25efc642da8122b8e0a0cc52b16666c4a46705be1343578b796bd1c",
+    "inputs/05-run_m1_boot.py": "c0ea18595c55642c5d5892f6ebd73a7d5007c0a2283f42afc3e01ca57b86ffdd",
+    "inputs/06-resources.lock.json": "94808e4782c3253040430ed01f78fd015823e338a7638580375263df8c73671d",
+    "inputs/07-gem5_stats_reset.py": "aacf9551fecef89f4c9b1d8582ffee797876da435152f69b65982b2057145646",
+    "inputs/08-gem5-simple-network-stats-reset.patch": "3ac8f4425167796b8e29680e020c19e98c7b7f6c59edc817021acc27e83468c3",
+    "inputs/09-gem5-stats-reset-build.json": "540695bdf340a279e7cf0cbd66669dc1dcdd1aa4f9d079eccc878058c958ea7c",
+    "readfile_0x4b54fabbe47e801b": "2df8de7de6c92fbf6e35d99d928ab05248506c5d97d9df886c80397194570cca",
+    "config.ini": "bc9e2c143c44ff77d1e1d58fbf00d29c714c928233ab13d7e91b3bd338fdb972",
+    "m2_events.jsonl": "92df5fcce58786678a2a30735f466e7ac70539c196e30061b8cd2d13e446e4b0",
+    "stats.txt": "b8767a46646343bbce43f7e557d539645ea248d1588bd21bd71dac8ab04d6870",
+    "roi_stats.txt": "a26a1aadb4a6ff94f900e3cc0d9eeeb22a45aa6e01e9ea1843dceaec185bb3e8",
+    "board.pc.com_1.device": "1584e9eec77e12802d47da181a63968f6ac24e9aa2fe1ea1763bc7e1a15bfc38",
+    "m2_network_reset_check.json": "e718a90451e8ec0f99c1db908fa64b2150f1c5a59ddd3c5dabc341c8d1c620f4"
+  },
+  "audit_checks": [
+    {
+      "name": "required_json_and_supported_profile",
+      "status": "PASS"
+    },
+    {
+      "name": "input_snapshot_hashes_and_requested_metadata",
+      "status": "PASS"
+    },
+    {
+      "name": "requested_architecture_and_recorded_configuration",
+      "status": "PASS"
+    },
+    {
+      "name": "config_json_ini_consistency",
+      "status": "PASS"
+    },
+    {
+      "name": "runtime_event_sequence_and_active_cpu",
+      "status": "PASS"
+    },
+    {
+      "name": "unique_roi_bytes_hash_and_summary_metrics",
+      "status": "PASS"
+    },
+    {
+      "name": "guest_completion_and_summary",
+      "status": "PASS"
+    },
+    {
+      "name": "summary_status_and_host_observations",
+      "status": "PASS"
+    },
+    {
+      "name": "single_core_roi_cycle_accounting",
+      "status": "PASS"
+    },
+    {
+      "name": "corrected_network_reset_proof",
+      "status": "PASS"
+    }
+  ],
+  "native_build": {
+    "source_head": "74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c",
+    "compatibility_patch_sha256": "ee34b9acbdbf1fdfefbadf0443b56095895593b0a962a4a568241e01e7bf48a6",
+    "binary_sha256": "22000c41f94a8cbd8b59d86975ab4fca74c9ae8ddc2ef267e6f07bd69aac7fde",
+    "command": "make -j2 CXX=g++ CC=gcc",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "machine": "x86_64",
+    "build_log_sha256": "800c5080e9e2a50274dae3b8de09c9d42b4f5c86dd9063e6446e2cc0d76e35f3",
+    "note": "Fresh separate pinned source worktree plus exact GCC patch; native compiler override avoids upstream -m32 requirement without editing makefile."
+  },
+  "native_run": {
+    "returncode": 0,
+    "host_elapsed_seconds": 38.129244643001584,
+    "pipeline_status": "PASS",
+    "input_xml_sha256": "28cdbeb9320b463e5b98fb02fa52380ce3687151ac2982b972e609eb92d35b51",
+    "stdout_sha256": "43966276389ae6d89cc6a8bfbfa24de167e890cdf356fc14bf84a38150f8016c",
+    "stderr_bytes": 0
+  },
+  "unit_and_regression_tests": {
+    "command": "M3_EVIDENCE_DIR=<corrected-evidence> python3 -m unittest discover -s problem1/tests -p test_m3_mcpat*.py -v",
+    "returncode": 0,
+    "tests": 22,
+    "cpu": 6,
+    "uncore_real_evidence": 9,
+    "output_parser": 7,
+    "status": "PASS",
+    "scope": "Mapping integrity, invalid inputs, explicit padding, exact time, nonduplicated output accounting; not physical calibration"
+  },
+  "default_plan_command": {
+    "returncode": 0,
+    "execution_mode": "plan_only"
+  },
+  "archive_check": {
+    "members": 21,
+    "crc_error_member": null,
+    "sha256": "16890634c5f202a76873a146507ab8718e04b962f92e4174bf24356ed942604e"
+  },
+  "release_code_matches_executed_input_hashes": true,
+  "reported_power": {
+    "area_mm2": 156.301,
+    "peak_power_w": 255.197,
+    "reported_total_leakage_w": 20.3156,
+    "peak_dynamic_w": 234.881,
+    "subthreshold_leakage_w": 19.038,
+    "gate_leakage_w": 1.2776,
+    "runtime_dynamic_w": 23.0008,
+    "static_leakage_w": 20.3156,
+    "average_power_w": 43.3164,
+    "energy_j": 1.2908089804133052,
+    "dynamic_energy_j": 0.6854133583744344,
+    "static_energy_j": 0.6053956220388708
+  },
+  "model_warning_count": 1,
+  "timing_warning_free": false,
+  "physical_accuracy_validated": false,
+  "sweep_ready": false,
+  "full_experiment_row_complete": false,
+  "limits": [
+    "Native result includes an unresolved L2 latency warning.",
+    "Physical SRAM timing and gem5 controller timing need an explicit design review before final experimental conclusions.",
+    "Only this one-core blackscholes input is supported.",
+    "Unmodeled circuitry and generic physical proxies are recorded in configs/m3-mcpat-model.json and mapping.json.",
+    "HotSpot has not been connected."
+  ]
+}

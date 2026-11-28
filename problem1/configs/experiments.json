@@ -1,11 +1,14 @@
 {
-  "status": "Proposed experiment matrix; not an executable gem5 configuration.",
+  "status": "Experiment matrix consumed by scripts/run_p1_matrix.py.",
   "suite": "PARSEC 3.0",
   "measurement_region": "complete ROI",
   "first_run": "blackscholes_c1_w4",
   "second_run": "blackscholes_c4_w4",
   "configuration_count": 5,
   "unique_run_count": 20,
+  "current_milestone": "Modified-L2 blackscholes/c1_w4 raw ROI, McPAT and HotSpot PASS. Full-sweep results are recorded in results/p1-matrix/summary.json.",
+  "first_pilot_profile": "configs/m2-o3-l2-pipeline.json",
+  "first_pilot_profile_scope": "Validated blackscholes/c1_w4 reference, also used as the template for the other cases.",
   "normalization": {
     "core": {
       "baseline": "c1_w4",
@@ -16,14 +19,10 @@
       "formula": "baseline_roi_seconds / candidate_roi_seconds"
     }
   },
-  "temperature_metric": "Maximum steady-state temperature over silicon blocks, degrees Celsius; proposed team convention.",
+  "temperature_metric": "Maximum steady-state temperature over silicon blocks, in degrees Celsius, under sustained ROI-average power.",
   "unresolved_before_full_sweep": [
-    "current KVM access and actual guest boot/CPU switching; O3 pilot memory use and elapsed host time",
-    "kernel and disk-image versions/checksums",
-    "clock and remaining O3 parameters",
-    "cache/memory/interconnect model",
-    "McPAT technology/voltage/leakage assumptions",
-    "floorplan and cooling conditions"
+    "Complete full-system O3 runs on all hardware/workload combinations, including multicore bootstrap and correct whole benchmark ROI.",
+    "Validate the multicore core/cache activity and NoC mappings against measured ROI output."
   ],
   "configurations": [
     {
@@ -379,6 +378,6 @@
       "result_directory": "results/streamcluster/c4_w8"
     }
   ],
-  "updated_on": "2026-11-19",
-  "result_directory_note": "Each result_directory is a case base relative to problem1/. The future runner must append a unique run_id for each attempt and preserve earlier raw outputs."
+  "updated_on": "2026-11-21",
+  "result_directory_note": "The matrix runner records unique attempts and preserves raw stage results. See results/p1-matrix."
 }

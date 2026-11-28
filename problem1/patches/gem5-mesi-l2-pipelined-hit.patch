@@ -1,0 +1,179 @@
+--- a/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm
++++ b/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm
+@@ -42,6 +42,11 @@
+  : CacheMemory * L2cache;
+    Cycles l2_request_latency := 2;
+    Cycles l2_response_latency := 2;
++   // This models the time from an L2 direct data-hit transition to its
++   // response becoming ready at the output queue. Unlike dataAccessLatency,
++   // it does not reserve a bank for the duration of the response delay.
++   // Default 2 reproduces the pre-experiment direct-hit response path.
++   Cycles l2_hit_data_latency := 2;
+    Cycles to_l1_latency := 1;
+ 
+   // Message Queues
+@@ -126,6 +131,14 @@
+     Exclusive_Unblock, desc="Unblock from L1 requestor";
+ 
+     MEM_Inv, desc="Invalidation from directory";
++  }
++
++  // Resource annotations are checked before the transition executes.
++  // The L2 RubyCache's dataAccessLatency=1 means a one-cycle bank
++  // initiation interval when resourceStalls=true (NOT SRAM latency).
++  enumeration(RequestType, desc="L2 bank initiation requests") {
++    DataArrayRead, desc="Read cached data";
++    DataArrayWrite, desc="Write or fill cached data";
+   }
+ 
+   // TYPES
+@@ -296,6 +309,28 @@
+   bool isDirty(Entry cache_entry) {
+     assert(is_valid(cache_entry));
+     return cache_entry.Dirty;
++  }
++
++  // The MESI controller previously did not request RubyCache array ports.
++  // Reserve only when a transition actually reads or writes the data array.
++  // Read and write share one physical data-array bank budget.
++  void recordRequestType(RequestType request_type, Addr addr) {
++    if (request_type == RequestType:DataArrayRead) {
++      L2cache.recordRequestType(CacheRequestType:DataArrayRead, addr);
++    } else if (request_type == RequestType:DataArrayWrite) {
++      L2cache.recordRequestType(CacheRequestType:DataArrayWrite, addr);
++    } else {
++      error("Unexpected L2 array resource request");
++    }
++  }
++
++  bool checkResourceAvailable(RequestType request_type, Addr addr) {
++    if (request_type == RequestType:DataArrayRead ||
++        request_type == RequestType:DataArrayWrite) {
++      return L2cache.checkResourceAvailable(CacheResourceType:DataArray, addr);
++    }
++    error("Unexpected L2 array resource request");
++    return false;
+   }
+ 
+   // ** OUT_PORTS **
+@@ -476,7 +511,7 @@
+ 
+   action(d_sendDataToRequestor, "d", desc="Send data from cache to reqeustor") {
+     peek(L1RequestL2Network_in, RequestMsg) {
+-      enqueue(responseL2Network_out, ResponseMsg, l2_response_latency) {
++      enqueue(responseL2Network_out, ResponseMsg, l2_hit_data_latency) {
+         assert(is_valid(cache_entry));
+         out_msg.addr := address;
+         out_msg.Type := CoherenceResponseType:DATA;
+@@ -495,7 +530,7 @@
+ 
+   action(dd_sendExclusiveDataToRequestor, "dd", desc="Send data from cache to reqeustor") {
+     peek(L1RequestL2Network_in, RequestMsg) {
+-      enqueue(responseL2Network_out, ResponseMsg, l2_response_latency) {
++      enqueue(responseL2Network_out, ResponseMsg, l2_hit_data_latency) {
+         assert(is_valid(cache_entry));
+         out_msg.addr := address;
+         out_msg.Type := CoherenceResponseType:DATA_EXCLUSIVE;
+@@ -514,7 +549,7 @@
+ 
+   action(ds_sendSharedDataToRequestor, "ds", desc="Send data from cache to reqeustor") {
+     peek(L1RequestL2Network_in, RequestMsg) {
+-      enqueue(responseL2Network_out, ResponseMsg, l2_response_latency) {
++      enqueue(responseL2Network_out, ResponseMsg, l2_hit_data_latency) {
+         assert(is_valid(cache_entry));
+         out_msg.addr := address;
+         out_msg.Type := CoherenceResponseType:DATA;
+@@ -875,14 +910,14 @@
+ 
+   // transitions from IS/IM
+ 
+-  transition(ISS, Mem_Data, MT_MB) {
++  transition(ISS, Mem_Data, MT_MB) {DataArrayWrite} {
+     m_writeDataToCache;
+     ex_sendExclusiveDataToGetSRequestors;
+     s_deallocateTBE;
+     o_popIncomingResponseQueue;
+   }
+ 
+-  transition(IS, Mem_Data, SS) {
++  transition(IS, Mem_Data, SS) {DataArrayWrite} {
+     m_writeDataToCache;
+     e_sendDataToGetSRequestors;
+     s_deallocateTBE;
+@@ -890,7 +925,7 @@
+     kd_wakeUpDependents;
+   }
+ 
+-  transition(IM, Mem_Data, MT_MB) {
++  transition(IM, Mem_Data, MT_MB) {DataArrayWrite} {
+     m_writeDataToCache;
+     ee_sendDataToGetXRequestor;
+     s_deallocateTBE;
+@@ -913,7 +948,7 @@
+   }
+ 
+   // transitions from SS
+-  transition(SS, {L1_GETS, L1_GET_INSTR}) {
++  transition(SS, {L1_GETS, L1_GET_INSTR}) {DataArrayRead} {
+     ds_sendSharedDataToRequestor;
+     nn_addSharer;
+     set_setMRU;
+@@ -922,7 +957,7 @@
+   }
+ 
+ 
+-  transition(SS, L1_GETX, SS_MB) {
++  transition(SS, L1_GETX, SS_MB) {DataArrayRead} {
+     d_sendDataToRequestor;
+     // fw_sendFwdInvToSharers;
+     fwm_sendFwdInvToSharersMinusRequestor;
+@@ -952,14 +987,14 @@
+   }
+ 
+ 
+-  transition(M, L1_GETX, MT_MB) {
++  transition(M, L1_GETX, MT_MB) {DataArrayRead} {
+     d_sendDataToRequestor;
+     set_setMRU;
+     uu_profileHit;
+     jj_popL1RequestQueue;
+   }
+ 
+-  transition(M, L1_GET_INSTR, SS) {
++  transition(M, L1_GET_INSTR, SS) {DataArrayRead} {
+     d_sendDataToRequestor;
+     nn_addSharer;
+     set_setMRU;
+@@ -967,7 +1002,7 @@
+     jj_popL1RequestQueue;
+   }
+ 
+-  transition(M, L1_GETS, MT_MB) {
++  transition(M, L1_GETS, MT_MB) {DataArrayRead} {
+     dd_sendExclusiveDataToRequestor;
+     set_setMRU;
+     uu_profileHit;
+@@ -1016,7 +1051,7 @@
+     rr_deallocateL2CacheBlock;
+   }
+ 
+-  transition(MT, L1_PUTX, M) {
++  transition(MT, L1_PUTX, M) {DataArrayWrite} {
+     ll_clearSharers;
+     mr_writeDataToCacheFromRequest;
+     t_sendWBAck;
+@@ -1039,12 +1074,12 @@
+     k_popUnblockQueue;
+   }
+ 
+-  transition(MT_IIB, {WB_Data, WB_Data_clean}, MT_SB) {
++  transition(MT_IIB, {WB_Data, WB_Data_clean}, MT_SB) {DataArrayWrite} {
+     m_writeDataToCache;
+     o_popIncomingResponseQueue;
+   }
+ 
+-  transition(MT_IB, {WB_Data, WB_Data_clean}, SS) {
++  transition(MT_IB, {WB_Data, WB_Data_clean}, SS) {DataArrayWrite} {
+     m_writeDataToCache;
+     o_popIncomingResponseQueue;
+     kd_wakeUpDependents;
