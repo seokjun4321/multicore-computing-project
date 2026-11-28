@@ -6,7 +6,7 @@
 
 ## 실험 구성
 
-PARSEC 3.0 벤치마크의 `simsmall` 입력으로 `blackscholes`, `canneal`, `freqmine`, `streamcluster`를 실행했습니다. 각 프로그램이 지정한 측정 시작부터 종료까지의 전체 구간을 집계했습니다.
+병렬 프로그램 모음인 PARSEC 3.0의 `simsmall` 입력으로 `blackscholes`, `canneal`, `freqmine`, `streamcluster`를 실행했습니다. 각 프로그램이 지정한 측정 시작부터 종료까지의 전체 구간을 집계했습니다.
 
 | 비교 항목 | 바꾸는 설정 | 고정하는 설정 | 속도 향상의 기준 |
 | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ PARSEC 3.0 벤치마크의 `simsmall` 입력으로 `blackscholes`, `canneal`, `f
 
 ## 1. 실행 환경 준비
 
-실험에는 x86-64 Linux, Python 3.11 이상, 게스트 Linux를 부팅할 수 있는 커널 가상화 장치(KVM)가 필요합니다. 기준 실험은 Windows의 WSL 2에서 Ubuntu 24.04와 Python 3.12.3으로 실행했습니다. Windows에 Ubuntu가 없으면 관리자 PowerShell에서 `wsl --install -d Ubuntu-24.04`를 실행하고 안내에 따라 재부팅한 뒤 Ubuntu를 열어 사용자 계정을 만듭니다. 이후 명령은 모두 Ubuntu의 Bash에서 실행합니다. [Microsoft WSL 설치 안내](https://learn.microsoft.com/ko-kr/windows/wsl/install)
+실험에는 x86-64 Linux, Python 3.11 이상, 게스트 Linux를 부팅할 수 있는 커널 가상화 장치(KVM)가 필요합니다. 기준 실험은 Windows의 Linux용 하위 시스템(WSL 2)에서 Ubuntu 24.04와 Python 3.12.3으로 실행했습니다. Windows에 Ubuntu가 없으면 관리자 PowerShell에서 `wsl --install -d Ubuntu-24.04`를 실행하고 안내에 따라 재부팅한 뒤 Ubuntu를 열어 사용자 계정을 만듭니다. 이후 명령은 모두 Ubuntu의 Bash에서 실행합니다. [Microsoft WSL 설치 안내](https://learn.microsoft.com/ko-kr/windows/wsl/install)
 
 기준 환경에서 커널·디스크 이미지와 보관한 압축 파일은 약 32 GiB, gem5 빌드 폴더는 약 4.7 GiB를 차지했습니다. 패키지와 소스, 실험 결과를 포함해 저장소를 둘 파일시스템에 약 50 GiB 이상의 여유 공간을 권장합니다.
 
@@ -90,13 +90,15 @@ test -x problem1/external/mcpat/mcpat && test -x problem1/external/hotspot/hotsp
 
 ## 3. 첫 실험 실행
 
-첫 명령은 실험 계획 20개를 출력합니다. 두 번째 명령은 그중 `blackscholes` 한 조합을 1코어·명령 처리 폭 4로 실행합니다. 기준 컴퓨터에서 이 조합의 gem5 단계에 걸린 실제 시간은 약 16분이었습니다. 처음 설치할 때의 다운로드·컴파일 시간은 별도입니다.
+첫 명령은 실험 계획 20개를 출력합니다. 실제 실행 전에 관리자가 필요한 실행 파일과 빌드 기록을 점검합니다. 누락 파일이 표시되면 2절에서 해당 도구의 설치를 마친 뒤 다시 실행합니다. 두 번째 명령은 그중 `blackscholes` 한 조합을 1코어·명령 처리 폭 4로 실행합니다. 기준 컴퓨터에서 이 조합의 gem5 단계에 걸린 실제 시간은 약 16분이었습니다. 처음 설치할 때의 다운로드·컴파일 시간은 별도입니다.
 
 ```bash
 python3 problem1/scripts/run_experiments.py
 python3 problem1/scripts/run_experiments.py --run --case blackscholes_1core_width4 \
   --results-dir problem1/results/reproduced
 ```
+
+실행 중 진행 상태를 확인하려면 다른 Ubuntu 터미널에서 `tail -f` 뒤에 실행기가 출력한 `gem5.log` 경로를 붙입니다. `GEM5_RUNNING`은 호스트에서 시뮬레이터가 계속 실행 중이라는 표시입니다.
 
 실행이 끝나면 터미널의 `EXPERIMENT_SUMMARY`가 결과표 경로를 표시합니다. 다음 명령으로 완료 상태와 세 측정값을 확인합니다. 결과표와 저장 폴더는 기존 데이터와 대조할 수 있도록 이 조합의 식별자 `blackscholes_c1_w4`를 사용합니다. `c1`은 1코어, `w4`는 폭 4를 뜻합니다. 새 결과 폴더에서 시작했다면 완료 조합은 `1/20`이며 다른 19개는 대기 상태입니다. 비교용 기준값은 **시뮬레이션 측정 구간 0.0298602초, 칩 평균 전력 43.27 W, 최고 정상상태 온도 56.24 °C**입니다. [기준 결과표](problem1/report/results/summary.csv)
 

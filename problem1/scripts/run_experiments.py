@@ -99,7 +99,7 @@ def runtime_inputs(stage, profile):
         paths = [PROFILE, GEM5, ROOT / "resources.lock.json", ROOT / "sources.lock.json",
                  ROOT / "configs/configure_workload_simulation.py", scripts / "run_gem5_workload.py",
                  scripts / "run_boot_inventory.py", scripts / "gem5_stats_reset.py",
-                 ROOT / profile["execution"]["l2_build_manifest"]]
+                 ROOT / "external/gem5-stats-reset-build.json", ROOT / profile["execution"]["l2_build_manifest"]]
         paths.extend(scripts / name for name in ("gem5_measurement_contract.py", "build_shared_cache_model.py",
                                                  "run_guest_blackscholes.sh", "run_guest_benchmark.sh",
                                                  "evidence_files.py"))
@@ -424,6 +424,10 @@ def main():
                 raise ValueError(f"Another matrix runner is using {root}") from error
             profile = read(PROFILE)
             inputs = {name: runtime_inputs(name, profile) for name in STAGES}
+            required = STAGES[:STAGES.index(args.stop_after) + 1]
+            missing = sorted({path for stage in required for path, digest in inputs[stage].items() if digest is None})
+            require(not missing, "Finish the installation steps in README.md before running the experiment. "
+                    "Missing files: " + ", ".join(missing))
             results = {}
             failures = {}
             for key, case in cases.items():

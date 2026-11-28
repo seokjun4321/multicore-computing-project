@@ -72,14 +72,15 @@ class MatrixResumeTests(unittest.TestCase):
         runner.write_json(manifest, {"schema_version": 1, "status": "failed", "case": case, "stages": stages})
         return manifest
 
-    def run_selected(self, case_id, *, stop_after="hotspot", returncode=0):
+    def run_selected(self, case_id, *, stop_after="hotspot", returncode=0, missing_power_tool=False):
         argv = [
             str(runner.__file__), "--run", "--case", case_id, "--stop-after", stop_after,
             "--results-dir", str(self.root),
         ]
         with (
             patch.object(sys, "argv", argv),
-            patch.object(runner, "runtime_inputs", return_value={}),
+            patch.object(runner, "runtime_inputs", side_effect=lambda stage, profile:
+                         {"external/mcpat/mcpat": None} if stage == "mcpat" and missing_power_tool else {}),
             patch.object(runner, "stage_record", side_effect=self.passing_stage),
             patch.object(runner.subprocess, "run", return_value=subprocess.CompletedProcess([], returncode)) as run,
             redirect_stdout(io.StringIO()),
@@ -87,6 +88,17 @@ class MatrixResumeTests(unittest.TestCase):
         ):
             status = runner.main()
         return status, run
+
+    def test_missing_downstream_tool_stops_full_run_before_simulation(self):
+        status, run = self.run_selected(OTHER_CASE, missing_power_tool=True)
+        self.assertNotEqual(status, 0)
+        run.assert_not_called()
+        self.assertFalse((self.root / OTHER_CASE).exists())
+
+    def test_performance_only_run_does_not_require_power_tool(self):
+        status, run = self.run_selected(OTHER_CASE, stop_after="gem5", missing_power_tool=True)
+        self.assertEqual(status, 0)
+        self.assertEqual(run.call_count, 1)
 
     def read_row(self, case_id):
         summary = runner.read(self.root / "summary.json")
