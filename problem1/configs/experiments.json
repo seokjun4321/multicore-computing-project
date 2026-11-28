@@ -1,13 +1,13 @@
 {
-  "status": "Experiment matrix consumed by scripts/run_p1_matrix.py.",
+  "status": "Experiment matrix consumed by scripts/run_experiments.py.",
   "suite": "PARSEC 3.0",
   "measurement_region": "complete ROI",
   "first_run": "blackscholes_c1_w4",
   "second_run": "blackscholes_c4_w4",
   "configuration_count": 5,
   "unique_run_count": 20,
-  "current_milestone": "Modified-L2 blackscholes/c1_w4 raw ROI, McPAT and HotSpot PASS. Full-sweep results are recorded in results/p1-matrix/summary.json.",
-  "first_pilot_profile": "configs/m2-o3-l2-pipeline.json",
+  "current_milestone": "Modified-L2 blackscholes/c1_w4 raw ROI, McPAT and HotSpot PASS. Full-sweep results are recorded in results/experiment-matrix/summary.json.",
+  "first_pilot_profile": "configs/workload-shared-cache.json",
   "first_pilot_profile_scope": "Validated blackscholes/c1_w4 reference, also used as the template for the other cases.",
   "normalization": {
     "core": {
@@ -379,5 +379,5 @@
     }
   ],
   "updated_on": "2026-11-21",
-  "result_directory_note": "The matrix runner records unique attempts and preserves raw stage results. See results/p1-matrix."
+  "result_directory_note": "The matrix runner records unique attempts and preserves raw stage results. See results/experiment-matrix."
 }

@@ -4,7 +4,7 @@
   "status": "Candidate baseline for the first O3 pilot; full sweep and power/thermal assumptions are not approved by this file.",
   "gem5_version": "24.1.0.3",
   "gem5_commit": "b9da2bfe1e21f6efa2730edd4e80e58c5d965458",
-  "run_id": "blackscholes_c1_w4_l2pipe10",
+  "run_id": "blackscholes_c1_w4",
   "workload": {
     "benchmark": "blackscholes",
     "input": "simsmall",
@@ -60,14 +60,7 @@
       "replacement_policy": "TreePLRURP",
       "transitions_per_cycle": 4,
       "clock_policy": "Ruby system and L1/L2 controllers explicitly use board clock",
-      "latency_policy": "Experimental MESI direct L2 data hits: 10-cycle response queue delay, 1-cycle shared data-array initiation. Other coherence paths retain baseline delays; NOT a fully validated physical L2.",
-      "l2_pipeline_model": {
-        "hit_response_cycles": 10,
-        "data_array_ii_cycles": 1,
-        "single_bank": true,
-        "enable_resource_stalls": true,
-        "scope": "direct_l2_cache_hits_and_data_array_initiations"
-      }
+      "latency_policy": "Pinned MESI protocol and RubyCache defaults; see benchmark-source-notes.md"
     },
     "memory": {
       "model": "SingleChannelDDR3_1600",
@@ -89,7 +82,7 @@
   },
   "execution": {
     "resource_lock": "resources.lock.json",
-    "guest_script": "scripts/m2_guest_blackscholes.sh",
+    "guest_script": "scripts/run_guest_blackscholes.sh",
     "use_perf": false,
     "event_queue_policy": "all SimObjects eventq_index=0 before instantiate",
     "sim_quantum_ticks": 0,
@@ -99,7 +92,6 @@
     "roi_end": "WORKEND: dump statistics once, continue to verify normal program completion",
     "instruction_limit": null,
     "simulated_time_limit": null,
-    "power_thermal_metrics": false,
-    "l2_build_manifest": "results/l2-pipeline-build-current.json"
+    "power_thermal_metrics": false
   }
 }

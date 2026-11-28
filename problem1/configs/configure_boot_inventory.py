@@ -45,12 +45,12 @@ def write_record(path, record):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--profile", type=Path, default=Path(__file__).with_name("m1-boot.json"))
+    parser.add_argument("--profile", type=Path, default=Path(__file__).with_name("boot-inventory.json"))
     args = parser.parse_args()
     profile_path = args.profile.expanduser().resolve()
     profile = json.loads(profile_path.read_text(encoding="utf-8"))
     require(profile.get("schema_version") == 1
-            and profile.get("purpose") == "m1_boot_inventory_only", "Not an M1 boot profile")
+            and profile.get("purpose") == "configure_boot_inventory_only", "Not a boot inventory profile")
     hardware, execution = profile["hardware"], profile["execution"]
     require(hardware["isa"] == "X86" and hardware["cpu_type"] == "KVM"
             and hardware["cores"] == 1 and hardware["threads_per_core"] == 1
@@ -95,7 +95,7 @@ def main():
     guest_script = guest_bytes.decode("utf-8")
     require(guest_script.strip(), "Guest inventory script is empty")
     output = Path(m5.options.outdir)
-    write_record(output / "m1_requested.json", {
+    write_record(output / "inventory-request.json", {
         "schema_version": 1, "purpose": profile["purpose"], "gem5_version": gem5_core.gem5Version,
         "profile_path": str(profile_path), "profile": profile,
         "resource_lock_path": str(lock_path.resolve()), "resource_lock": resource_lock,
@@ -128,7 +128,7 @@ def main():
     simulator = Simulator(board=board)
     simulator.run()
     cause = simulator.get_last_exit_event_cause()
-    write_record(output / "m1_exit.json", {
+    write_record(output / "inventory-exit.json", {
         "schema_version": 1,
         "exit_event": ExitEvent.translate_exit_status(cause).name,
         "cause": cause, "code": int(simulator.get_last_exit_event_code()),

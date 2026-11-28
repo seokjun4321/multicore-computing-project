@@ -77,7 +77,7 @@ def actual_configuration(path, profile):
                              selected_cache["l2_assoc"])] * selected_cache["num_l2_banks"])
     actual_caches = Counter((obj.get("size"), obj.get("assoc")) for _, obj in caches)
     if actual_caches != expected_caches:
-        errors.append("Actual Ruby cache sizes/associativities differ from the M1 profile")
+        errors.append("Actual Ruby cache sizes/associativities differ from the inventory profile")
     # Pinned gem5 JSON uses exclusive range ends and a default 1 ps tick.
     selected_memory = hardware["memory"]
     timing_units = {"ps": 1, "ns": 1000, "us": 10 ** 6, "ms": 10 ** 9, "s": 10 ** 12}
@@ -91,13 +91,13 @@ def actual_configuration(path, profile):
                        "latency_var": round(quantity(selected_memory["latency_var"], timing_units)),
                        "bandwidth": "{:.6f}".format(round(10 ** 12 / bandwidth_bytes_per_second))}
     if memories and any(memories[0][1].get(key) != value for key, value in expected_memory.items()):
-        errors.append("Actual SimpleMemory range/timing/bandwidth differs from the M1 profile")
+        errors.append("Actual SimpleMemory range/timing/bandwidth differs from the inventory profile")
     clock_hz = quantity(hardware["clock"], {"Hz": 1, "kHz": 1000, "MHz": 10 ** 6, "GHz": 10 ** 9})
     if clock_hz <= 0:
         raise ValueError("Board clock must be positive")
     board_clock = next((obj for name, obj in clocks if name == "root.board.clk_domain"), {})
     if board_clock.get("clock") != [round(10 ** 12 / clock_hz)]:
-        errors.append("Actual board clock differs from the M1 profile")
+        errors.append("Actual board clock differs from the inventory profile")
     if config.get("sim_quantum") != 10 ** 9:
         errors.append("Unexpected stdlib KVM simulation quantum")
     return {
@@ -123,21 +123,21 @@ def inspect_console(path):
     with path.open(encoding="utf-8", errors="replace") as handle:
         for raw in handle:
             line = raw.replace("\r", "").rstrip("\n")
-            if line == "M1_INVENTORY_BEGIN":
+            if line == "INVENTORY_INVENTORY_BEGIN":
                 began = True
-            elif line == "M1_INVENTORY_END":
+            elif line == "INVENTORY_INVENTORY_END":
                 ended = True
-            elif began and line.startswith("M1_CHECK\t"):
+            elif began and line.startswith("INVENTORY_CHECK\t"):
                 parts = line.split("\t", 3)
                 if len(parts) == 4:
                     checks.append({"name": parts[1], "status": parts[2], "detail": parts[3]})
-            elif began and line.startswith("M1_INFO\t"):
+            elif began and line.startswith("INVENTORY_INFO\t"):
                 parts = line.split("\t", 2)
                 if len(parts) == 3:
                     info.append({"name": parts[1], "value": parts[2]})
-            elif began and line.startswith("M1_INVENTORY_STATUS="):
+            elif began and line.startswith("INVENTORY_INVENTORY_STATUS="):
                 status = line.partition("=")[2]
-            elif began and line.startswith("M1_INVENTORY_ERROR_COUNT="):
+            elif began and line.startswith("INVENTORY_INVENTORY_ERROR_COUNT="):
                 value = line.partition("=")[2]
                 error_count = int(value) if value.isdigit() else None
             elif began and line.startswith("ROI_RUNTIME_VERIFIED="):
@@ -205,24 +205,24 @@ def display_updates(path, positions, prefixes=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", action="store_true", help="Actually start the disclosed boot-only simulation")
-    parser.add_argument("--profile", type=Path, default=ROOT / "configs/m1-boot.json")
+    parser.add_argument("--profile", type=Path, default=ROOT / "configs/boot-inventory.json")
     parser.add_argument("--gem5", type=Path, default=ROOT / "external/gem5/build/X86/gem5.opt")
     parser.add_argument("--outdir", type=Path, help="New, not-yet-existing output directory")
     parser.add_argument("--timeout-seconds", type=int, default=900, help="Host wall-time limit, not a simulated CPU parameter")
     args = parser.parse_args()
     profile_path = args.profile.expanduser().resolve()
     profile = read_json(profile_path)
-    if profile.get("purpose") != "m1_boot_inventory_only" or args.timeout_seconds <= 0:
-        parser.error("Expected an M1 boot-only profile and a positive timeout")
+    if profile.get("purpose") != "configure_boot_inventory_only" or args.timeout_seconds <= 0:
+        parser.error("Expected a boot inventory-only profile and a positive timeout")
     hardware = profile["hardware"]
-    print("ARCHITECTURE PARAMETER STAGE: M1 temporary boot/inspection settings.", flush=True)
+    print("ARCHITECTURE PARAMETER STAGE: temporary boot/inspection settings.", flush=True)
     print(json.dumps(hardware, indent=2, ensure_ascii=False), flush=True)
     print("KVM usePerf=False; no benchmark, O3 switch or ROI measurement.", flush=True)
     if not args.run:
         print("PLAN ONLY. No simulation or output directory created. Add --run to execute.")
         return 0
     gem5 = args.gem5.expanduser().resolve()
-    config = ROOT / "configs/m1_boot_inventory.py"
+    config = ROOT / "configs/configure_boot_inventory.py"
     guest = ROOT / profile["execution"]["guest_script"]
     if not gem5.is_file() or not os.access(gem5, os.X_OK):
         parser.error("gem5 executable missing or not executable: {}".format(gem5))
@@ -236,7 +236,7 @@ def main():
         output.mkdir(parents=True, exist_ok=False)
     else:
         (ROOT / "results").mkdir(exist_ok=True)
-        output = Path(tempfile.mkdtemp(prefix="m1-boot-", dir=str(ROOT / "results")))
+        output = Path(tempfile.mkdtemp(prefix="boot-inventory-", dir=str(ROOT / "results")))
     command = [str(gem5), "--outdir=" + str(output), "--json-config=config.json",
                "--dump-config=config.ini", str(config), "--profile", str(profile_path)]
     write_json(output / "host_run.json", {
@@ -259,7 +259,7 @@ def main():
             while process.poll() is None:
                 display_updates(output / "gem5.log", positions)
                 for console in output.rglob("*.device"):
-                    display_updates(console, positions, ("M1_", "ROI_RUNTIME_VERIFIED="))
+                    display_updates(console, positions, ("INVENTORY_", "ROI_RUNTIME_VERIFIED="))
                 now = time.monotonic()
                 if now - started > args.timeout_seconds:
                     stop_reason = "host_timeout"
@@ -278,7 +278,7 @@ def main():
         returncode = process.wait()
     display_updates(output / "gem5.log", positions)
     for console in output.rglob("*.device"):
-        display_updates(console, positions, ("M1_", "ROI_RUNTIME_VERIFIED="))
+        display_updates(console, positions, ("INVENTORY_", "ROI_RUNTIME_VERIFIED="))
     errors = []
     if stop_reason:
         errors.append(stop_reason)
@@ -286,7 +286,7 @@ def main():
         errors.append("gem5 process returned {}".format(returncode))
     exit_record, actual = None, None
     try:
-        exit_record = read_json(output / "m1_exit.json")
+        exit_record = read_json(output / "inventory-exit.json")
         if exit_record.get("exit_event") != "EXIT" or exit_record.get("code") != 0:
             errors.append("Simulation did not finish with a normal m5 exit")
     except (OSError, ValueError) as error:
@@ -307,9 +307,9 @@ def main():
                "host_elapsed_seconds": time.monotonic() - started,
                "roi_execution_verified": False, "project_metrics_valid": False,
                "output_directory": str(output)}
-    write_json(output / "m1_boot_summary.json", summary)
-    print("M1_BOOT_INVENTORY={}".format(summary["status"]))
-    print("BOOT_SUMMARY={}".format(output / "m1_boot_summary.json"))
+    write_json(output / "inventory-summary.json", summary)
+    print("boot-inventory={}".format(summary["status"]))
+    print("BOOT_SUMMARY={}".format(output / "inventory-summary.json"))
     print("ROI_EXECUTION_VERIFIED=NO; PROJECT_METRICS_VALID=NO")
     for error in errors:
         print("CHECK_FAILED: " + error)

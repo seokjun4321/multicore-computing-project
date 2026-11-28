@@ -18,7 +18,7 @@ SWEEPS = (
 COLORS = ("#156a65", "#a24b1d", "#3e61a4", "#8a3f7b")
 MARKERS = ("o", "s", "^", "D")
 COMPONENTS = ("core_logic", "private_l1", "shared_l2", "directory", "noc", "memory_controller")
-FIGURES = ("p1-sweeps", "p1-dynamic-and-leakage", "p1-component-power")
+FIGURES = ("performance-power-temperature", "dynamic-and-leakage-power", "component-power")
 FIGURE_MANIFEST = "figures-manifest.json"
 
 
@@ -146,11 +146,11 @@ def render(rows, components, output):
              "axes.edgecolor": "#7a8694", "figure.facecolor": "white"}
     with plt.rc_context(style):
         figures = {
-            "p1-sweeps": sweep_figure(plt, rows),
-            "p1-dynamic-and-leakage": power_figure(
+            "performance-power-temperature": sweep_figure(plt, rows),
+            "dynamic-and-leakage-power": power_figure(
                 plt, rows, ("runtime_dynamic_w", "static_leakage_w"), ("Runtime dynamic", "Static leakage"),
                 ("#156a65", "#9eb3bf"), "Whole-chip power · dynamic and leakage", metric),
-            "p1-component-power": power_figure(
+            "component-power": power_figure(
                 plt, rows, COMPONENTS, ("Core logic", "Private L1", "Shared L2", "Directory", "NoC", "Memory ctrl."),
                 ("#156a65", "#70a898", "#9eb3bf", "#d1baa0", "#9a531e", "#5a507d"),
                 "Whole-chip power · modeled components", lambda row, field: components[row["id"]][field]),

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Convert one audited corrected M2 pilot to an explicitly approximate McPAT model."""
+"""Convert one audited verified gem5 measurement to an explicitly approximate McPAT model."""
 from __future__ import annotations
 
 import argparse
@@ -19,12 +19,12 @@ import time
 import xml.etree.ElementTree as ET
 import zipfile
 
-from audit_m2_evidence import audit_evidence, strict_json
-from m2_contract import read_stat_blocks, require, sha256
-from run_m1_boot import stop_child
-from m3_mcpat_cpu import build_cpu, default_policy as cpu_policy
-from m3_mcpat_uncore import build_uncore, default_policy as uncore_policy
-from m3_mcpat_output import parse_mcpat_output
+from audit_gem5_evidence import audit_evidence, strict_json
+from gem5_measurement_contract import read_stat_blocks, require, sha256
+from run_boot_inventory import stop_child
+from mcpat_core_model import build_cpu, default_policy as cpu_policy
+from mcpat_uncore_model import build_uncore, default_policy as uncore_policy
+from mcpat_output_parser import parse_mcpat_output
 
 ROOT = Path(__file__).resolve().parents[1]
 MCPAT_PIN = "74d4759f3ba2dff8f5a69e07a68efdb46b42fb8c"
@@ -35,8 +35,7 @@ MCPAT_PATCHED_SHA256 = {
     "cacti/powergating.h": "0f9508590cd87afb041aee97d6295dfab6681dc4702b1a40f71cea852e7f580e",
     "interconnect.cc": "bd2709fbec8ce5af1f33dcc4607711a5c609f469cd6a425bcd6905fb227e4105",
 }
-DEFAULT_POLICY = ROOT / "configs/m3-mcpat-l2-pipeline.json"
-EVIDENCE_NAME = "m2-blackscholes-c1w4-mwjzcyx_"
+DEFAULT_POLICY = ROOT / "configs/mcpat-shared-cache.json"
 
 
 def default_policy(l2_pipeline=False):
@@ -198,7 +197,7 @@ def run_mcpat(command, output, timeout):
                     stop_child(process)
                     break
                 if now - last_update >= 20:
-                    print("M3_RUNNING host_elapsed_seconds={:.0f}".format(now - started), flush=True)
+                    print("MCPAT_RUNNING host_elapsed_seconds={:.0f}".format(now - started), flush=True)
                     last_update = now
                 time.sleep(0.2)
         except KeyboardInterrupt:
@@ -210,7 +209,7 @@ def run_mcpat(command, output, timeout):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--evidence-dir", type=Path, default=ROOT / "results" / EVIDENCE_NAME)
+    parser.add_argument("--evidence-dir", type=Path, help="Verified gem5 output directory (required with --run)")
     parser.add_argument("--model", type=Path, default=DEFAULT_POLICY)
     parser.add_argument("--mcpat", type=Path, default=ROOT / "external/mcpat/mcpat")
     parser.add_argument("--mcpat-source", type=Path, default=ROOT / "external/mcpat")
@@ -228,6 +227,8 @@ def main(argv=None):
     if not args.run:
         print("PLAN ONLY. No output directory, simulator, or McPAT process created. Add --run to execute.")
         return 0
+    if args.evidence_dir is None:
+        parser.error("--run requires --evidence-dir pointing to the completed gem5 output")
     evidence = args.evidence_dir.expanduser().resolve()
     report = audit_evidence(evidence)
     require(report["status"] == "PASS" and report["readiness"]["noc_roi_activity_valid"],
@@ -253,19 +254,19 @@ def main(argv=None):
     else:
         (ROOT / "results").mkdir(exist_ok=True)
         cores = report["requested_profile"]["hardware"]["cores"]
-        output = Path(tempfile.mkdtemp(prefix=f"m3-mcpat-c{cores}w{width}-", dir=ROOT / "results"))
+        output = Path(tempfile.mkdtemp(prefix=f"mcpat-c{cores}w{width}-", dir=ROOT / "results"))
     write_json(output / "evidence-audit.json", report)
     write_json(output / "model.json", policy)
     write_json(output / "mapping.json", mapping)
     (output / "input.xml").write_bytes(xml)
     (output / "inputs").mkdir()
     input_paths = [evidence / "config.json", evidence / "roi_stats.txt", policy_path,
-                   Path(__file__).resolve(), ROOT / "scripts/m3_mcpat_cpu.py",
-                   ROOT / "scripts/m3_mcpat_uncore.py", ROOT / "scripts/m3_mcpat_output.py",
-                   ROOT / "scripts/audit_m2_evidence.py", ROOT / "scripts/m2_contract.py",
-                   ROOT / "scripts/m2_l2_build.py",
-                   ROOT / "scripts/gem5_stats_reset.py", ROOT / "scripts/run_m1_boot.py",
-                   ROOT / "scripts/run_m2_pilot.py", MCPAT_PATCH]
+                   Path(__file__).resolve(), ROOT / "scripts/mcpat_core_model.py",
+                   ROOT / "scripts/mcpat_uncore_model.py", ROOT / "scripts/mcpat_output_parser.py",
+                   ROOT / "scripts/audit_gem5_evidence.py", ROOT / "scripts/gem5_measurement_contract.py",
+                   ROOT / "scripts/build_shared_cache_model.py",
+                   ROOT / "scripts/gem5_stats_reset.py", ROOT / "scripts/run_boot_inventory.py",
+                   ROOT / "scripts/run_gem5_workload.py", MCPAT_PATCH]
     hashes = {str(path): sha256(path) for path in input_paths}
     for i, path in enumerate(input_paths):
         shutil.copyfile(path, output / "inputs" / ("{:02d}-".format(i) + path.name))
@@ -278,7 +279,7 @@ def main(argv=None):
         "command": command, "input_xml_sha256": hashlib.sha256(xml).hexdigest(),
         "gem5_was_run": False, "hotspot_was_run": False,
     })
-    print("M3_RESULTS_DIR=" + str(output), flush=True)
+    print("MCPAT_RESULTS_DIR=" + str(output), flush=True)
     returncode, elapsed, stop_reason = run_mcpat(command, output, args.timeout_seconds)
     errors, parsed = [], None
     if returncode != 0 or stop_reason:
@@ -305,15 +306,15 @@ def main(argv=None):
         "sweep_ready": False, "power_thermal_metrics_valid": False, "full_experiment_row_complete": False,
         "note": "PASS checks conversion and output accounting for the declared proxy model, not silicon accuracy or all 20 cases.",
     }
-    write_json(output / "m3_summary.json", summary)
+    write_json(output / "power-summary.json", summary)
     members = sorted(path for path in output.rglob("*") if path.is_file())
-    archive = output / "m3-mcpat-evidence.zip"
+    archive = output / "mcpat-evidence.zip"
     with zipfile.ZipFile(archive, "x", compression=zipfile.ZIP_DEFLATED) as bundle:
         for path in members:
             bundle.write(path, path.relative_to(output))
-    print("M3_MCPAT_PIPELINE=" + summary["status"])
-    print("M3_SUMMARY=" + str(output / "m3_summary.json"))
-    print("M3_EVIDENCE_ZIP=" + str(archive))
+    print("MCPAT_STATUS=" + summary["status"])
+    print("MCPAT_SUMMARY=" + str(output / "power-summary.json"))
+    print("MCPAT_EVIDENCE_ZIP=" + str(archive))
     print("FULL_EXPERIMENT_ROW_COMPLETE=NO; HOTSPOT_PENDING=YES; SWEEP_READY=NO")
     if parsed:
         print("MODEL_AVERAGE_POWER_W=" + str(parsed["processor"]["average_power_w"]))

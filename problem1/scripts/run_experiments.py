@@ -15,20 +15,22 @@ import tempfile
 import time
 from datetime import datetime, timezone
 
+from evidence_files import evidence_path
+
 
 ROOT = Path(__file__).resolve().parents[1]
 MATRIX = ROOT / "configs/experiments.json"
-PROFILE = ROOT / "configs/m2-o3-l2-pipeline.json"
-MCPAT_MODEL = ROOT / "configs/m3-mcpat-l2-pipeline.json"
+PROFILE = ROOT / "configs/workload-shared-cache.json"
+MCPAT_MODEL = ROOT / "configs/mcpat-shared-cache.json"
 GEM5 = ROOT / "external/gem5/build/X86/gem5.opt"
-HOTSPOT_CONFIG = ROOT / "configs/m4-hotspot.config"
+HOTSPOT_CONFIG = ROOT / "configs/thermal-model.config"
 STAGES = ("gem5", "mcpat", "hotspot")
 FILES = {
-    "gem5": ("m2_summary.json", "m2_requested.json", "host_run.json", "config.json",
+    "gem5": ("gem5-summary.json", "gem5-request.json", "host_run.json", "config.json",
              "config.ini", "stats.txt", "roi_stats.txt", "gem5.log"),
-    "mcpat": ("m3_summary.json", "run_manifest.json", "model.json", "mapping.json",
+    "mcpat": ("power-summary.json", "run_manifest.json", "model.json", "mapping.json",
               "evidence-audit.json", "input.xml", "mcpat.txt", "mcpat.stderr.txt"),
-    "hotspot": ("m4_summary.json",),
+    "hotspot": ("thermal-summary.json",),
 }
 
 
@@ -95,20 +97,22 @@ def runtime_inputs(stage, profile):
     scripts = ROOT / "scripts"
     if stage == "gem5":
         paths = [PROFILE, GEM5, ROOT / "resources.lock.json", ROOT / "sources.lock.json",
-                 ROOT / "configs/m2_o3_pilot.py", scripts / "run_m2_pilot.py",
-                 scripts / "run_m1_boot.py", scripts / "gem5_stats_reset.py",
+                 ROOT / "configs/configure_workload_simulation.py", scripts / "run_gem5_workload.py",
+                 scripts / "run_boot_inventory.py", scripts / "gem5_stats_reset.py",
                  ROOT / profile["execution"]["l2_build_manifest"]]
-        paths.extend(scripts.glob("m2_*.py"))
-        paths.extend(scripts.glob("m2_guest*.sh"))
+        paths.extend(scripts / name for name in ("gem5_measurement_contract.py", "build_shared_cache_model.py",
+                                                 "run_guest_blackscholes.sh", "run_guest_benchmark.sh",
+                                                 "evidence_files.py"))
         paths.extend((ROOT / "patches").glob("gem5-*.patch"))
     elif stage == "mcpat":
-        paths = [MCPAT_MODEL, ROOT / "external/mcpat/mcpat", scripts / "run_m3_mcpat.py",
-                 scripts / "audit_m2_evidence.py", ROOT / "patches/mcpat-gcc-compat.patch"]
-        paths.extend(scripts.glob("m3_*.py"))
+        paths = [MCPAT_MODEL, ROOT / "external/mcpat/mcpat", scripts / "run_mcpat.py",
+                 scripts / "audit_gem5_evidence.py", ROOT / "patches/mcpat-gcc-compat.patch"]
+        paths.extend(scripts / name for name in ("mcpat_core_model.py", "mcpat_output_parser.py",
+                                                 "mcpat_uncore_model.py", "gem5_measurement_contract.py",
+                                                 "evidence_files.py"))
     else:
-        paths = [ROOT / "external/hotspot/hotspot", HOTSPOT_CONFIG, scripts / "run_m4_hotspot.py"]
-        paths.extend(scripts.glob("m4_*.py"))
-        paths.extend((ROOT / "configs").glob("*hotspot*"))
+        paths = [ROOT / "external/hotspot/hotspot", HOTSPOT_CONFIG, scripts / "run_hotspot.py"]
+        paths.extend(scripts / name for name in ("mcpat_output_parser.py", "evidence_files.py"))
     return {str(path.relative_to(ROOT)): file_hash(path) if path.is_file() else None
             for path in sorted(set(paths))}
 
@@ -116,14 +120,14 @@ def runtime_inputs(stage, profile):
 def build_command(stage, case, output, previous, gem5_timeout):
     prefix = [sys.executable]
     if stage == "gem5":
-        return prefix + [str(ROOT / "scripts/run_m2_pilot.py"), "--run", "--profile", str(PROFILE),
+        return prefix + [str(ROOT / "scripts/run_gem5_workload.py"), "--run", "--profile", str(PROFILE),
                          "--benchmark", case["benchmark"], "--cores", str(case["cores"]),
                          "--width", str(case["fetch_width"]), "--outdir", str(output),
                          "--timeout-seconds", str(gem5_timeout)]
     if stage == "mcpat":
-        return prefix + [str(ROOT / "scripts/run_m3_mcpat.py"), "--run", "--evidence-dir",
+        return prefix + [str(ROOT / "scripts/run_mcpat.py"), "--run", "--evidence-dir",
                          previous["gem5"]["directory"], "--outdir", str(output)]
-    return prefix + [str(ROOT / "scripts/run_m4_hotspot.py"), "--m3-run-dir",
+    return prefix + [str(ROOT / "scripts/run_hotspot.py"), "--power-run-dir",
                      previous["mcpat"]["directory"], "--outdir", str(output)]
 
 
@@ -135,15 +139,16 @@ def positive(value, description, allow_zero=False):
 
 
 def stage_record(stage, directory, case, previous, profile, inputs):
-    artifacts = {name: file_hash(directory / name) for name in FILES[stage]}
-    summary = read(directory / FILES[stage][0])
+    files = {name: evidence_path(directory, name) for name in FILES[stage]}
+    artifacts = {path.name: file_hash(path) for path in files.values()}
+    summary = read(files[FILES[stage][0]])
     require(summary["status"] == "PASS", f"{stage} summary does not report PASS")
     if stage == "gem5":
-        from m2_contract import matrix_profile
+        from gem5_measurement_contract import matrix_profile
 
         require(summary["o3_roi_verified"] and summary["network_roi_activity_valid"],
                 "gem5 summary lacks verified full ROI and network reset")
-        run = read(directory / "m2_requested.json")["profile"]
+        run = read(files["gem5-request.json"])["profile"]
         expected = matrix_profile(profile, case["benchmark"], case["cores"], case["fetch_width"])
         workload = run["workload"]
         require(all(workload[key] == expected["workload"][key] for key in ("benchmark", "input", "workers", "build")),
@@ -169,7 +174,7 @@ def stage_record(stage, directory, case, previous, profile, inputs):
         require(host["gem5_binary_sha256"] == inputs[str(GEM5.relative_to(ROOT))],
                 "gem5 binary differs from the selected build")
         if (directory / "orphan_recovery.json").is_file():
-            from recover_orphan_m2 import verify_recovered_exit
+            from recover_gem5_run import verify_recovered_exit
 
             artifacts.update(verify_recovered_exit(directory))
         roi = summary["roi_measurement"]
@@ -187,15 +192,15 @@ def stage_record(stage, directory, case, previous, profile, inputs):
                        "ipc": "sum architectural instructions / sum O3 numCycles across measured cores"}
     elif stage == "mcpat":
         manifest = read(directory / "run_manifest.json")
-        m2 = previous["gem5"]["artifacts_sha256"]
+        gem5_hashes = previous["gem5"]["artifacts_sha256"]
         hashes = manifest["input_sha256"]
         for name in ("config.json", "roi_stats.txt"):
-            require({value for path, value in hashes.items() if Path(path).name == name} == {m2[name]},
+            require({value for path, value in hashes.items() if Path(path).name == name} == {gem5_hashes[name]},
                     f"McPAT input {name} differs from the selected gem5 run")
         require(manifest["input_xml_sha256"] == artifacts["input.xml"], "McPAT XML checksum mismatch")
         require(manifest["mcpat"]["binary_sha256"] == inputs["external/mcpat/mcpat"],
                 "McPAT binary differs from the selected build")
-        require({value for path, value in hashes.items() if Path(path).name == MCPAT_MODEL.name}
+        require({value for path, value in hashes.items() if Path(path).name in (MCPAT_MODEL.name, "m3-mcpat-l2-pipeline.json")}
                 == {inputs[str(MCPAT_MODEL.relative_to(ROOT))]}, "McPAT modeling policy differs")
         power = summary["power_result"]
         require(power["timing_warning_free"] and not power["timing_constraint_warnings"],
@@ -208,11 +213,12 @@ def stage_record(stage, directory, case, previous, profile, inputs):
                    ("runtime_dynamic_w", "static_leakage_w", "average_power_w")}
         assumptions = {"scope": summary["model_scope"], "model": read(directory / "model.json")}
     else:
-        m3 = previous["mcpat"]["artifacts_sha256"]
+        power_hashes = previous["mcpat"]["artifacts_sha256"]
         for name in FILES["mcpat"]:
             if name == "mapping.json":
                 continue
-            require(summary["input_sha256"][name] == m3[name],
+            recorded = evidence_path(Path(previous["mcpat"]["directory"]), name).name
+            require(summary["input_sha256"][recorded] == power_hashes[recorded],
                     f"HotSpot input {name} differs from the selected McPAT run")
         require(summary["full_experiment_row_complete"], "HotSpot did not validate the complete model row")
         thermal = summary["thermal_result"]
@@ -223,7 +229,7 @@ def stage_record(stage, directory, case, previous, profile, inputs):
         require(summary["hotspot"]["binary_sha256"] == inputs["external/hotspot/hotspot"],
                 "HotSpot binary differs from the selected build")
         artifacts.update({str(path.relative_to(directory)): file_hash(path)
-                          for path in sorted(directory.rglob("*")) if path.is_file() and path.name != "m4_summary.json"})
+                          for path in sorted(directory.rglob("*")) if path.is_file() and path != files["thermal-summary.json"]})
         require(artifacts["hotspot.config"] == inputs[str(HOTSPOT_CONFIG.relative_to(ROOT))],
                 "HotSpot thermal settings differ from the common configuration")
         for name, digest in summary["output_sha256"].items():
@@ -349,11 +355,21 @@ def save_rollup(root, matrix, cases, results, failures):
                                        "total_cases": len(rows), "rows": rows})
 
 
-def parse_imports(args, selected):
+def case_names(cases):
+    """Map public names and stable result identifiers to the same experiment."""
+    names = {key: key for key in cases}
+    for key, case in cases.items():
+        public = f"{case['benchmark']}_{case['cores']}core_width{case['fetch_width']}"
+        names[public] = key
+    return names
+
+
+def parse_imports(args, selected, names):
     imports = {key: {} for key in selected}
-    for stage, values in zip(STAGES, (args.m2_evidence, args.mcpat_evidence, args.hotspot_evidence)):
+    for stage, values in zip(STAGES, (args.gem5_evidence, args.mcpat_evidence, args.hotspot_evidence)):
         for value in values:
             key, separator, directory = value.partition("=")
+            key = names.get(key, key)
             require(separator and key in imports and directory, f"Expected selected CASE=PATH for {stage}: {value}")
             path = Path(directory).expanduser().resolve()
             require(stage not in imports[key] and path.is_dir(), f"Duplicate or missing {stage} evidence: {path}")
@@ -364,25 +380,27 @@ def parse_imports(args, selected):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", action="store_true", help="Execute selected cases. Default is plan-only.")
-    parser.add_argument("--case", action="append", metavar="CASE", help="Repeat to select cases. Default is all 20.")
+    parser.add_argument("--case", action="append", metavar="CASE", help="Select a case, e.g. blackscholes_1core_width4. Repeat for multiple cases.")
     parser.add_argument("--stop-after", choices=STAGES, default="hotspot")
     parser.add_argument("--continue-on-error", action="store_true", help="Attempt later cases after a failure.")
     parser.add_argument("--gem5-timeout", type=int, default=43200, metavar="SECONDS",
                         help="Host time limit per gem5 case, including boot and full ROI (default: %(default)s).")
-    parser.add_argument("--results-dir", type=Path, default=ROOT / "results/p1-matrix")
-    parser.add_argument("--m2-evidence", action="append", default=[], metavar="CASE=PATH")
+    parser.add_argument("--results-dir", type=Path, default=ROOT / "results/experiment-matrix")
+    parser.add_argument("--gem5-evidence", action="append", default=[], metavar="CASE=PATH")
     parser.add_argument("--mcpat-evidence", action="append", default=[], metavar="CASE=PATH")
     parser.add_argument("--hotspot-evidence", action="append", default=[], metavar="CASE=PATH")
     args = parser.parse_args()
     try:
         matrix, cases = load_matrix()
-        selected = list(dict.fromkeys(args.case or cases))
+        names = case_names(cases)
+        selected = list(dict.fromkeys(names.get(key, key) for key in (args.case or cases)))
         require(set(selected) <= cases.keys(), "Unknown case IDs: " + ", ".join(sorted(set(selected) - cases.keys())))
         require(args.gem5_timeout > 0, "gem5 timeout must be positive")
-        imports = parse_imports(args, selected)
+        imports = parse_imports(args, selected, names)
         if not args.run:
             for key in selected:
-                print(key, "/".join(cases[key]["sweeps"]))
+                case = cases[key]
+                print(f"{key}  ({case['cores']} cores, width {case['fetch_width']})", "/".join(case["sweeps"]))
             print(f"PLAN ONLY: {len(selected)} of {len(cases)} cases, through {args.stop_after}.")
             return 0
 

@@ -27,7 +27,7 @@ from gem5.utils.requires import requires
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from m2_contract import (  # noqa: E402
+from gem5_measurement_contract import (  # noqa: E402
     EVENT_ORDER, GEM5_VERSION, THREADED_BOOT_STRATEGY, add_matrix_arguments, inspect_configuration,
     matrix_profile, project_path, read_json, render_guest_script, require, resources, sha256,
     validate_events, write_json,
@@ -81,7 +81,7 @@ class IndexedMESIHierarchy(MESITwoLevelCacheHierarchy):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--profile", type=Path, default=Path(__file__).with_name("m2-o3-pilot.json"))
+    parser.add_argument("--profile", type=Path, default=Path(__file__).with_name("workload-reference.json"))
     add_matrix_arguments(parser)
     parser.add_argument("--guest-file", type=Path, help="Effective archived guest script from the runner")
     parser.add_argument("--phase", choices=("direct", "boot", "restore"), default="direct")
@@ -108,7 +108,7 @@ def main():
         guest = render_guest_script(guest, profile)
     require(guest.strip(), "Empty guest script")
     output = Path(m5.options.outdir)
-    write_json(output / "m2_requested.json", {
+    write_json(output / "gem5-request.json", {
         "schema_version": 1, "profile": profile, "profile_sha256": sha256(profile_path),
         "resource_lock": resource_lock,
         "resource_paths": {key: str(value) for key, value in resource_paths.items()},
@@ -165,7 +165,7 @@ def main():
                 "Bootstrap did not produce one confirmed CPU-switch event")
         for key in ("events", "active_cpu_paths", "active_cpu_types", "active_cpu_python_classes", "active_memory_mode"):
             record[key] = boot_record[key]
-        write_json(output / "m2_restored_from.json", {"checkpoint_tick": boot_record["checkpoint_tick"],
+        write_json(output / "gem5-restore.json", {"checkpoint_tick": boot_record["checkpoint_tick"],
                                                      "switch_event": record["events"][0]})
 
     def check_active_cores(expected_paths=None):
@@ -223,7 +223,7 @@ def main():
         else:
             require(cause == "m5_exit instruction encountered", "Final exit must be a guest m5 exit")
             entry["action"] = "FINISH"
-        with (output / "m2_events.jsonl").open("a", encoding="utf-8") as handle:
+        with (output / "gem5-events.jsonl").open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(entry) + "\n")
         print("M2_EVENT={} tick={} action={}".format(event, entry["tick"], entry["action"]), flush=True)
         if args.phase == "boot":
@@ -243,13 +243,13 @@ def main():
         # config before boot, so bad parameters do not waste a full O3 run.
         simulator._instantiate()
         actual, errors = inspect_configuration(output / "config.json", profile, args.phase)
-        write_json(output / "m2_config_check.json", {"status": "FAIL" if errors else "PASS",
+        write_json(output / "gem5-config-check.json", {"status": "FAIL" if errors else "PASS",
                                                     "errors": errors, "actual": actual})
         require(not errors, "Generated configuration mismatch: " + "; ".join(errors))
         if restore:
             check_active_cores(record["active_cpu_paths"])
             require(int(m5.curTick()) == boot_record["checkpoint_tick"], "Restored checkpoint tick differs from boot record")
-            with (output / "m2_events.jsonl").open("x", encoding="utf-8") as handle:
+            with (output / "gem5-events.jsonl").open("x", encoding="utf-8") as handle:
                 handle.write(json.dumps(record["events"][0]) + "\n")
         print("M2_CONFIG_CHECK=PASS; PHASE={}; SIM_QUANTUM={}".format(args.phase, actual["sim_quantum_ticks"]), flush=True)
         simulator.run()
@@ -263,7 +263,7 @@ def main():
         record["error"] = str(error)
         raise
     finally:
-        write_json(output / "m2_event_record.json", record)
+        write_json(output / "gem5-event-record.json", record)
 
 
 if __name__ == "__m5_main__":

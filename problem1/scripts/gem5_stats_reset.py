@@ -16,11 +16,11 @@ import subprocess
 import sys
 import tempfile
 
-from m2_contract import (
+from gem5_measurement_contract import (
     GEM5_COMMIT, ROOT, read_json, read_stat_blocks, require, select_roi_stats,
     sha256, stat_number, validate_events, write_json,
 )
-from run_m1_boot import stop_child
+from run_boot_inventory import stop_child
 
 
 SOURCE = "src/mem/ruby/network/simple/Switch.cc"
@@ -202,7 +202,7 @@ def main(argv=None):
     os.replace(temporary, MANIFEST)
     print("GEM5_STATS_RESET_BUILD=PASS")
     print("BUILD_MANIFEST=" + str(MANIFEST))
-    print("NEXT: python3 problem1/scripts/run_m2_pilot.py --run")
+    print("NEXT: python3 problem1/scripts/run_gem5_workload.py --run")
     return 0
 
 

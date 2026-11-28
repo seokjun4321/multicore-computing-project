@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Estimate steady-state silicon temperatures from a completed M3 McPAT run."""
+"""Estimate steady-state silicon temperatures from a completed McPAT run."""
 
 import argparse
 from dataclasses import dataclass
@@ -15,14 +15,15 @@ import time
 
 sys.dont_write_bytecode = True
 
-from audit_m2_evidence import strict_json
-from m2_contract import require, sha256
-from m3_mcpat_output import GROUP_FIELDS, POWER_FIELDS, _accounting, parse_mcpat_output
+from audit_gem5_evidence import strict_json
+from evidence_files import evidence_path
+from gem5_measurement_contract import require, sha256
+from mcpat_output_parser import GROUP_FIELDS, POWER_FIELDS, _accounting, parse_mcpat_output
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CONFIG = ROOT / "configs/m4-hotspot.config"
-INPUTS = ("m3_summary.json", "evidence-audit.json", "run_manifest.json", "model.json",
+CONFIG = ROOT / "configs/thermal-model.config"
+INPUTS = ("power-summary.json", "evidence-audit.json", "run_manifest.json", "model.json",
           "input.xml", "mcpat.txt", "mcpat.stderr.txt")
 UNCORE_NAMES = {
     "Total L2s": "shared_l2", "Total L3s": "shared_l3",
@@ -59,18 +60,18 @@ def partition(items, rect):
 
 
 def read_case(run, paths):
-    m3 = strict_json(paths["m3_summary.json"])
+    power_summary = strict_json(paths["power-summary.json"])
     manifest = strict_json(paths["run_manifest.json"])
     audit = strict_json(paths["evidence-audit.json"])
     policy = strict_json(paths["model.json"])
-    require(m3["status"] == audit["status"] == "PASS" and m3["mcpat_returncode"] == 0,
-            "M3 and its ROI audit must both pass")
-    require(not paths["mcpat.stderr.txt"].read_text().strip() and not m3["stderr"].strip(),
+    require(power_summary["status"] == audit["status"] == "PASS" and power_summary["mcpat_returncode"] == 0,
+            "McPAT and its ROI audit must both pass")
+    require(not paths["mcpat.stderr.txt"].read_text().strip() and not power_summary["stderr"].strip(),
             "McPAT stderr is nonempty")
     require(sha256(paths["input.xml"]) == manifest["input_xml_sha256"],
-            "Input XML differs from the M3 manifest")
-    power = parse_mcpat_output(paths["mcpat.txt"].read_text(), m3["roi_seconds"])
-    require(power["processor"] == m3["power_result"]["processor"], "Raw McPAT power differs from M3")
+            "Input XML differs from the McPAT manifest")
+    power = parse_mcpat_output(paths["mcpat.txt"].read_text(), power_summary["roi_seconds"])
+    require(power["processor"] == power_summary["power_result"]["processor"], "Raw McPAT power differs from the power summary")
     require(power["timing_warning_free"],
             "McPAT timing warning must be resolved: " +
             "; ".join(item["text"] for item in power["timing_constraint_warnings"]))
@@ -80,7 +81,7 @@ def read_case(run, paths):
     hardware, workload = profile["hardware"], profile["workload"]
     cores = hardware["cores"]
     require(cores > 0 and cores == len(roi["cpus"]), "ROI core count differs from profile")
-    require(Decimal(str(m3["roi_seconds"])) == Decimal(roi["roi_ticks"]) / roi["tick_frequency_hz"],
+    require(Decimal(str(power_summary["roi_seconds"])) == Decimal(roi["roi_ticks"]) / roi["tick_frequency_hz"],
             "McPAT input duration differs from the audited gem5 ROI")
     width = hardware["cpu_parameters"]
     instructions = sum(cpu["architectural_instructions"] for cpu in roi["cpus"])
@@ -202,17 +203,17 @@ def write_json(path, data):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--m3-run-dir", required=True, type=Path)
+    parser.add_argument("--power-run-dir", required=True, type=Path)
     parser.add_argument("--outdir", type=Path, help="New directory; existing paths are refused")
     parser.add_argument("--hotspot", type=Path, default=ROOT / "external/hotspot/hotspot")
     parser.add_argument("--timeout-seconds", type=int, default=60)
     args = parser.parse_args()
     require(args.timeout_seconds > 0, "Timeout must be positive")
-    run = args.m3_run_dir.expanduser().resolve()
+    run = args.power_run_dir.expanduser().resolve()
     binary = args.hotspot.expanduser().resolve()
     require(binary.is_file(), "Missing HotSpot executable: " + str(binary))
-    paths = {name: run / name for name in INPUTS}
-    input_hashes = {name: sha256(path) for name, path in paths.items()}
+    paths = {name: evidence_path(run, name) for name in INPUTS}
+    input_hashes = {path.name: sha256(path) for path in paths.values()}
     executable_hash = sha256(binary)
     experiment, power, policy, evidence = read_case(run, paths)
     blocks, tiles, printed_totals, factors = component_blocks(power, experiment["core_count"])
@@ -220,8 +221,8 @@ def main():
         output = args.outdir.expanduser().absolute()
         output.mkdir(parents=True, exist_ok=False)
     else:
-        output = Path(tempfile.mkdtemp(prefix="m4-hotspot-", dir=ROOT / "results"))
-    print("M4_RESULTS_DIR=" + str(output), flush=True)
+        output = Path(tempfile.mkdtemp(prefix="hotspot-", dir=ROOT / "results"))
+    print("HOTSPOT_RESULTS_DIR=" + str(output), flush=True)
     config = output / "hotspot.config"
     shutil.copyfile(CONFIG, config)
     package = dict(line.split() for line in config.read_text().splitlines() if line.startswith("-"))
@@ -251,8 +252,8 @@ def main():
         thermal = read_temperatures(output / "steady.txt", blocks, float(package["-ambient"]))
     except (OSError, ValueError, subprocess.TimeoutExpired) as error:
         errors.append(str(error))
-    if any(sha256(paths[name]) != value for name, value in input_hashes.items()):
-        errors.append("An M3 input changed during HotSpot")
+    if any(sha256(path) != input_hashes[path.name] for path in paths.values()):
+        errors.append("A McPAT input changed during HotSpot")
     if sha256(binary) != executable_hash:
         errors.append("The HotSpot executable changed during the run")
 
@@ -275,15 +276,16 @@ def main():
                     "runner_sha256": sha256(Path(__file__)),
                     "returncode": returncode, "host_elapsed_seconds": time.monotonic() - start},
         "raw_evidence_paths": {
-            "gem5": {name: str(evidence / name) for name in ("stats.txt", "roi_stats.txt", "m2_summary.json")},
-            "mcpat": {name: str(path) for name, path in paths.items()},
+            "gem5": {path.name: str(path) for path in (evidence / "stats.txt", evidence / "roi_stats.txt",
+                                                       evidence_path(evidence, "gem5-summary.json"))},
+            "mcpat": {path.name: str(path) for path in paths.values()},
             "hotspot": {name: str(output / name) for name in files},
         },
         "input_sha256": input_hashes, "output_sha256": files,
     }
-    write_json(output / "m4_summary.json", summary)
-    print("M4_HOTSPOT_PIPELINE=" + summary["status"])
-    print("M4_SUMMARY=" + str(output / "m4_summary.json"))
+    write_json(output / "thermal-summary.json", summary)
+    print("HOTSPOT_STATUS=" + summary["status"])
+    print("HOTSPOT_SUMMARY=" + str(output / "thermal-summary.json"))
     if thermal:
         print("STEADY_STATE_TEMPERATURE_C=" + str(thermal["steady_state_temperature_c"]))
     for error in errors:

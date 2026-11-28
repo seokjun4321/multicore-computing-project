@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "recorded_on": "2026-11-19",
-  "purpose": "M1 software-resource acquisition only; no architecture configuration or simulation.",
+  "purpose": "Benchmark resource acquisition only; no architecture configuration or simulation.",
   "source_catalog": {
     "repository": "https://github.com/gem5/gem5-resources",
     "commit": "672d04917020934d452b2e767e97875c34693dee",

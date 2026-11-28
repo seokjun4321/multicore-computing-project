@@ -10,23 +10,23 @@ import stat
 import sys
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from plot_p1_matrix import CONFIGURATIONS, FIGURE_MANIFEST, FIGURES, WORKLOADS
-from verify_p1_matrix import read_summary
+from plot_results import CONFIGURATIONS, FIGURE_MANIFEST, FIGURES, WORKLOADS
+from verify_experiments import read_summary
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-RESULTS_PATH = Path("problem1/results/p1-matrix")
+RESULTS_PATH = Path("problem1/results/experiment-matrix")
 CODE_FILES = (
     "configs/experiments.json",
-    "configs/m1-boot.json",
-    "configs/m1-resources.json",
-    "configs/m1_boot_inventory.py",
-    "configs/m2-o3-l2-pipeline.json",
-    "configs/m2-o3-pilot.json",
-    "configs/m2_o3_pilot.py",
-    "configs/m3-mcpat-l2-pipeline.json",
-    "configs/m3-mcpat-model.json",
-    "configs/m4-hotspot.config",
+    "configs/boot-inventory.json",
+    "configs/benchmark-resources.json",
+    "configs/configure_boot_inventory.py",
+    "configs/workload-shared-cache.json",
+    "configs/workload-reference.json",
+    "configs/configure_workload_simulation.py",
+    "configs/mcpat-shared-cache.json",
+    "configs/mcpat-reference.json",
+    "configs/thermal-model.config",
     "patches/gem5-mesi-l2-pipelined-hit.patch",
     "patches/gem5-simple-network-stats-reset.patch",
     "patches/mcpat-gcc-compat.patch",
@@ -45,27 +45,28 @@ CODE_FILES = (
     "patches/hotspot-warning-fix/validation/run_name_network_tests.py",
     "patches/hotspot-warning-fix/validation/test_readers.py",
     "resources.lock.json",
-    "scripts/audit_m2_evidence.py",
+    "scripts/audit_gem5_evidence.py",
     "scripts/check_env.py",
     "scripts/fetch_sources.py",
     "scripts/gem5_stats_reset.py",
-    "scripts/m1_guest_inventory.sh",
-    "scripts/m2_contract.py",
-    "scripts/m2_guest_blackscholes.sh",
-    "scripts/m2_guest_parsec.sh",
-    "scripts/m2_l2_build.py",
-    "scripts/m3_mcpat_cpu.py",
-    "scripts/m3_mcpat_output.py",
-    "scripts/m3_mcpat_uncore.py",
-    "scripts/plot_p1_matrix.py",
+    "scripts/evidence_files.py",
+    "scripts/collect_guest_inventory.sh",
+    "scripts/gem5_measurement_contract.py",
+    "scripts/run_guest_blackscholes.sh",
+    "scripts/run_guest_benchmark.sh",
+    "scripts/build_shared_cache_model.py",
+    "scripts/mcpat_core_model.py",
+    "scripts/mcpat_output_parser.py",
+    "scripts/mcpat_uncore_model.py",
+    "scripts/plot_results.py",
     "scripts/prepare_parsec_resources.py",
-    "scripts/recover_orphan_m2.py",
-    "scripts/run_m1_boot.py",
-    "scripts/run_m2_pilot.py",
-    "scripts/run_m3_mcpat.py",
-    "scripts/run_m4_hotspot.py",
-    "scripts/run_p1_matrix.py",
-    "scripts/verify_p1_matrix.py",
+    "scripts/recover_gem5_run.py",
+    "scripts/run_boot_inventory.py",
+    "scripts/run_gem5_workload.py",
+    "scripts/run_mcpat.py",
+    "scripts/run_hotspot.py",
+    "scripts/run_experiments.py",
+    "scripts/verify_experiments.py",
     "sources.lock.json",
 )
 BUNDLE_README = r"""# Project 1 glue and verified result metadata
@@ -91,15 +92,15 @@ python3 problem1/scripts/fetch_sources.py
 python3 problem1/scripts/prepare_parsec_resources.py --download \
   --output problem1/external/resources/acquisition.lock.json
 python3 problem1/scripts/gem5_stats_reset.py --apply-and-build
-python3 problem1/scripts/m2_l2_build.py --apply-and-build
+python3 problem1/scripts/build_shared_cache_model.py --apply-and-build
 git -C problem1/external/mcpat apply ../../patches/mcpat-gcc-compat.patch
 make -C problem1/external/mcpat
 make -C problem1/external/hotspot -j1 SUPERLU=0
 bash problem1/patches/hotspot-warning-fix/apply-hotspot-warning-fix.sh problem1/external/hotspot
-python3 problem1/scripts/run_p1_matrix.py
-python3 problem1/scripts/run_p1_matrix.py --run --continue-on-error --gem5-timeout 43200 \
+python3 problem1/scripts/run_experiments.py
+python3 problem1/scripts/run_experiments.py --run --continue-on-error --gem5-timeout 43200 \
   --results-dir problem1/results/reproduced
-python3 problem1/scripts/verify_p1_matrix.py --results-dir problem1/results/reproduced \
+python3 problem1/scripts/verify_experiments.py --results-dir problem1/results/reproduced \
   --audit-json problem1/results/reproduced/audit.json
 ```
 """
@@ -157,7 +158,7 @@ def collect_payload(project, results, audit, figures_dir):
     payload = verified_files(results, audit, matrix_bytes)
     for name in CODE_FILES:
         payload[f"problem1/{name}"] = matrix_bytes if name == matrix_path else contained_file(code_root, name)
-    payload["problem1/scripts/package_p1_glue.py"] = Path(__file__).read_bytes()
+    payload["problem1/scripts/package_submission.py"] = Path(__file__).read_bytes()
     payload["README.md"] = BUNDLE_README.encode("utf-8")
     if figures_dir is not None:
         manifest_bytes = contained_file(figures_dir, FIGURE_MANIFEST)
@@ -200,8 +201,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, default=PROJECT_ROOT)
     parser.add_argument("--results-dir", type=Path, help=f"Default: PROJECT/{RESULTS_PATH.as_posix()}")
-    parser.add_argument("--audit", type=Path, required=True, help="PASS JSON emitted by verify_p1_matrix.py")
-    parser.add_argument("--figures-dir", type=Path, help="Optional completed plot_p1_matrix.py output")
+    parser.add_argument("--audit", type=Path, required=True, help="PASS JSON emitted by verify_experiments.py")
+    parser.add_argument("--figures-dir", type=Path, help="Optional completed plot_results.py output")
     parser.add_argument("--output", type=Path, required=True, help="Path for the new .zip")
     args = parser.parse_args()
     project = args.project.expanduser().resolve()

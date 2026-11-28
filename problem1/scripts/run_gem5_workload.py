@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Disclose the M2 architecture; --run executes exactly one complete O3 ROI."""
+"""Disclose the workload architecture; --run executes exactly one complete O3 ROI."""
 
 import argparse
 from collections import Counter
@@ -14,12 +14,13 @@ import sys
 import tempfile
 import time
 
-from m2_contract import (
+from gem5_measurement_contract import (
     GEM5_COMMIT, MATRIX_PURPOSE, ROOT, THREADED_BOOT_STRATEGY, add_matrix_arguments, inspect_configuration,
     matrix_profile, project_path, read_json, render_guest_script, require, resources,
     select_roi_stats, sha256, validate_events, write_json,
 )
-from run_m1_boot import display_updates, stop_child
+from evidence_files import ARCHIVED_NAMES, evidence_path
+from run_boot_inventory import display_updates, stop_child
 from gem5_stats_reset import MANIFEST, PATCH, verify_build_manifest, verify_network_reset
 
 
@@ -135,7 +136,7 @@ def run_gem5(command, output, deadline):
                     stop_child(process)
                     break
                 if now - last_message >= 30:
-                    print("M2_RUNNING host_elapsed_seconds={:.0f} sampled_peak_rss_MiB={:.1f}".format(
+                    print("GEM5_RUNNING host_elapsed_seconds={:.0f} sampled_peak_rss_MiB={:.1f}".format(
                         now - started, peak_rss / 1024 ** 2), flush=True)
                     last_message = now
                 time.sleep(0.5)
@@ -173,7 +174,7 @@ def combine_console(output, boot_console):
 def run_split_boot(output, profile, guest, boot_command, restore_command, deadline):
     boot = output / "boot"
     checkpoint = boot / "checkpoint"
-    boot_record_path = boot / "m2_event_record.json"
+    boot_record_path = boot / "gem5-event-record.json"
     boot_console = boot / "console.txt"
     boot.mkdir()
     local_console = boot / "board.pc.com_1.device"
@@ -189,9 +190,9 @@ def run_split_boot(output, profile, guest, boot_command, restore_command, deadli
         manifest["boot"].update(returncode=code, host_elapsed_seconds=elapsed,
                                 sim_quantum_ticks=profile["execution"]["boot_quantum_ticks"],
                                 evidence_sha256=evidence_sha256(output, (
-                                    boot / "config.json", boot / "config.ini", boot / "m2_config_check.json",
-                                    boot / "gem5.log", boot_console, boot_record_path, boot / "m2_events.jsonl",
-                                    boot / "m2_requested.json", *boot.glob("readfile_*"),
+                                    boot / "config.json", boot / "config.ini", boot / "gem5-config-check.json",
+                                    boot / "gem5.log", boot_console, boot_record_path, boot / "gem5-events.jsonl",
+                                    boot / "gem5-request.json", *boot.glob("readfile_*"),
                                 )))
         if reason is not None or code != 0:
             return code, reason or "Threaded KVM bootstrap failed", time.monotonic() - started, peak
@@ -217,14 +218,14 @@ def run_split_boot(output, profile, guest, boot_command, restore_command, deadli
         code, reason, elapsed, restore_peak = run_gem5(command, output, deadline)
         peak = max(peak, restore_peak)
         combined, raw_restore = combine_console(output, boot_console)
-        resume = output / "m2_restored_from.json"
+        resume = output / "gem5-restore.json"
         manifest["restore"].update(returncode=code, host_elapsed_seconds=elapsed,
                                    checkpoint_tick=read_json(resume)["checkpoint_tick"] if resume.is_file() else None,
                                    evidence_sha256=evidence_sha256(output, (
-                                       output / "config.json", output / "config.ini", output / "m2_config_check.json",
+                                       output / "config.json", output / "config.ini", output / "gem5-config-check.json",
                                        output / "gem5.log", combined, raw_restore, resume,
-                                       output / "m2_event_record.json", output / "m2_events.jsonl",
-                                       output / "m2_requested.json", *output.glob("readfile_*"),
+                                       output / "gem5-event-record.json", output / "gem5-events.jsonl",
+                                       output / "gem5-request.json", *output.glob("readfile_*"),
                                    )))
         if reason is None and code == 0:
             require(manifest["restore"]["checkpoint_tick"] == manifest["checkpoint"]["tick"],
@@ -249,12 +250,12 @@ def analyze(output, profile, returncode, stop_reason, host_elapsed, peak_rss, in
     try:
         actual, config_errors = inspect_configuration(output / "config.json", profile)
         errors.extend(config_errors)
-        check_record = read_json(output / "m2_config_check.json")
+        check_record = read_json(evidence_path(output, "gem5-config-check.json"))
         require(check_record.get("status") == "PASS", "Configuration check did not pass before boot")
     except (OSError, ValueError, TypeError, KeyError) as error:
         errors.append("Configuration: " + str(error))
     try:
-        events = read_json(output / "m2_event_record.json")
+        events = read_json(evidence_path(output, "gem5-event-record.json"))
         validate_events(events, profile["hardware"]["cores"])
         metrics, raw = select_roi_stats(output / "stats.txt", events)
         with (output / "roi_stats.txt").open("x", encoding="utf-8") as handle:
@@ -265,7 +266,9 @@ def analyze(output, profile, returncode, stop_reason, host_elapsed, peak_rss, in
     try:
         require(events is not None, "Missing event record for network reset verification")
         network_reset = verify_network_reset(output / "stats.txt", events, output / "config.json")
-        write_json(output / "m2_network_reset_check.json", network_reset)
+        reset_name = ("gem5-network-reset.json" if (output / "gem5-request.json").is_file()
+                      else ARCHIVED_NAMES["gem5-network-reset.json"])
+        write_json(output / reset_name, network_reset)
     except (OSError, ValueError, TypeError, KeyError) as error:
         errors.append("Network reset evidence: " + str(error))
     consoles = [inspect_guest(path) for path in sorted(output.rglob("*.device"))]
@@ -299,7 +302,7 @@ def analyze(output, profile, returncode, stop_reason, host_elapsed, peak_rss, in
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", action="store_true", help="Run the disclosed single O3 pilot")
-    parser.add_argument("--profile", type=Path, default=ROOT / "configs/m2-o3-pilot.json")
+    parser.add_argument("--profile", type=Path, default=ROOT / "configs/workload-reference.json")
     parser.add_argument("--gem5", type=Path, default=ROOT / "external/gem5/build/X86/gem5.opt")
     parser.add_argument("--outdir", type=Path, help="New output directory; existing results are never replaced")
     parser.add_argument("--timeout-seconds", type=int, default=7200,
@@ -309,7 +312,7 @@ def main():
     profile_path = args.profile.expanduser().resolve()
     profile = matrix_profile(read_json(profile_path), args.benchmark, args.cores, args.width)
     require(args.timeout_seconds > 0, "Timeout must be positive")
-    print("ARCHITECTURE PARAMETER STAGE: M2 " +
+    print("ARCHITECTURE PARAMETER STAGE: " +
           ("EXPERIMENTAL L2 TIMING PILOT (not baseline)" if
            "l2_pipeline_model" in profile["hardware"]["cache"] else
            "candidate baseline, first O3 full-ROI pilot."), flush=True)
@@ -325,7 +328,7 @@ def main():
     require(gem5.is_file() and os.access(gem5, os.X_OK), "gem5 executable unavailable: " + str(gem5))
     l2_experiment = "l2_pipeline_model" in profile["hardware"]["cache"]
     if l2_experiment:
-        from m2_l2_build import verify_l2_build_manifest
+        from build_shared_cache_model import verify_l2_build_manifest
         reset_build = verify_l2_build_manifest(gem5)
     else:
         reset_build = verify_build_manifest(gem5)
@@ -334,15 +337,15 @@ def main():
     resources(profile)
     source_tree = ROOT / "external/gem5"
     require(git_output(source_tree, "rev-parse", "HEAD") == GEM5_COMMIT, "gem5 source HEAD differs from pin")
-    config = ROOT / "configs/m2_o3_pilot.py"
+    config = ROOT / "configs/configure_workload_simulation.py"
     guest_path = project_path(profile["execution"]["guest_script"])
     paths = [profile_path, config, guest_path, Path(__file__).resolve(),
-             ROOT / "scripts/m2_contract.py", ROOT / "scripts/run_m1_boot.py",
+             ROOT / "scripts/gem5_measurement_contract.py", ROOT / "scripts/run_boot_inventory.py",
              project_path(profile["execution"]["resource_lock"]),
              ROOT / "scripts/gem5_stats_reset.py", PATCH, MANIFEST]
     if l2_experiment:
         paths.extend([
-            ROOT / "scripts/m2_l2_build.py",
+            ROOT / "scripts/build_shared_cache_model.py",
             ROOT / "patches/gem5-mesi-l2-pipelined-hit.patch",
             ROOT / "external/gem5/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm",
             project_path(profile["execution"]["l2_build_manifest"]),
@@ -363,7 +366,7 @@ def main():
         benchmark = profile["workload"]["benchmark"]
         cores = profile["hardware"]["cores"]
         width = profile["hardware"]["cpu_parameters"]["fetchWidth"]
-        output = Path(tempfile.mkdtemp(prefix=f"m2-{benchmark}-c{cores}w{width}-", dir=ROOT / "results"))
+        output = Path(tempfile.mkdtemp(prefix=f"gem5-{benchmark}-c{cores}w{width}-", dir=ROOT / "results"))
     (output / "inputs").mkdir()
     source_inputs = {str(path): sha256(path) for path in paths}
     effective_profile, effective_guest = profile_path, guest_path
@@ -390,7 +393,7 @@ def main():
         boot_command = [command[0], "--outdir=" + str(boot), *command[2:],
                         "--phase", "boot", "--checkpoint", checkpoint]
         command.extend(("--phase", "restore", "--checkpoint", checkpoint,
-                        "--boot-record", str(boot / "m2_event_record.json")))
+                        "--boot-record", str(boot / "gem5-event-record.json")))
     write_json(output / "host_run.json", {
         "schema_version": 1, "command": command,
         "started_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -404,7 +407,7 @@ def main():
         "project_status": git_output(ROOT.parent, "status", "--short"),
         "binary_provenance_note": "Version, binary hash, source HEAD and tracked changes recorded; source HEAD alone does not cryptographically identify a previously compiled binary.",
     })
-    print("M2_RESULTS_DIR={}".format(output), flush=True)
+    print("GEM5_RESULTS_DIR={}".format(output), flush=True)
     deadline = time.monotonic() + args.timeout_seconds
     if split_boot:
         returncode, stop_reason, elapsed, peak_rss = run_split_boot(
@@ -412,10 +415,10 @@ def main():
     else:
         returncode, stop_reason, elapsed, peak_rss = run_gem5(command, output, deadline)
     summary = analyze(output, profile, returncode, stop_reason, elapsed, peak_rss, source_inputs | inputs)
-    write_json(output / "m2_summary.json", summary)
-    print("M2_O3_ROI={}".format(summary["status"]))
-    print("M2_NETWORK_RESET={}".format("PASS" if summary["network_roi_activity_valid"] else "FAIL"))
-    print("M2_SUMMARY={}".format(output / "m2_summary.json"))
+    write_json(output / "gem5-summary.json", summary)
+    print("GEM5_MEASUREMENT={}".format(summary["status"]))
+    print("GEM5_NETWORK_RESET={}".format("PASS" if summary["network_roi_activity_valid"] else "FAIL"))
+    print("GEM5_SUMMARY={}".format(output / "gem5-summary.json"))
     print("POWER_THERMAL_METRICS_VALID=NO; FULL_EXPERIMENT_ROW_COMPLETE=NO")
     if summary["status"] == "PASS":
         print("ROI_SIMULATED_SECONDS={:.12g}".format(summary["roi_measurement"]["roi_seconds"]))

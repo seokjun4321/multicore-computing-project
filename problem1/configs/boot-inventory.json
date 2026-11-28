@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "purpose": "m1_boot_inventory_only",
+  "purpose": "configure_boot_inventory_only",
   "status": "Temporary boot/inspection settings; not the O3 experimental baseline.",
   "hardware": {
     "isa": "X86",
@@ -31,7 +31,7 @@
   "execution": {
     "use_perf": false,
     "resource_lock": "resources.lock.json",
-    "guest_script": "scripts/m1_guest_inventory.sh",
+    "guest_script": "scripts/collect_guest_inventory.sh",
     "kvm_quantum_policy": "gem5 v24.1.0.3 stdlib default: 0.001 simulated seconds",
     "benchmark_execution": false,
     "roi_measurement": false
@@ -41,6 +41,6 @@
     "memory": "2 GiB leaves host headroom. SimpleMemory avoids imposing a DRAM geometry for a boot-only run.",
     "cache": "Retain the available MESI protocol; one L2 bank means 256 KiB total. KVM uses noncaching accesses, so this run is not a cache-performance experiment.",
     "clock": "3 GHz is a temporary board clock following the reference example; it is not a measured KVM execution frequency.",
-    "remaining_defaults": "Other device, Ruby and kernel-argument defaults come from gem5 v24.1.0.3 and are preserved in config.json/config.ini. Revisit architecture/model assumptions before M2."
+    "remaining_defaults": "Other device, Ruby and kernel-argument defaults come from gem5 v24.1.0.3 and are preserved in config.json/config.ini. Revisit architecture/model assumptions before workload measurement."
   }
 }

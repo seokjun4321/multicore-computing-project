@@ -12,15 +12,16 @@ import shutil
 import sys
 import tempfile
 
-from audit_m2_evidence import audit_evidence, regular_file, strict_json
-from m2_contract import require, sha256, write_json
-from run_m2_pilot import analyze
+from audit_gem5_evidence import audit_evidence, regular_file, strict_json
+from evidence_files import ARCHIVED_NAMES, evidence_path
+from gem5_measurement_contract import require, sha256, write_json
+from run_gem5_workload import analyze
 
 
 IDENTITY = ("pid", "process_start_ticks", "boot_id", "executable", "command", "outdir")
 ORIGINAL_OUTPUTS = (
-    "host_run.json", "m2_requested.json", "m2_event_record.json", "m2_events.jsonl",
-    "m2_config_check.json", "config.json", "config.ini", "gem5.log", "stats.txt",
+    "host_run.json", "gem5-request.json", "gem5-event-record.json", "gem5-events.jsonl",
+    "gem5-config-check.json", "config.json", "config.ini", "gem5.log", "stats.txt",
 )
 RECOVERY_RECORD = "orphan_recovery.json"
 EXIT_WITNESS = "orphan-exit-witness.jsonl"
@@ -94,7 +95,7 @@ def verify_recovered_exit(directory):
     proof_path = regular_file(directory, RECOVERY_RECORD)
     witness_path = regular_file(directory, EXIT_WITNESS)
     proof = strict_json(proof_path)
-    require(proof["schema_version"] == 1 and set(proof["raw_sha256"]) == set(ORIGINAL_OUTPUTS),
+    require(proof["schema_version"] == 1 and set(proof["raw_sha256"]) == {evidence_path(directory, name).name for name in ORIGINAL_OUTPUTS},
             "Incomplete interrupted-run provenance")
     files = {RECOVERY_RECORD: sha256(proof_path), EXIT_WITNESS: sha256(witness_path)}
     require(files[EXIT_WITNESS] == proof["exit_witness_input_sha256"],
@@ -115,7 +116,7 @@ def verify_recovered_exit(directory):
     records, code, elapsed = verify_kernel_exit(original, host, witness_path.read_bytes(),
                                                  log_directory=directory)
     rss, _ = rss_observation(records, memory)
-    summary = strict_json(regular_file(directory, "m2_summary.json"))
+    summary = strict_json(regular_file(directory, evidence_path(directory, "gem5-summary.json").name))
     require(records == proof["exit_witness_records"] and code == summary["gem5_returncode"]
             and elapsed == summary["host_elapsed_seconds"] and rss == summary["sampled_peak_gem5_rss_bytes"],
             "Interrupted-run observation disagrees with the recovered summary")
@@ -123,25 +124,26 @@ def verify_recovered_exit(directory):
 
 
 def recover(source, destination, witness, memory):
-    require(source.is_dir() and not (source / "m2_summary.json").exists(),
+    require(source.is_dir() and not evidence_path(source, "gem5-summary.json").exists(),
             "Recovery requires an original run without a supervisor summary")
     require(source.parent == destination.parent and source != destination,
             "Place the recovered evidence in a new sibling directory")
     require(not destination.exists() and not destination.is_symlink(), "Recovery destination already exists")
 
     host = strict_json(regular_file(source, "host_run.json"))
-    profile = strict_json(regular_file(source, "m2_requested.json"))["profile"]
+    profile = strict_json(regular_file(source, evidence_path(source, "gem5-request.json").name))["profile"]
     require(profile["hardware"]["cores"] == 1 and not host.get("bootstrap_manifest"),
-            "Only the single-process, one-core M2 run can be recovered here")
+            "Only the single-process, one-core gem5 run can be recovered here")
     witness_bytes = witness.read_bytes()
     records, returncode, elapsed = verify_kernel_exit(source, host, witness_bytes)
     memory_bytes = memory.read_bytes() if memory else None
     rss, rss_note = rss_observation(records, memory_bytes)
-    events = strict_json(regular_file(source, "m2_event_record.json"))
+    events = strict_json(regular_file(source, evidence_path(source, "gem5-event-record.json").name))
     require(events["status"] == "COMPLETE" and elapsed >= events["events"][-1]["host_elapsed_seconds"],
             "gem5 did not record a complete event chain within the observed host interval")
     archived_inputs(source, host)
-    original_hashes = {name: sha256(regular_file(source, name)) for name in ORIGINAL_OUTPUTS}
+    raw_names = [evidence_path(source, name).name for name in ORIGINAL_OUTPUTS]
+    original_hashes = {name: sha256(regular_file(source, name)) for name in raw_names}
 
     # Publish only after the normal analyzer and the full downstream evidence audit both pass.
     quarantine = Path(tempfile.mkdtemp(prefix=f".{destination.name}-validate-", dir=destination.parent))
@@ -157,7 +159,9 @@ def recover(source, destination, witness, memory):
         summary["guest"]["path"] = str(destination / relative_console)
     summary["rss_note"] = rss_note + " A pre-exit reading is a lower bound for the full run."
     summary["host_elapsed_note"] = "Wall time from original launch record to witnessed Linux exit event."
-    write_json(work / "m2_summary.json", summary)
+    summary_name = ("gem5-summary.json" if (work / "gem5-request.json").is_file()
+                    else ARCHIVED_NAMES["gem5-summary.json"])
+    write_json(work / summary_name, summary)
     (work / EXIT_WITNESS).write_bytes(witness_bytes)
     if memory_bytes is not None:
         (work / RSS_OBSERVATION).write_bytes(memory_bytes)

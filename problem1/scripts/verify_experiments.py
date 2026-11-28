@@ -13,6 +13,8 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 
+from evidence_files import evidence_path
+
 
 sys.dont_write_bytecode = True
 
@@ -114,10 +116,10 @@ def xml_structure(node):
 
 
 def verify_raw_outputs(stages, case, hash_file):
-    import run_m3_mcpat as mcpat
-    import run_m4_hotspot as hotspot
+    import run_mcpat as mcpat
+    import run_hotspot as hotspot
 
-    gem5, m3, m4 = (Path(stages[name]["directory"]) for name in ("gem5", "mcpat", "hotspot"))
+    gem5, power_dir, thermal_dir = (Path(stages[name]["directory"]) for name in ("gem5", "mcpat", "hotspot"))
     roi = mcpat.audit_evidence(gem5)
     require(roi["status"] == "PASS" and roi["readiness"]["noc_roi_activity_valid"],
             "Independent gem5 ROI audit failed: " + "; ".join(roi["errors"]))
@@ -125,8 +127,8 @@ def verify_raw_outputs(stages, case, hash_file):
         require(roi["provenance"]["audited_file_sha256"][name] == stages["gem5"]["artifacts_sha256"][name],
                 f"{name} changed during verification")
 
-    paths = {name: m3 / name for name in hotspot.INPUTS}
-    experiment, power, policy, source = hotspot.read_case(m3, paths)
+    paths = {name: evidence_path(power_dir, name) for name in hotspot.INPUTS}
+    experiment, power, policy, source = hotspot.read_case(power_dir, paths)
     require(source.resolve() == gem5 and experiment["benchmark"] == case["benchmark"]
             and experiment["roi_stats_sha256"] == roi["roi_measurement"]["roi_stats_sha256"],
             "McPAT evidence does not identify the audited gem5 run")
@@ -139,24 +141,24 @@ def verify_raw_outputs(stages, case, hash_file):
     require(xml_structure(ET.fromstring(xml)) == xml_structure(ET.parse(paths["input.xml"]).getroot()),
             "Reconstructed McPAT XML differs from the recorded run input")
 
-    m3_manifest = mcpat.strict_json(paths["run_manifest.json"])
-    for index, (file, expected_hash) in enumerate(m3_manifest["input_sha256"].items()):
-        snapshot = m3 / "inputs" / f"{index:02d}-{Path(file).name}"
+    power_manifest = mcpat.strict_json(paths["run_manifest.json"])
+    for index, (file, expected_hash) in enumerate(power_manifest["input_sha256"].items()):
+        snapshot = power_dir / "inputs" / f"{index:02d}-{Path(file).name}"
         require(hash_file(snapshot) == expected_hash, f"McPAT input snapshot differs: {snapshot.name}")
 
-    thermal = mcpat.strict_json(m4 / "m4_summary.json")
+    thermal = mcpat.strict_json(evidence_path(thermal_dir, "thermal-summary.json"))
     require(thermal["hotspot"]["returncode"] == 0 and not thermal["errors"]
             and thermal["experiment"] == experiment and thermal["power_result"] == power["processor"],
             "HotSpot did not complete on the audited experiment and processor power")
-    package = dict(line.split() for line in (m4 / "hotspot.config").read_text().splitlines() if line.startswith("-"))
+    package = dict(line.split() for line in (thermal_dir / "hotspot.config").read_text().splitlines() if line.startswith("-"))
     require(package == thermal["model_assumptions"]["thermal_package"],
             "HotSpot package metadata differs from its configuration")
     blocks, tiles, _, _ = hotspot.component_blocks(power, case["cores"])
-    block_model = mcpat.strict_json(m4 / "block_model.json")
+    block_model = mcpat.strict_json(thermal_dir / "block_model.json")
     require(block_model["blocks"] == blocks, "HotSpot blocks differ from reconciled McPAT power")
-    raw_temperature = hotspot.read_temperatures(m4 / "steady.txt", blocks, float(package["-ambient"]))
+    raw_temperature = hotspot.read_temperatures(thermal_dir / "steady.txt", blocks, float(package["-ambient"]))
     require(raw_temperature == thermal["thermal_result"], "HotSpot raw temperatures differ from the summary")
-    with tempfile.TemporaryDirectory(prefix="verify-p1-matrix-") as folder:
+    with tempfile.TemporaryDirectory(prefix="verify-experiment-matrix-") as folder:
         rebuilt = Path(folder)
         side, rectangles, watts = hotspot.write_inputs(
             rebuilt, blocks, tiles, power["processor"]["area_mm2"], float(package["-s_spreader"]))
@@ -186,8 +188,8 @@ def verify_speedups(matrix_definition, rows):
 
 
 def verify(project, results):
-    import audit_m2_evidence
-    import run_p1_matrix as matrix
+    import audit_gem5_evidence
+    import run_experiments as matrix
 
     require(matrix.ROOT == (project / "problem1").resolve(), "Loaded the matrix runner from a different project")
     result = {"schema_version": 1, "status": "FAIL", "summary_sha256": None, "summary_csv_sha256": None,
@@ -197,7 +199,7 @@ def verify(project, results):
         summary_path, csv_path = (results / name for name in ("summary.json", "summary.csv"))
         summary_hash = matrix.file_hash(summary_path)
         csv_bytes = csv_path.read_bytes()
-        summary = audit_m2_evidence.strict_json(summary_path)
+        summary = audit_gem5_evidence.strict_json(summary_path)
         result["summary_sha256"] = summary_hash
         result["summary_csv_sha256"] = hashlib.sha256(csv_bytes).hexdigest()
         rows = read_summary(summary, csv_bytes, cases)
@@ -237,11 +239,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, default=Path(__file__).resolve().parents[2],
                         help="Project directory containing problem1/scripts and problem1/configs")
-    parser.add_argument("--results-dir", type=Path, help="Matrix results root (default: problem1/results/p1-matrix)")
+    parser.add_argument("--results-dir", type=Path, help="Matrix results root (default: problem1/results/experiment-matrix)")
     parser.add_argument("--audit-json", type=Path, help="Write the audit to a new JSON file")
     args = parser.parse_args()
     project = args.project.expanduser().resolve()
-    results = (args.results_dir or project / "problem1/results/p1-matrix").expanduser().resolve()
+    results = (args.results_dir or project / "problem1/results/experiment-matrix").expanduser().resolve()
     sys.path.insert(0, str(project / "problem1/scripts"))
     try:
         result = verify(project, results)

@@ -17,7 +17,7 @@ MATRIX_CONFIGS = {(1, 4), (4, 2), (4, 4), (4, 8), (8, 4)}
 MATRIX_BENCHMARKS = ("blackscholes", "canneal", "freqmine", "streamcluster")
 WIDTH_PARAMETERS = ("fetchWidth", "issueWidth", "commitWidth")
 MATRIX_PURPOSE = "m2_parsec_full_roi_matrix"
-MATRIX_GUEST = "scripts/m2_guest_parsec.sh"
+MATRIX_GUEST = "scripts/run_guest_benchmark.sh"
 THREADED_BOOT_STRATEGY = "threaded_kvm_checkpoint_then_single_queue_o3"
 THREADED_BOOT_GUARD = "0.015"
 THREADED_BOOT_QUANTUM_TICKS = 10 ** 9
@@ -63,8 +63,8 @@ def render_guest_script(source, profile):
     shebang, script = source.split("\n", 1)
     workload = profile["workload"]
     guard = profile["execution"].get("boot_guard_seconds", "0")
-    return (f"{shebang}\nM2_BENCHMARK={shlex.quote(workload['benchmark'])}\n"
-            f"M2_WORKERS={workload['workers']}\nM2_BOOT_GUARD={guard}\n{script}")
+    return (f"{shebang}\nWORKLOAD_BENCHMARK={shlex.quote(workload['benchmark'])}\n"
+            f"WORKLOAD_WORKERS={workload['workers']}\nWORKLOAD_BOOT_GUARD={guard}\n{script}")
 
 
 def require(condition, message):
@@ -108,13 +108,19 @@ SIZE_UNITS = {"B": 1, "KiB": 1024, "MiB": 1024 ** 2, "GiB": 1024 ** 3}
 TIME_UNITS = {"ps": 1, "ns": 1000, "us": 10 ** 6, "ms": 10 ** 9, "s": 10 ** 12}
 
 
-def validate_profile(profile):
+def validate_profile(profile, *, archived_guest_names=False):
     purpose = profile.get("purpose")
     require(profile.get("schema_version") == 1 and
-            purpose in ("m2_blackscholes_full_roi_pilot", MATRIX_PURPOSE), "Not an M2 profile")
+            purpose in ("m2_blackscholes_full_roi_pilot", MATRIX_PURPOSE), "Unsupported gem5 measurement profile")
     require(profile.get("gem5_version") == GEM5_VERSION and
             profile.get("gem5_commit") == GEM5_COMMIT, "Unexpected gem5 pin")
     h, w, e = profile["hardware"], profile["workload"], profile["execution"]
+    if purpose == MATRIX_PURPOSE:
+        guest_script = "scripts/m2_guest_parsec.sh" if archived_guest_names else MATRIX_GUEST
+    else:
+        guest_script = ("scripts/m2_guest_blackscholes.sh" if archived_guest_names
+                        else "scripts/run_guest_blackscholes.sh")
+    require(e["guest_script"] == guest_script, "Unexpected guest script path for this workload")
     require(w["benchmark"] in MATRIX_BENCHMARKS and w["input"] == "simsmall" and
             w["build"] == "amd64-linux.gcc-hooks" and w["workers"] == h["cores"],
             "Expected a supported simsmall/gcc-hooks workload with one worker per core")
@@ -125,7 +131,7 @@ def validate_profile(profile):
     require(p["numThreads"] == 1 and all(p[key] == width for key in WIDTH_PARAMETERS),
             "Expected equal fetch/issue/commit widths and no SMT")
     if purpose == MATRIX_PURPOSE:
-        require((h["cores"], width) in MATRIX_CONFIGS and e["guest_script"] == MATRIX_GUEST and
+        require((h["cores"], width) in MATRIX_CONFIGS and
                 "l2_pipeline_model" in h["cache"], "Unsupported corrected-L2 matrix configuration")
         if h["cores"] > 1:
             require(e.get("boot_strategy") == THREADED_BOOT_STRATEGY and

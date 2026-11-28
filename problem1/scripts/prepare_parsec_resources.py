@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch and verify M1 input files; never configure or run a simulated machine."""
+"""Fetch and verify benchmark input files; never configure or run a simulated machine."""
 
 import argparse
 import contextlib
@@ -149,7 +149,7 @@ def save_record(output, manifest, cache, item, hashes):
     name = None
     try:
         with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=str(output.parent),
-                                         prefix=".m1-lock-", delete=False) as handle:
+                                         prefix=".resources-lock-", delete=False) as handle:
             name = Path(handle.name)
             json.dump(saved, handle, indent=2, ensure_ascii=False)
             handle.write("\n")
@@ -188,7 +188,7 @@ def cache_lock(cache):
 def paths_for(cache, item):
     final = cache / item["filename"]
     archive = cache / (item["filename"] + ".gz") if item["compression"] == "gzip" else None
-    partial = cache / (".m1-" + item["filename"] + "-" + item["expected_md5"] + ".part")
+    partial = cache / (".resources-" + item["filename"] + "-" + item["expected_md5"] + ".part")
     return final, archive, partial
 
 
@@ -235,7 +235,7 @@ def acquire(cache, item):
     try:
         if archive is not None:
             print("DECOMPRESSING_AND_VERIFYING {}".format(transfer), flush=True)
-            with tempfile.NamedTemporaryFile(dir=str(cache), prefix=".m1-unpack-",
+            with tempfile.NamedTemporaryFile(dir=str(cache), prefix=".resources-unpack-",
                                              delete=False) as destination:
                 unpacked = Path(destination.name)
                 with gzip.open(str(transfer), "rb") as source:
@@ -268,7 +268,7 @@ def main():
     parser.add_argument("--only", choices=("kernel", "disk", "all"), default="all")
     parser.add_argument("--cache-dir", type=Path, default=ROOT / "external/resources")
     parser.add_argument("--output", type=Path, default=ROOT / "resources.lock.json")
-    parser.add_argument("--manifest", type=Path, default=ROOT / "configs/m1-resources.json")
+    parser.add_argument("--manifest", type=Path, default=ROOT / "configs/benchmark-resources.json")
     args = parser.parse_args()
     manifest_path = args.manifest.expanduser().resolve()
     manifest = read_manifest(manifest_path)
@@ -280,7 +280,7 @@ def main():
         forbidden.update(path for path in paths_for(cache, item) if path is not None)
     require(output.resolve() not in forbidden, "Output cannot replace a cache payload or process lock")
     selected = [item for item in manifest["resources"] if args.only in ("all", item["role"])]
-    print("M1 RESOURCE ACQUISITION ONLY: no CPU/cache/memory/clock configuration or simulation.")
+    print("BENCHMARK RESOURCE ACQUISITION: no CPU/cache/memory/clock configuration or simulation.")
     print("Catalog: {} ({}); no modern resource-version claim.".format(
         manifest["source_catalog"]["catalog_version"], manifest["source_catalog"]["commit"]))
     for item in selected:

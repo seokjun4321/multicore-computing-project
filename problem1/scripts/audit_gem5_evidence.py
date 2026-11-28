@@ -17,24 +17,55 @@ import sys
 # Keep this audit's imports from creating bytecode files beside source inputs.
 sys.dont_write_bytecode = True
 
-from m2_contract import (
+from gem5_measurement_contract import (
     GEM5_COMMIT, inspect_configuration, read_stat_blocks, require,
     select_roi_stats, sha256, stat_number, validate_events, validate_profile,
     walk_objects,
 )
-from run_m2_pilot import guest_errors, inspect_guest
+from run_gem5_workload import guest_errors, inspect_guest
 from gem5_stats_reset import (
     PATCHED_SHA256, PATCH_SHA256, SOURCE, verify_network_reset,
 )
-from m2_l2_build import PATCH_SHA as L2_PATCH_SHA, SOURCE_AFTER as L2_SOURCE_SHA
+from build_shared_cache_model import PATCH_SHA as L2_PATCH_SHA, SOURCE_AFTER as L2_SOURCE_SHA
+from evidence_files import ARCHIVED_NAMES
 
 
-INPUT_NAMES = (
-    "m2-o3-pilot.json", "m2_o3_pilot.py", "m2_guest_blackscholes.sh",
-    "run_m2_pilot.py", "m2_contract.py", "run_m1_boot.py", "resources.lock.json",
-)
 THREADED_BOOT = "threaded_kvm_checkpoint_then_single_queue_o3"
 ERRORS = (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError)
+ARCHIVED_PROFILES = ("m2-o3-pilot.json", "m2-o3-l2-pipeline.json")
+
+
+def snapshot_input_names(profile_name, profile):
+    """Validate one complete input naming scheme used by the evidence writer."""
+    archived = profile_name in ARCHIVED_PROFILES
+    pipelined = "l2_pipeline_model" in profile["hardware"]["cache"]
+    if archived:
+        expected_profile = "m2-o3-l2-pipeline.json" if pipelined else "m2-o3-pilot.json"
+        simulation = "m2_o3_pilot.py"
+        host_sources = ("run_m2_pilot.py", "m2_contract.py", "run_m1_boot.py")
+    else:
+        expected_profile = "workload-shared-cache.json" if pipelined else "workload-reference.json"
+        simulation = "configure_workload_simulation.py"
+        host_sources = ("run_gem5_workload.py", "gem5_measurement_contract.py", "run_boot_inventory.py")
+    require(profile_name == expected_profile, "Unsupported profile filename or mismatched L2 model")
+    validate_profile(profile, archived_guest_names=archived)
+    guest = PurePosixPath(profile["execution"]["guest_script"]).name
+    return (profile_name, simulation, guest, *host_sources, "resources.lock.json")
+
+
+def evidence_filenames(directory, profile_name):
+    """Use the same naming scheme for the main run and its boot phase."""
+    archived = profile_name in ARCHIVED_PROFILES
+    filenames = {}
+    for current, original in ARCHIVED_NAMES.items():
+        if not current.startswith("gem5-"):
+            continue
+        selected, other = (original, current) if archived else (current, original)
+        for parent in (directory, directory / "boot"):
+            path = parent / other
+            require(not path.exists() and not path.is_symlink(), "Mixed evidence filenames: " + str(path))
+        filenames[current] = selected
+    return filenames
 
 
 def regular_file(directory, relative):
@@ -196,19 +227,20 @@ def audit_evidence(evidence_dir):
 
     def load_inputs():
         require(directory.is_dir(), "Evidence directory does not exist")
-        data = {name: strict_json(member(name)) for name in (
-            "host_run.json", "m2_requested.json", "m2_summary.json",
-            "m2_event_record.json", "m2_config_check.json", "config.json",
-        )}
-        profiles = sorted((directory / "inputs").glob("00-m2-o3-*.json"))
-        require(len(profiles) == 1, "Expected one archived M2 profile")
+        profiles = sorted((directory / "inputs").glob("00-*"))
+        require(len(profiles) == 1, "Expected exactly one archived measurement profile")
         profile_name = profiles[0].name[3:]
         profile = strict_json(member("inputs/" + profiles[0].name))
-        require(all(isinstance(value, dict) for value in data.values())
-                and isinstance(profile, dict), "Expected JSON objects for M2 evidence documents")
-        validate_profile(profile)
-        require(profile_name == ("m2-o3-l2-pipeline.json" if profile["hardware"]["cache"].get(
-            "l2_pipeline_model") else INPUT_NAMES[0]), "Profile filename and L2 model disagree")
+        require(isinstance(profile, dict), "Expected a JSON object for the measurement profile")
+        base_inputs = snapshot_input_names(profile_name, profile)
+        filenames = evidence_filenames(directory, profile_name)
+        data = {name: strict_json(member(filenames.get(name, name))) for name in (
+            "host_run.json", "gem5-request.json", "gem5-summary.json",
+            "gem5-event-record.json", "gem5-config-check.json", "config.json",
+        )}
+        require(all(isinstance(value, dict) for value in data.values()), "Expected JSON objects for gem5 evidence")
+        data["base_inputs"] = base_inputs
+        data["filenames"] = filenames
         data["profile_name"] = profile_name
         data["profile"] = profile
         return data
@@ -218,19 +250,22 @@ def audit_evidence(evidence_dir):
         report["readiness"] = {"ready_for_mapping_review": False, "mcpat_xml_ready": False}
         return report
     host, requested, summary, events, config = (
-        data[name] for name in ("host_run.json", "m2_requested.json", "m2_summary.json",
-                               "m2_event_record.json", "config.json"))
+        data[name] for name in ("host_run.json", "gem5-request.json", "gem5-summary.json",
+                               "gem5-event-record.json", "config.json"))
+    filenames = data["filenames"]
     profile = data["profile"]
     report["requested_profile"] = profile
     report["provenance"]["host_run"] = host
     report["provenance"]["audit_code_sha256"] = {
         name: sha256(Path(__file__).resolve().parent / name)
-        for name in (Path(__file__).name, "m2_contract.py", "run_m2_pilot.py", "gem5_stats_reset.py")
+        for name in (Path(__file__).name, "gem5_measurement_contract.py", "run_gem5_workload.py",
+                     "gem5_stats_reset.py", "evidence_files.py", "build_shared_cache_model.py")
     }
 
     def audit_input_hashes():
         recorded = host["input_sha256"]
-        require(isinstance(recorded, dict) and len(recorded) >= len(INPUT_NAMES),
+        base_names = data["base_inputs"]
+        require(isinstance(recorded, dict) and len(recorded) >= len(base_names),
                 "Expected the seven base input snapshots and any declared additional inputs")
         by_basename = {}
         for path, digest in recorded.items():
@@ -239,11 +274,12 @@ def audit_evidence(evidence_dir):
             require(isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest),
                     "Invalid recorded input SHA-256: " + name)
             by_basename[name] = (path, digest)
-        guest_name = PurePosixPath(profile["execution"]["guest_script"]).name
-        base_names = (data["profile_name"], INPUT_NAMES[1], guest_name, *INPUT_NAMES[3:])
+        guest_name = base_names[2]
         require(set(base_names).issubset(by_basename), "Missing base input snapshot names")
         snapshot_dir = directory / "inputs"
         require(snapshot_dir.is_dir() and not snapshot_dir.is_symlink(), "Invalid input snapshot directory")
+        for index, name in enumerate(base_names):
+            regular_file(directory, "inputs/{:02d}-{}".format(index, name))
         for name, (original, recorded_hash) in by_basename.items():
             candidates = [path for path in snapshot_dir.iterdir()
                           if re.fullmatch(r"[0-9]+-" + re.escape(name), path.name)]
@@ -274,7 +310,7 @@ def audit_evidence(evidence_dir):
     def audit_configuration():
         actual, errors = inspect_configuration(member("config.json"), profile)
         require(not errors, "; ".join(errors))
-        recorded = data["m2_config_check.json"]
+        recorded = data["gem5-config-check.json"]
         require(recorded.get("status") == "PASS" and recorded.get("errors") == [],
                 "Recorded config check did not pass")
         require(actual == recorded["actual"] == summary["configuration"],
@@ -300,7 +336,7 @@ def audit_evidence(evidence_dir):
     def audit_events():
         validate_events(events)
         require(events == summary["event_record"], "Event record differs from summary")
-        lines = member("m2_events.jsonl").read_text(encoding="utf-8").splitlines()
+        lines = member(filenames["gem5-events.jsonl"]).read_text(encoding="utf-8").splitlines()
         require([json.loads(line) for line in lines] == events["events"],
                 "JSONL events differ from final event record")
         cpus = events["active_cpu_paths"]
@@ -334,8 +370,10 @@ def audit_evidence(evidence_dir):
         require(switch["switch_complete_tick"] <= tick < events["events"][1]["tick"]
                 and tick == restore["checkpoint_tick"],
                 "Restore checkpoint does not fall between O3 switch and WORKBEGIN")
-        for phase, required in ((boot, {"boot/config.json", "boot/console.txt", "boot/m2_event_record.json"}),
-                                (restore, {"config.json", "m2_events.jsonl", "m2_restored_from.json",
+        boot_event_name = "boot/" + filenames["gem5-event-record.json"]
+        restore_name = filenames["gem5-restore.json"]
+        for phase, required in ((boot, {"boot/config.json", "boot/console.txt", boot_event_name}),
+                                (restore, {"config.json", filenames["gem5-events.jsonl"], restore_name,
                                            "board.pc.com_1.device", "board.pc.com_1.device.restore"})):
             hashes = phase["evidence_sha256"]
             require(required <= hashes.keys(), "Required phase evidence hashes are absent")
@@ -357,8 +395,8 @@ def audit_evidence(evidence_dir):
                 and not any(name.startswith(("M2_BENCHMARK_EXIT_CODE", "M2_GUEST_END"))
                             for name in boot_console["markers"])
                 and b"[HOOKS]" not in boot_console_path.read_bytes(), "Unexpected benchmark activity during boot")
-        boot_record = strict_json(directory / "boot/m2_event_record.json")
-        restore_record = strict_json(directory / "m2_restored_from.json")
+        boot_record = strict_json(directory / boot_event_name)
+        restore_record = strict_json(directory / restore_name)
         require(boot_record["status"] == "CHECKPOINT_WRITTEN" and boot_record["events"] == [switch] and
                 boot_record["checkpoint_tick"] == restore_record["checkpoint_tick"] == tick,
                 "Bootstrap and restore event records differ from the manifest")
@@ -399,7 +437,7 @@ def audit_evidence(evidence_dir):
         if profile["hardware"]["cores"] == 1 and additive_fields.isdisjoint(recorded):
             metrics = {name: value for name, value in metrics.items() if name not in additive_fields}
         require(metrics == recorded,
-                "Recomputed ROI metrics/hash differ from m2_summary.json")
+                "Recomputed ROI metrics/hash differ from the gem5 summary")
         report["roi_measurement"] = metrics
         blocks = read_stat_blocks(directory / "stats.txt")
         stats = blocks[metrics["statistics_dump_index"]][0]
@@ -419,10 +457,7 @@ def audit_evidence(evidence_dir):
         candidates = [item for item in consoles if item["markers"].get("M2_GUEST_BEGIN", 0)]
         require(len(candidates) == 1, "Expected exactly one M2 guest console")
         guest = candidates[0]
-        if PurePosixPath(profile["execution"]["guest_script"]).name == INPUT_NAMES[2]:
-            errors = guest_errors(guest)
-        else:
-            errors = guest_errors(guest, profile)
+        errors = guest_errors(guest, profile)
         require(not errors, "; ".join(errors))
         relative = Path(guest["path"]).relative_to(directory)
         guest["path"] = str(PurePosixPath(summary["output_directory"]) / relative.as_posix())
@@ -507,7 +542,7 @@ def audit_evidence(evidence_dir):
     corrected_run_declared = (
         probe is not None or "statistics_reset_build" in host
         or "network_reset_check" in summary or "network_roi_activity_valid" in summary
-        or (directory / "m2_network_reset_check.json").exists()
+        or (directory / filenames["gem5-network-reset.json"]).exists()
         or any((directory / ("inputs/" + name)).exists() for name in (
             "07-gem5_stats_reset.py", "08-gem5-simple-network-stats-reset.patch",
             "09-gem5-stats-reset-build.json")))
@@ -556,7 +591,7 @@ def audit_evidence(evidence_dir):
         for name, digest in patch_checks.items():
             require(sha256(member(name)) == digest, "Archived patch/source fingerprint differs: " + name)
         recomputed = verify_network_reset(member("stats.txt"), events, member("config.json"))
-        recorded = strict_json(member("m2_network_reset_check.json"))
+        recorded = strict_json(member(filenames["gem5-network-reset.json"]))
         require(recomputed == recorded == summary.get("network_reset_check"),
                 "Recomputed network reset proof differs from the standalone check or summary")
         require(summary.get("network_roi_activity_valid") is True,
