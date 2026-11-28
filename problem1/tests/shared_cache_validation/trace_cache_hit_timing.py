@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""M3: observe L2 direct-hit queue enqueue and actual earliest-ready ticks.
+"""Observe L2 direct-hit queue enqueue and actual earliest-ready ticks.
 
 Only built-in gem5 debug flags are used; no gem5 source edits or rebuild.
 This is NOT a transistor-level pipeline proof or an L1 delivery-latency proof.
-Install beside the already validated m3_l2_probe_gem5.py and m3_l2_probe.c.
+Install beside the already validated configure_cache_timing_probe.py and cache_timing_probe.c.
 """
 from __future__ import annotations
 
@@ -25,11 +25,11 @@ import zipfile
 SCRIPT = Path(__file__).resolve()
 ROOT = SCRIPT.parents[2]
 GEM5 = ROOT / 'external/gem5/build/X86/gem5.opt'
-PROBE = SCRIPT.with_name('m3_l2_probe_gem5.py')
-WORKLOAD_SRC = SCRIPT.with_name('m3_l2_probe.c')
+PROBE = SCRIPT.with_name('configure_cache_timing_probe.py')
+WORKLOAD_SRC = SCRIPT.with_name('cache_timing_probe.c')
 CLOCK_TICKS = 333
 EXPECTED_SIMTICKS = {2: 312228459, 10: 322963380}
-EXPECTED_CHECKSUM = 'M3_L2_CHECKSUM=522240 EXPECTED=522240 N_LINES=1024 ROUNDS=4'
+EXPECTED_CHECKSUM = 'CACHE_TIMING_CHECKSUM=522240 EXPECTED=522240 N_LINES=1024 ROUNDS=4'
 HEADER = re.compile(r'^\s*(\d+):\s+([^:]+):\s*(.*)$')
 ADDR = re.compile(r'\baddr\s*[:=]\s*\[?\s*(0x[\da-fA-F]+)', re.I)
 L2_STATE = re.compile(r'\bState\s*:\s*(?:L2Cache_State_)?(SS|M)\b')
@@ -203,15 +203,15 @@ def main() -> None:
     require(1 <= args.min_hits <= 50, 'min-hits must be 1..50')
     require(30 <= args.timeout <= 3600, 'timeout must be 30..3600 seconds')
     require(all(f.is_file() for f in [GEM5, PROBE, WORKLOAD_SRC]),
-            'Place script beside existing m3_l2_probe_gem5.py and m3_l2_probe.c')
+            'Place script beside existing configure_cache_timing_probe.py and cache_timing_probe.c')
     sys.path.insert(0, str(ROOT / 'scripts'))
-    from m2_l2_build import verify_l2_build_manifest
+    from build_shared_cache_model import verify_l2_build_manifest
     manifest = verify_l2_build_manifest()
     binary_sha = digest(GEM5)
     target = ROOT / 'results'
     target.mkdir(parents=True, exist_ok=True)
-    output = Path(tempfile.mkdtemp(prefix='m3-l2-hit-queue-trace-', dir=target))
-    print('M3_L2_TRACE_DIR=' + str(output), flush=True)
+    output = Path(tempfile.mkdtemp(prefix='cache-hit-queue-trace-', dir=target))
+    print('CACHE_TIMING_TRACE_DIR=' + str(output), flush=True)
     binary = output / 'l2_pressure_static'
     compile_cmd = ['gcc', '-std=c11', '-O2', '-static', '-fno-tree-vectorize',
                    '-Wall', '-Wextra', '-o', str(binary), str(WORKLOAD_SRC)]
@@ -262,7 +262,7 @@ def main() -> None:
             and tr.get('verified_direct_hits', 0) >= args.min_hits
             and tr.get('wrong_queue_ready_ticks', 0) == 0
             and tr.get('unparsed_response_enqueues', 0) == 0)
-    report = {'schema': 'm3-l2-hit-queue-ready-probe-v1',
+    report = {'schema': 'cache-hit-queue-ready-probe-v1',
               'status': 'QUEUE_READY_DELTA_PASS' if all(per_case_pass.values()) else 'NEEDS_REVIEW',
               'per_case_pass': per_case_pass,
               'debug_start_tick': args.debug_start, 'debug_end_tick': args.debug_end,
@@ -281,13 +281,13 @@ def main() -> None:
         'Trace-only SE 1-core 2 vs 10-cycle L2 direct-hit queue readiness.\n'
         'This is not FS/O3 nor an SRAM physical pipeline timing measurement.\n'
         'Inspect case summaries and l2_enqueue.debug.log to validate timestamps.\n')
-    zpath = output / 'm3-l2-hit-queue-trace-evidence.zip'
+    zpath = output / 'cache-hit-queue-trace-evidence.zip'
     with zipfile.ZipFile(zpath, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:
         for f in sorted(output.rglob('*')):
             if f.is_file() and f not in (zpath, binary) and f.stat().st_size < 100*1024*1024:
                 z.write(f, arcname=f.relative_to(output))
-    print('M3_L2_QUEUE_READY_STATUS=' + report['status'])
-    print('M3_L2_QUEUE_EVIDENCE_ZIP=' + str(zpath))
+    print('CACHE_TIMING_QUEUE_READY_STATUS=' + report['status'])
+    print('CACHE_TIMING_QUEUE_EVIDENCE_ZIP=' + str(zpath))
     if report['status'] != 'QUEUE_READY_DELTA_PASS':
         sys.exit(1)
 
@@ -296,5 +296,5 @@ if __name__ == '__main__':
     try:
         main()
     except (RuntimeError, OSError, subprocess.CalledProcessError) as exc:
-        print('M3_L2_QUEUE_ERROR=' + str(exc), file=sys.stderr)
+        print('CACHE_TIMING_QUEUE_ERROR=' + str(exc), file=sys.stderr)
         sys.exit(1)

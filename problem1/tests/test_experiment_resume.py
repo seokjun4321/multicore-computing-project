@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-import run_p1_matrix as runner
+import run_experiments as runner
 
 
 EIGHT_CORE_CASE = "blackscholes_c8_w4"
@@ -23,6 +23,15 @@ class MatrixResumeTests(unittest.TestCase):
         self.addCleanup(work.cleanup)
         self.root = Path(work.name)
         _, self.cases = runner.load_matrix()
+
+    def test_public_case_names_preserve_all_published_result_ids(self):
+        names = runner.case_names(self.cases)
+        public = {name: key for name, key in names.items() if name != key}
+        self.assertEqual(len(public), 20)
+        self.assertEqual(set(public.values()), set(self.cases))
+        self.assertEqual(public["blackscholes_1core_width4"], "blackscholes_c1_w4")
+        for key in self.cases:
+            self.assertEqual(names[key], key)
 
     def passing_stage(self, stage, directory, case, previous, profile, inputs):
         metrics = {
@@ -92,7 +101,7 @@ class MatrixResumeTests(unittest.TestCase):
         message = "gem5: native bootstrap failed"
         self.seed_failure(EIGHT_CORE_CASE, "gem5", message)
 
-        status, run = self.run_selected(OTHER_CASE)
+        status, run = self.run_selected("canneal_4core_width4")
 
         self.assertEqual(status, 0)
         self.assertEqual(run.call_count, 3)

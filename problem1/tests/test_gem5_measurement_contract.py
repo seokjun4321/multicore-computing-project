@@ -1,7 +1,7 @@
 """Focused regressions for wrong ROI selection and false success reporting.
 
 These synthetic records do not constitute a gem5 or PARSEC execution test.
-Run: python3 -m unittest discover -s problem1/tests -p 'test_m2_contract.py'
+Run: python3 -m unittest discover -s problem1/tests -p 'test_gem5_measurement_contract.py'
 """
 
 import copy
@@ -11,8 +11,8 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from m2_contract import select_roi_stats, validate_events
-from run_m2_pilot import REQUIRED_GUEST_CHECKS, guest_errors, inspect_guest
+from gem5_measurement_contract import select_roi_stats, validate_events
+from run_gem5_workload import REQUIRED_GUEST_CHECKS, guest_errors, inspect_guest
 
 
 CPU = "board.processor.switch0.core"
@@ -45,20 +45,20 @@ def block(final_tick, elapsed_tick, instructions=120, operations=220):
 
 
 def good_console():
-    lines = ["M2_GUEST_BEGIN", "M2_SWITCH_REQUEST=1"]
-    lines.extend("M2_CHECK\t{}\tPASS\tfixture".format(name) for name in sorted(REQUIRED_GUEST_CHECKS))
+    lines = ["WORKLOAD_GUEST_BEGIN", "WORKLOAD_SWITCH_REQUEST=1"]
+    lines.extend("WORKLOAD_CHECK\t{}\tPASS\tfixture".format(name) for name in sorted(REQUIRED_GUEST_CHECKS))
     info = {"worker_count": "1", "build_configuration": "gcc-hooks", "input_size": "simsmall",
             "benchmark_argc": "4", "benchmark_argv_1": "1",
             "benchmark_argv_2": "in_4K.txt", "benchmark_argv_3": "prices.txt"}
-    lines.extend("M2_INFO\t{}\t{}".format(key, value) for key, value in info.items())
+    lines.extend("WORKLOAD_INFO\t{}\t{}".format(key, value) for key, value in info.items())
     for key in ("binary:sha256", "hooks_library:sha256", "runconf:sha256", "input_archive:sha256",
                 "input_file:sha256", "parsec_version:sha256", "output_sha256"):
-        lines.append("M2_INFO\t{}\t{}".format(key, "a" * 64))
-    lines.extend(["M2_BENCHMARK_EXIT_CODE=0", "M2_GUEST_ERROR_COUNT=0", "M2_GUEST_STATUS=PASS", "M2_GUEST_END"])
+        lines.append("WORKLOAD_INFO\t{}\t{}".format(key, "a" * 64))
+    lines.extend(["WORKLOAD_BENCHMARK_EXIT_CODE=0", "WORKLOAD_GUEST_ERROR_COUNT=0", "WORKLOAD_GUEST_STATUS=PASS", "WORKLOAD_GUEST_END"])
     return "\n".join(lines) + "\n"
 
 
-class M2Contracts(unittest.TestCase):
+class Gem5MeasurementContracts(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.directory = Path(self.temp.name)
@@ -113,16 +113,16 @@ class M2Contracts(unittest.TestCase):
         self.assertEqual(self.console(good_console()), [])
 
     def test_actual_nonzero_benchmark_rc_is_rejected(self):
-        text = good_console().replace("M2_BENCHMARK_EXIT_CODE=0", "M2_BENCHMARK_EXIT_CODE=7")
+        text = good_console().replace("WORKLOAD_BENCHMARK_EXIT_CODE=0", "WORKLOAD_BENCHMARK_EXIT_CODE=7")
         self.assertTrue(self.console(text))
 
     def test_late_serial_failure_overrides_pass_marker(self):
-        self.assertTrue(self.console(good_console() + "M2_CHECK\tfinal_serial_drain\tFAIL\tdrain failed\n"))
+        self.assertTrue(self.console(good_console() + "WORKLOAD_CHECK\tfinal_serial_drain\tFAIL\tdrain failed\n"))
 
     def test_duplicate_and_missing_checks_are_rejected(self):
-        text = good_console().replace("M2_CHECK\toutput_data\tPASS\tfixture\n", "")
+        text = good_console().replace("WORKLOAD_CHECK\toutput_data\tPASS\tfixture\n", "")
         self.assertTrue(self.console(text))
-        self.assertTrue(self.console(good_console() + "M2_CHECK\toutput_data\tPASS\tduplicate\n"))
+        self.assertTrue(self.console(good_console() + "WORKLOAD_CHECK\toutput_data\tPASS\tduplicate\n"))
 
 
 if __name__ == "__main__":

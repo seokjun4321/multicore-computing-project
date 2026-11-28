@@ -1,8 +1,8 @@
-"""Regression checks using the original, separately supplied M2 evidence.
+"""Regression checks using the original, separately supplied gem5 evidence.
 
 Fixture: m2-blackscholes-c1w4-zr663fqw from the user's original evidence ZIP.
-Set M2_EVIDENCE_TEST_DIR to that extracted original result directory, then run:
-python3 -m unittest discover -s problem1/tests -p 'test_m2_evidence_audit.py'
+Set GEM5_EVIDENCE_TEST_DIR to that extracted original result directory, then run:
+python3 -m unittest discover -s problem1/tests -p 'test_gem5_evidence_audit.py'
 The large simulation outputs are intentionally not committed as test fixtures.
 Every mutation below affects a temporary copy, never the original evidence.
 """
@@ -19,19 +19,74 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from audit_m2_evidence import audit_evidence, main
-from m2_contract import read_stat_blocks, sha256
+from audit_gem5_evidence import audit_evidence, evidence_filenames, main, snapshot_input_names
+from gem5_measurement_contract import matrix_profile, read_stat_blocks, sha256, validate_profile
 from gem5_stats_reset import (
     GEM5_COMMIT, NETWORK, PATCH, PATCHED_SHA256, PATCH_SHA256, SOURCE,
     verify_network_reset,
 )
 
 
-FIXTURE = os.environ.get("M2_EVIDENCE_TEST_DIR")
+FIXTURE = os.environ.get("GEM5_EVIDENCE_TEST_DIR")
 
 
-@unittest.skipUnless(FIXTURE, "Set M2_EVIDENCE_TEST_DIR to a real M2 evidence folder")
-class M2EvidenceAudit(unittest.TestCase):
+class EvidenceFilenameTests(unittest.TestCase):
+    def setUp(self):
+        configs = Path(__file__).resolve().parents[1] / "configs"
+        self.reference = json.loads((configs / "workload-reference.json").read_text())
+        pipeline = json.loads((configs / "workload-shared-cache.json").read_text())
+        self.matrix = matrix_profile(pipeline, "canneal", 4, 4)
+
+    def test_snapshot_names_match_each_generation_and_guest(self):
+        current = snapshot_input_names("workload-shared-cache.json", self.matrix)
+        self.assertEqual(current, ("workload-shared-cache.json", "configure_workload_simulation.py",
+                                   "run_guest_benchmark.sh", "run_gem5_workload.py",
+                                   "gem5_measurement_contract.py", "run_boot_inventory.py", "resources.lock.json"))
+        self.assertEqual(snapshot_input_names("workload-reference.json", self.reference)[2],
+                         "run_guest_blackscholes.sh")
+        self.matrix["execution"]["guest_script"] = "scripts/m2_guest_parsec.sh"
+        self.reference["execution"]["guest_script"] = "scripts/m2_guest_blackscholes.sh"
+        self.matrix["purpose"] = "m2_parsec_full_roi_matrix"
+        self.reference["purpose"] = "m2_blackscholes_full_roi_pilot"
+        self.assertEqual(snapshot_input_names("m2-o3-l2-pipeline.json", self.matrix),
+                         ("m2-o3-l2-pipeline.json", "m2_o3_pilot.py", "m2_guest_parsec.sh",
+                          "run_m2_pilot.py", "m2_contract.py", "run_m1_boot.py", "resources.lock.json"))
+        self.assertEqual(snapshot_input_names("m2-o3-pilot.json", self.reference)[2], "m2_guest_blackscholes.sh")
+        with self.assertRaisesRegex(ValueError, "profile purpose"):
+            validate_profile(self.matrix)
+
+    def test_mismatched_snapshot_profile_and_guest_are_rejected(self):
+        for name in ("m2-o3-fake.json", "workload-reference.json"):
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "profile filename"):
+                snapshot_input_names(name, self.matrix)
+        with self.assertRaisesRegex(ValueError, "profile purpose"):
+            snapshot_input_names("m2-o3-l2-pipeline.json", self.matrix)
+        self.matrix["purpose"] = "m2_parsec_full_roi_matrix"
+        for script in ("scripts/run_guest_benchmark.sh", "../scripts/m2_guest_parsec.sh",
+                       "scripts/m2_guest_blackscholes.sh", "m2_guest_parsec.sh"):
+            self.matrix["execution"]["guest_script"] = script
+            with self.subTest(script=script), self.assertRaisesRegex(ValueError, "guest script path"):
+                snapshot_input_names("m2-o3-l2-pipeline.json", self.matrix)
+
+    def test_mixed_evidence_filenames_are_rejected_including_boot(self):
+        with tempfile.TemporaryDirectory() as root:
+            directory = Path(root)
+            self.assertEqual(evidence_filenames(directory, "m2-o3-pilot.json")["gem5-summary.json"],
+                             "m2_summary.json")
+            self.assertEqual(evidence_filenames(directory, "workload-reference.json")["gem5-summary.json"],
+                             "gem5-summary.json")
+            (directory / "boot").mkdir()
+            for profile, unexpected in (("m2-o3-pilot.json", "boot/gem5-event-record.json"),
+                                        ("workload-reference.json", "m2_summary.json")):
+                path = directory / unexpected
+                path.touch()
+                with self.subTest(profile=profile), self.assertRaisesRegex(ValueError, "Mixed evidence filenames"):
+                    evidence_filenames(directory, profile)
+                path.unlink()
+
+
+@unittest.skipUnless(FIXTURE, "Set GEM5_EVIDENCE_TEST_DIR to the original reference evidence directory")
+class ReferenceEvidenceAudit(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.directory = Path(self.temp.name)
@@ -180,6 +235,13 @@ class M2EvidenceAudit(unittest.TestCase):
         path = self.evidence / "inputs/02-m2_guest_blackscholes.sh"
         path.write_bytes(path.read_bytes() + b"\n# altered snapshot\n")
         self.failed_check("input_snapshot_hashes_and_requested_metadata")
+
+    def test_summary_mixing_guest_protocols_is_rejected(self):
+        def alter(summary):
+            markers = summary["guest"]["markers"]
+            markers["WORKLOAD_GUEST_BEGIN"] = markers.pop("M2_GUEST_BEGIN")
+        self.rewrite_summary(alter)
+        self.failed_check("guest_completion_and_summary")
 
     def test_additional_declared_snapshot_is_checked_without_executing_it(self):
         path = self.evidence / "inputs/07-extra-test.py"

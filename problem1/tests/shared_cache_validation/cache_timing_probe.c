@@ -30,10 +30,10 @@ int main(void)
     const uint64_t expected = (uint64_t)ROUNDS * (uint64_t)(N_LINES / 256U) * 32640U;
     if (N_LINES % 256U != 0) {
         /* All supplied probes use a multiple of 256; guard future changes. */
-        fprintf(stderr, "M3_L2_INVALID_WORKLOAD_CONFIGURATION\n");
+        fprintf(stderr, "CACHE_TIMING_INVALID_WORKLOAD_CONFIGURATION\n");
         return 5;
     }
-    printf("M3_L2_CHECKSUM=%llu EXPECTED=%llu N_LINES=%d ROUNDS=%d\n",
+    printf("CACHE_TIMING_CHECKSUM=%llu EXPECTED=%llu N_LINES=%d ROUNDS=%d\n",
            (unsigned long long)checksum, (unsigned long long)expected,
            N_LINES, ROUNDS);
     return checksum == expected ? 0 : 7;

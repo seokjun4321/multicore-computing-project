@@ -14,7 +14,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from m3_mcpat_cpu import CPU_PATH, build_cpu, default_policy
+from mcpat_core_model import CPU_PATH, build_cpu, default_policy
 
 FIXTURE = json.loads(r'''
 {

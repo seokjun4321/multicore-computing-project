@@ -2,12 +2,12 @@
   "audit_sha256": "9a0b720a8f0f676d0407a24fbd79d9dc8974a1c7f956221428434442b41f20ea",
   "schema_version": 1,
   "sha256": {
-    "p1-component-power.pdf": "55d3fda85e8cb78fbe27b81fa3b8c98faa471cfe28d9c62c326aeaaabd193346",
-    "p1-component-power.png": "dd50ed6eed27a9d393a85fb2c51bd617a7fc06b5b2e54d643d3476e8a0787691",
-    "p1-dynamic-and-leakage.pdf": "164c448bf178fbf0eeaa19a7650ed3e810351fcc8b209dad67066cde618edf94",
-    "p1-dynamic-and-leakage.png": "16c54e9bd3ca25ed6e042c0b3987dba22b435224ba1f0be632f710a12c2dd3d4",
-    "p1-sweeps.pdf": "d63daddc1b94870ae3f65d8ff4b1136276ffaac76da8d2f909a0cce5768f6fc9",
-    "p1-sweeps.png": "936292d8dbec71fbc69f5f62fada66539d9c4d989cf16fa166b3f3cfae4bda57"
+    "component-power.pdf": "55d3fda85e8cb78fbe27b81fa3b8c98faa471cfe28d9c62c326aeaaabd193346",
+    "component-power.png": "dd50ed6eed27a9d393a85fb2c51bd617a7fc06b5b2e54d643d3476e8a0787691",
+    "dynamic-and-leakage-power.pdf": "164c448bf178fbf0eeaa19a7650ed3e810351fcc8b209dad67066cde618edf94",
+    "dynamic-and-leakage-power.png": "16c54e9bd3ca25ed6e042c0b3987dba22b435224ba1f0be632f710a12c2dd3d4",
+    "performance-power-temperature.pdf": "d63daddc1b94870ae3f65d8ff4b1136276ffaac76da8d2f909a0cce5768f6fc9",
+    "performance-power-temperature.png": "936292d8dbec71fbc69f5f62fada66539d9c4d989cf16fa166b3f3cfae4bda57"
   },
   "summary_sha256": "f770079820b3658267b2e8e1c98021d07b806440aef30dcc4bed961ec175c387"
 }

@@ -81,8 +81,16 @@ If figures are included, their manifest links every plotted file to the
 exact verified summary and audit.
 
 To reproduce the experiments, use Linux x86-64 with KVM and Python 3.11 or newer.
-For a standalone extraction, initialize a local Git repository and commit
-the extracted files before acquiring tools. gem5's runner records the project HEAD.
+Install the packages listed in the [project setup guide](https://github.com/seokjun4321/multicore-computing-project#readme).
+For a standalone extraction, open a terminal at the directory containing this README.
+Set your Git author identity if necessary, then record the extracted files for gem5 provenance.
+
+```bash
+git init
+git add README.md SHA256SUMS problem1
+git commit -m "Record extracted Project 1 sources and verified results"
+```
+
 The two lock files pin upstream simulator sources and official guest resources.
 The gem5 timeout applies to each complete case, including boot and guest exit.
 Raise it if a host needs more time for a full run.
@@ -95,7 +103,7 @@ python3 problem1/scripts/prepare_parsec_resources.py --download \
 python3 problem1/scripts/gem5_stats_reset.py --apply-and-build
 python3 problem1/scripts/build_shared_cache_model.py --apply-and-build
 git -C problem1/external/mcpat apply ../../patches/mcpat-gcc-compat.patch
-make -C problem1/external/mcpat
+make -C problem1/external/mcpat -j2 CXX=g++ CC=gcc
 make -C problem1/external/hotspot -j1 SUPERLU=0
 bash problem1/patches/hotspot-warning-fix/apply-hotspot-warning-fix.sh problem1/external/hotspot
 python3 problem1/scripts/run_experiments.py --case blackscholes_1core_width4

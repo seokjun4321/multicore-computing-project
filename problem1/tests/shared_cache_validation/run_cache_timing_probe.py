@@ -28,11 +28,11 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
-from m2_l2_build import verify_l2_build_manifest  # source and binary guard
+from build_shared_cache_model import verify_l2_build_manifest  # source and binary guard
 
 GEM5 = ROOT / "external" / "gem5" / "build" / "X86" / "gem5.opt"
-SCRIPT = Path(__file__).with_name("m3_l2_probe_gem5.py")
-BENCH = Path(__file__).with_name("m3_l2_probe.c")
+SCRIPT = Path(__file__).with_name("configure_cache_timing_probe.py")
+BENCH = Path(__file__).with_name("cache_timing_probe.c")
 EXPECTED_TICK_PERIOD = 333  # 1 ps global tick, 3 GHz request = 333 ps cycle
 
 
@@ -140,7 +140,7 @@ def parse_outputs(folder, cores):
     for i in range(cores):
         path = folder / ("guest_core_%d.txt" % i)
         contents = path.read_text(errors="replace") if path.is_file() else ""
-        matches = re.findall(r"M3_L2_CHECKSUM=(\d+) EXPECTED=(\d+) N_LINES=(\d+) ROUNDS=(\d+)", contents)
+        matches = re.findall(r"CACHE_TIMING_CHECKSUM=(\d+) EXPECTED=(\d+) N_LINES=(\d+) ROUNDS=(\d+)", contents)
         results.append({"core": i, "completed": len(matches) == 1,
                         "verified": len(matches) == 1 and matches[0][0] == matches[0][1],
                         "values": matches,
@@ -177,8 +177,8 @@ def main():
     initial_binary_sha = sha(GEM5)
     results_root = ROOT / "results"
     results_root.mkdir(parents=True, exist_ok=True)
-    folder = Path(tempfile.mkdtemp(prefix="m3-l2-directed-runtime-", dir=results_root))
-    print("M3_L2_TEST_DIR=" + str(folder), flush=True)
+    folder = Path(tempfile.mkdtemp(prefix="cache-timing-runtime-", dir=results_root))
+    print("CACHE_TIMING_TEST_DIR=" + str(folder), flush=True)
     probe_binary = folder / "l2_pressure_static"
     compiler = ["gcc", "-std=c11", "-O2", "-static", "-fno-tree-vectorize",
                 "-Wall", "-Wextra", "-o", str(probe_binary), str(BENCH)]
@@ -206,7 +206,7 @@ def main():
         info = {"run_name": name, "cores": cores, "hit_latency_cycles": latency,
                 "argv": cmd, "return_code": rc, "timed_out": timeout,
                 "host_seconds": seconds,
-                "config_probe_pass": "M3_L2_CONFIG_PROBE=PASS" in (directory / "gem5.log").read_text(errors="replace")}
+                "config_probe_pass": "CACHE_TIMING_CONFIG_PROBE=PASS" in (directory / "gem5.log").read_text(errors="replace")}
         if rc == 0 and not timeout:
             try:
                 info["stats"] = parse_stats(directory / "stats.txt")
@@ -264,18 +264,18 @@ def main():
         report["pressure4_warning"] = "Four independent processes may terminate at different times; the first m5 exit can end an SE simulation. This is a pressure diagnostic, not a full 4-core correctness certificate."
     (folder / "validation_report.json").write_text(json.dumps(report, indent=2) + "\n")
     (folder / "INSTRUCTIONS.txt").write_text(
-        "M3 directed runtime probe: 2 vs 10 cycles (same patched binary), and 4-core pressure.\n"
+        "Shared-cache runtime probe: 2 vs 10 cycles (same patched binary), and 4-core pressure.\n"
         "See validation_report.json, case_summary.json, stats.txt, ruby.debug.log, config.json.\n"
         "This tests SE timing sensitivity, not exact L2 message enqueue and delivery ticks.\n")
-    outzip = folder / "m3-l2-directed-runtime-evidence.zip"
+    outzip = folder / "cache-timing-runtime-evidence.zip"
     with zipfile.ZipFile(outzip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for entry in sorted(folder.rglob("*")):
             if entry.is_file() and entry != outzip and entry != probe_binary:
                 archive.write(entry, arcname=entry.relative_to(folder))
-    print("M3_L2_VALIDATION_STATUS=" + report["status"], flush=True)
+    print("CACHE_TIMING_VALIDATION_STATUS=" + report["status"], flush=True)
     if len(cases) > 2:
-        print("M3_L2_PRESSURE4=" + report["pressure4_status"], flush=True)
-    print("M3_L2_EVIDENCE_ZIP=" + str(outzip), flush=True)
+        print("CACHE_TIMING_PRESSURE4=" + report["pressure4_status"], flush=True)
+    print("CACHE_TIMING_EVIDENCE_ZIP=" + str(outzip), flush=True)
     if report["status"] != "TIMING_SENSITIVITY_PASS":
         sys.exit(1)
 
@@ -284,5 +284,5 @@ if __name__ == "__main__":
     try:
         main()
     except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as ex:
-        print("M3_L2_VALIDATION_ERROR=" + str(ex), file=sys.stderr)
+        print("CACHE_TIMING_VALIDATION_ERROR=" + str(ex), file=sys.stderr)
         sys.exit(1)

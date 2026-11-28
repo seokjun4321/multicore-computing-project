@@ -2,7 +2,7 @@
 
 Invocation (must be under gem5.opt, not CPython):
     gem5.opt --outdir=... --json-config=config.json --dump-config=config.ini \
-        m3_l2_probe_gem5.py --binary /abs/... --hit-cycles 10 --cores 1
+        configure_cache_timing_probe.py --binary /abs/... --hit-cycles 10 --cores 1
 
 The experiment is NOT the original FS/O3 project run. It exercises the same
 patched MESI L2 controller and same memory/cache topology at low host cost.
@@ -125,7 +125,7 @@ def main():
     if str(l2_cache.get("resourceStalls")).lower() not in ("true", "1"):
         raise RuntimeError("L2 resource stalls are not enabled")
     manifest = {
-        "schema": "m3-l2-se-probe-v1", "binary": str(binary),
+        "schema": "cache-timing-se-probe-v1", "binary": str(binary),
         "cores": args.cores, "hit_response_cycles": args.hit_cycles,
         "expected_ii_cycles": 1, "configured_clock": "3GHz",
         "caveat": "TimingSimpleCPU SE; does not measure original FS O3 performance",
@@ -135,10 +135,10 @@ def main():
             "L2cache.resourceStalls": l2_cache["resourceStalls"],
             "L2cache.dataAccessLatency": l2_cache["dataAccessLatency"],
             "L2cache.dataArrayBanks": l2_cache["dataArrayBanks"]}}
-    (output / "m3_l2_probe_profile.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    print("M3_L2_CONFIG_PROBE=PASS cores=%d hit=%d" % (args.cores, args.hit_cycles), flush=True)
+    (output / "cache_timing_probe_profile.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    print("CACHE_TIMING_CONFIG_PROBE=PASS cores=%d hit=%d" % (args.cores, args.hit_cycles), flush=True)
     sim.run()
-    print("M3_L2_PROBE_SIM_DONE tick=%d" % int(m5.curTick()), flush=True)
+    print("CACHE_TIMING_PROBE_SIM_DONE tick=%d" % int(m5.curTick()), flush=True)
 
 
 if __name__ == "__m5_main__":

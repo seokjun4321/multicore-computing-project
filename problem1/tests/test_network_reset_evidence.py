@@ -12,20 +12,21 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from evidence_files import evidence_path
 from gem5_stats_reset import NETWORK, verify_network_reset
-from m2_contract import read_stat_blocks
+from gem5_measurement_contract import read_stat_blocks
 
 
-EVIDENCE = os.environ.get("M2_EVIDENCE_TEST_DIR")
+EVIDENCE = os.environ.get("GEM5_EVIDENCE_TEST_DIR")
 
 
-@unittest.skipUnless(EVIDENCE, "Set M2_EVIDENCE_TEST_DIR to the original M2 evidence")
+@unittest.skipUnless(EVIDENCE, "Set GEM5_EVIDENCE_TEST_DIR to the original gem5 evidence")
 class NetworkResetEvidenceTests(unittest.TestCase):
     def setUp(self):
         self.source = Path(EVIDENCE)
         self.temp = tempfile.TemporaryDirectory()
         self.output = Path(self.temp.name) / "stats.txt"
-        self.events = json.loads((self.source / "m2_event_record.json").read_text())
+        self.events = json.loads(evidence_path(self.source, "gem5-event-record.json").read_text())
         self.events["events"][1]["network_reset_probe"] = "before_and_after"
         self.blocks = read_stat_blocks(self.source / "stats.txt")
         self.before = dict(self.blocks[0][0])

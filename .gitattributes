@@ -9,4 +9,4 @@
 /problem1/report/results/** -text
 /problem1/report/figures/** -text
 /problem1/validation/** -text
-/problem1/tests/m3_l2_runtime/** -text
+/problem1/tests/shared_cache_validation/** -text

@@ -1,6 +1,6 @@
 """Uncore regression checks for measured ROI data and router naming.
 
-Set M3_EVIDENCE_DIR to the corrected m2-blackscholes-c1w4-409eux8o directory.
+Set MCPAT_EVIDENCE_DIR to the corrected m2-blackscholes-c1w4-409eux8o directory.
 Tests intentionally use real measurements instead of rebuilding an expected
 fixture by the same formulas as the converter. The full evidence is not in Git.
 """
@@ -14,16 +14,16 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from m2_contract import read_stat_blocks
-from m3_mcpat_uncore import RUBY, _network_activity, build_uncore, default_policy
+from gem5_measurement_contract import read_stat_blocks
+from mcpat_uncore_model import RUBY, _network_activity, build_uncore, default_policy
 
 
 class UncoreEvidenceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        location = os.environ.get("M3_EVIDENCE_DIR")
+        location = os.environ.get("MCPAT_EVIDENCE_DIR")
         if not location:
-            raise unittest.SkipTest("M3_EVIDENCE_DIR not supplied; corrected raw evidence required")
+            raise unittest.SkipTest("MCPAT_EVIDENCE_DIR not supplied; corrected raw evidence required")
         root = Path(location)
         cls.config = json.loads((root / "config.json").read_text())
         cls.stats = read_stat_blocks(root / "stats.txt")[2][0]

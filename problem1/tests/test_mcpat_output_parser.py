@@ -5,7 +5,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from m3_mcpat_output import parse_mcpat_output
+from mcpat_output_parser import parse_mcpat_output
 
 
 OUTPUT = """McPAT (version 1.3 of Feb, 2015) results (current print level is 5)
