@@ -188,7 +188,11 @@ def cache_lock(cache):
 def paths_for(cache, item):
     final = cache / item["filename"]
     archive = cache / (item["filename"] + ".gz") if item["compression"] == "gzip" else None
-    partial = cache / (".resources-" + item["filename"] + "-" + item["expected_md5"] + ".part")
+    suffix = item["filename"] + "-" + item["expected_md5"] + ".part"
+    partial = cache / (".resources-" + suffix)
+    archived_partial = cache / (".m1-" + suffix)
+    if not exists(partial) and exists(archived_partial):
+        partial = archived_partial
     return final, archive, partial
 
 
