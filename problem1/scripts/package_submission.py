@@ -61,6 +61,7 @@ CODE_FILES = (
     "scripts/plot_results.py",
     "scripts/prepare_parsec_resources.py",
     "scripts/recover_gem5_run.py",
+    "scripts/watch_orphan_gem5_exit.py",
     "scripts/run_boot_inventory.py",
     "scripts/run_gem5_workload.py",
     "scripts/run_mcpat.py",
@@ -97,7 +98,8 @@ git -C problem1/external/mcpat apply ../../patches/mcpat-gcc-compat.patch
 make -C problem1/external/mcpat
 make -C problem1/external/hotspot -j1 SUPERLU=0
 bash problem1/patches/hotspot-warning-fix/apply-hotspot-warning-fix.sh problem1/external/hotspot
-python3 problem1/scripts/run_experiments.py
+python3 problem1/scripts/run_experiments.py --case blackscholes_1core_width4
+python3 problem1/scripts/run_experiments.py --run --case blackscholes_1core_width4 --results-dir problem1/results/reproduced
 python3 problem1/scripts/run_experiments.py --run --continue-on-error --gem5-timeout 43200 \
   --results-dir problem1/results/reproduced
 python3 problem1/scripts/verify_experiments.py --results-dir problem1/results/reproduced \

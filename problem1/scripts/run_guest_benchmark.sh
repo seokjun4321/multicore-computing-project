@@ -14,7 +14,7 @@ workload_work=''
 workload_tty=''
 workload_tty_state=''
 
-printf 'M2_GUEST_BEGIN\n'
+printf 'WORKLOAD_GUEST_BEGIN\n'
 
 workload_clean() {
     local value=${1-}
@@ -25,11 +25,11 @@ workload_clean() {
 }
 
 workload_info() {
-    printf 'M2_INFO\t%s\t%s\n' "$1" "$(workload_clean "${2-}")"
+    printf 'WORKLOAD_INFO\t%s\t%s\n' "$1" "$(workload_clean "${2-}")"
 }
 
 workload_check() {
-    printf 'M2_CHECK\t%s\t%s\t%s\n' "$1" "$2" "$(workload_clean "${3-}")"
+    printf 'WORKLOAD_CHECK\t%s\t%s\t%s\n' "$1" "$2" "$(workload_clean "${3-}")"
     if [[ $2 == FAIL ]]; then
         workload_errors=$((workload_errors + 1))
     fi
@@ -70,8 +70,8 @@ workload_finish() {
         return_status=0
     fi
     workload_info final_phase "$workload_phase"
-    printf 'M2_GUEST_ERROR_COUNT=%s\n' "$workload_errors"
-    printf 'M2_GUEST_STATUS=%s\nM2_GUEST_END\n' "$status"
+    printf 'WORKLOAD_GUEST_ERROR_COUNT=%s\n' "$workload_errors"
+    printf 'WORKLOAD_GUEST_STATUS=%s\nWORKLOAD_GUEST_END\n' "$status"
     if ! workload_drain_serial; then
         # A late FAIL check also makes the host reject an earlier PASS marker.
         workload_check final_serial_drain FAIL 'Unable to drain the terminal.'
@@ -372,7 +372,7 @@ for workload_index in "${!workload_arguments[@]}"; do
 done
 workload_info measurement_note 'Initialization, pthread creation/join and the unmodified full ROI; no maxinsts or sample cutoff.'
 workload_phase=switch_requested
-printf 'M2_SWITCH_REQUEST=1\n'
+printf 'WORKLOAD_SWITCH_REQUEST=1\n'
 workload_drain_serial
 # First exit transfers control to the host's KVM-to-O3 switch handler.
 # On resumption, the executable performs its own WORKBEGIN/WORKEND hooks.
@@ -395,7 +395,7 @@ else
     "$workload_binary" "${workload_arguments[@]}" > "$workload_output" 2>&1 || workload_benchmark_rc=$?
     tail -n 8 -- "$workload_output" | workload_lines benchmark_output
 fi
-printf 'M2_BENCHMARK_EXIT_CODE=%s\n' "$workload_benchmark_rc"
+printf 'WORKLOAD_BENCHMARK_EXIT_CODE=%s\n' "$workload_benchmark_rc"
 (( workload_benchmark_rc == 0 )) || workload_abort benchmark_exit "Actual executable exit code: $workload_benchmark_rc"
 workload_check benchmark_exit PASS 'Actual executable exit code: 0; parsecmgmt is not used as an exit-code proxy.'
 workload_phase=output_validation

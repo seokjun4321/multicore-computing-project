@@ -1,4 +1,4 @@
-"""Pure-Python contracts shared by the M2 host runner and pinned gem5 config."""
+"""Measurement contracts shared by the gem5 host runner and simulator configuration."""
 
 from collections import Counter
 from copy import deepcopy
@@ -16,7 +16,10 @@ EVENT_ORDER = ["EXIT", "WORKBEGIN", "WORKEND", "EXIT"]
 MATRIX_CONFIGS = {(1, 4), (4, 2), (4, 4), (4, 8), (8, 4)}
 MATRIX_BENCHMARKS = ("blackscholes", "canneal", "freqmine", "streamcluster")
 WIDTH_PARAMETERS = ("fetchWidth", "issueWidth", "commitWidth")
-MATRIX_PURPOSE = "m2_parsec_full_roi_matrix"
+REFERENCE_PURPOSE = "blackscholes_full_roi_reference"
+MATRIX_PURPOSE = "parsec_full_roi_matrix"
+ARCHIVED_REFERENCE_PURPOSE = "m2_blackscholes_full_roi_pilot"
+ARCHIVED_MATRIX_PURPOSE = "m2_parsec_full_roi_matrix"
 MATRIX_GUEST = "scripts/run_guest_benchmark.sh"
 THREADED_BOOT_STRATEGY = "threaded_kvm_checkpoint_then_single_queue_o3"
 THREADED_BOOT_GUARD = "0.015"
@@ -27,7 +30,7 @@ def matrix_profile(base, benchmark=None, cores=None, width=None):
     validate_profile(base)
     if (benchmark, cores, width) == (None, None, None):
         return base
-    require(base["purpose"] == "m2_blackscholes_full_roi_pilot" and
+    require(base["purpose"] == REFERENCE_PURPOSE and
             "l2_pipeline_model" in base["hardware"]["cache"],
             "Matrix overrides require the corrected L2 pilot profile")
     benchmark = base["workload"]["benchmark"] if benchmark is None else benchmark
@@ -108,17 +111,19 @@ SIZE_UNITS = {"B": 1, "KiB": 1024, "MiB": 1024 ** 2, "GiB": 1024 ** 3}
 TIME_UNITS = {"ps": 1, "ns": 1000, "us": 10 ** 6, "ms": 10 ** 9, "s": 10 ** 12}
 
 
-def validate_profile(profile, *, archived_guest_names=False):
+def validate_profile(profile, *, archived=False):
     purpose = profile.get("purpose")
+    reference_purpose = ARCHIVED_REFERENCE_PURPOSE if archived else REFERENCE_PURPOSE
+    matrix_purpose = ARCHIVED_MATRIX_PURPOSE if archived else MATRIX_PURPOSE
     require(profile.get("schema_version") == 1 and
-            purpose in ("m2_blackscholes_full_roi_pilot", MATRIX_PURPOSE), "Unsupported gem5 measurement profile")
+            purpose in (reference_purpose, matrix_purpose), "Unsupported gem5 measurement profile purpose")
     require(profile.get("gem5_version") == GEM5_VERSION and
             profile.get("gem5_commit") == GEM5_COMMIT, "Unexpected gem5 pin")
     h, w, e = profile["hardware"], profile["workload"], profile["execution"]
-    if purpose == MATRIX_PURPOSE:
-        guest_script = "scripts/m2_guest_parsec.sh" if archived_guest_names else MATRIX_GUEST
+    if purpose == matrix_purpose:
+        guest_script = "scripts/m2_guest_parsec.sh" if archived else MATRIX_GUEST
     else:
-        guest_script = ("scripts/m2_guest_blackscholes.sh" if archived_guest_names
+        guest_script = ("scripts/m2_guest_blackscholes.sh" if archived
                         else "scripts/run_guest_blackscholes.sh")
     require(e["guest_script"] == guest_script, "Unexpected guest script path for this workload")
     require(w["benchmark"] in MATRIX_BENCHMARKS and w["input"] == "simsmall" and
@@ -130,7 +135,7 @@ def validate_profile(profile, *, archived_guest_names=False):
     width = p["fetchWidth"]
     require(p["numThreads"] == 1 and all(p[key] == width for key in WIDTH_PARAMETERS),
             "Expected equal fetch/issue/commit widths and no SMT")
-    if purpose == MATRIX_PURPOSE:
+    if purpose == matrix_purpose:
         require((h["cores"], width) in MATRIX_CONFIGS and
                 "l2_pipeline_model" in h["cache"], "Unsupported corrected-L2 matrix configuration")
         if h["cores"] > 1:

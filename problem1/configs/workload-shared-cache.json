@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "purpose": "m2_blackscholes_full_roi_pilot",
-  "status": "Candidate baseline for the first O3 pilot; full sweep and power/thermal assumptions are not approved by this file.",
+  "purpose": "blackscholes_full_roi_reference",
+  "status": "Reference configuration for the published matrix with 10-cycle shared cache hit response and a one-cycle initiation interval.",
   "gem5_version": "24.1.0.3",
   "gem5_commit": "b9da2bfe1e21f6efa2730edd4e80e58c5d965458",
   "run_id": "blackscholes_c1_w4_l2pipe10",

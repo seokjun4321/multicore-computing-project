@@ -225,7 +225,7 @@ def main():
             entry["action"] = "FINISH"
         with (output / "gem5-events.jsonl").open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(entry) + "\n")
-        print("M2_EVENT={} tick={} action={}".format(event, entry["tick"], entry["action"]), flush=True)
+        print("GEM5_EVENT={} tick={} action={}".format(event, entry["tick"], entry["action"]), flush=True)
         if args.phase == "boot":
             require(index == 0, "The threaded bootstrap must exit before benchmark work")
             started = time.monotonic()
@@ -233,7 +233,7 @@ def main():
             record["checkpoint_tick"] = int(m5.curTick())
             record["checkpoint_serialization_host_seconds"] = time.monotonic() - started
             require(record["checkpoint_tick"] >= entry["switch_complete_tick"], "Checkpoint predates switch completion")
-            print("M2_BOOT_CHECKPOINT_TICK={}".format(record["checkpoint_tick"]), flush=True)
+            print("GEM5_BOOT_CHECKPOINT_TICK={}".format(record["checkpoint_tick"]), flush=True)
             return True
         return index == 3
 
@@ -251,7 +251,7 @@ def main():
             require(int(m5.curTick()) == boot_record["checkpoint_tick"], "Restored checkpoint tick differs from boot record")
             with (output / "gem5-events.jsonl").open("x", encoding="utf-8") as handle:
                 handle.write(json.dumps(record["events"][0]) + "\n")
-        print("M2_CONFIG_CHECK=PASS; PHASE={}; SIM_QUANTUM={}".format(args.phase, actual["sim_quantum_ticks"]), flush=True)
+        print("GEM5_CONFIG_CHECK=PASS; PHASE={}; SIM_QUANTUM={}".format(args.phase, actual["sim_quantum_ticks"]), flush=True)
         simulator.run()
         if args.phase == "boot":
             record["status"] = "CHECKPOINT_WRITTEN"

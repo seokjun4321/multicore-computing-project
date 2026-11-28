@@ -109,10 +109,12 @@ def runtime_inputs(stage, profile):
                  scripts / "audit_gem5_evidence.py", ROOT / "patches/mcpat-gcc-compat.patch"]
         paths.extend(scripts / name for name in ("mcpat_core_model.py", "mcpat_output_parser.py",
                                                  "mcpat_uncore_model.py", "gem5_measurement_contract.py",
-                                                 "evidence_files.py"))
+                                                 "evidence_files.py", "gem5_stats_reset.py", "run_boot_inventory.py",
+                                                 "run_gem5_workload.py", "build_shared_cache_model.py"))
     else:
         paths = [ROOT / "external/hotspot/hotspot", HOTSPOT_CONFIG, scripts / "run_hotspot.py"]
-        paths.extend(scripts / name for name in ("mcpat_output_parser.py", "evidence_files.py"))
+        paths.extend(scripts / name for name in ("mcpat_output_parser.py", "evidence_files.py",
+                                                 "audit_gem5_evidence.py", "gem5_measurement_contract.py"))
     return {str(path.relative_to(ROOT)): file_hash(path) if path.is_file() else None
             for path in sorted(set(paths))}
 
@@ -200,8 +202,14 @@ def stage_record(stage, directory, case, previous, profile, inputs):
         require(manifest["input_xml_sha256"] == artifacts["input.xml"], "McPAT XML checksum mismatch")
         require(manifest["mcpat"]["binary_sha256"] == inputs["external/mcpat/mcpat"],
                 "McPAT binary differs from the selected build")
-        require({value for path, value in hashes.items() if Path(path).name in (MCPAT_MODEL.name, "m3-mcpat-l2-pipeline.json")}
-                == {inputs[str(MCPAT_MODEL.relative_to(ROOT))]}, "McPAT modeling policy differs")
+        recorded_policies = [Path(path).name for path in hashes
+                             if Path(path).name in (MCPAT_MODEL.name, "m3-mcpat-l2-pipeline.json")]
+        require(len(recorded_policies) == 1, "Expected one recorded McPAT modeling policy")
+        model_name = recorded_policies[0]
+        expected_digest = (inputs[str(MCPAT_MODEL.relative_to(ROOT))] if model_name == MCPAT_MODEL.name
+                           else "47f2b35486eaee3185cd097977e512d73c79ceeec4368a91775b95bd07660c7b")
+        require({value for path, value in hashes.items() if Path(path).name == model_name} == {expected_digest},
+                "McPAT modeling policy differs")
         power = summary["power_result"]
         require(power["timing_warning_free"] and not power["timing_constraint_warnings"],
                 "McPAT reported a timing constraint warning")
@@ -387,6 +395,7 @@ def main():
                         help="Host time limit per gem5 case, including boot and full ROI (default: %(default)s).")
     parser.add_argument("--results-dir", type=Path, default=ROOT / "results/experiment-matrix")
     parser.add_argument("--gem5-evidence", action="append", default=[], metavar="CASE=PATH")
+    parser.add_argument("--m2-evidence", dest="gem5_evidence", action="append", help=argparse.SUPPRESS)
     parser.add_argument("--mcpat-evidence", action="append", default=[], metavar="CASE=PATH")
     parser.add_argument("--hotspot-evidence", action="append", default=[], metavar="CASE=PATH")
     args = parser.parse_args()
@@ -400,7 +409,7 @@ def main():
         if not args.run:
             for key in selected:
                 case = cases[key]
-                print(f"{key}  ({case['cores']} cores, width {case['fetch_width']})", "/".join(case["sweeps"]))
+                print(f"{key}  (cores={case['cores']}, width={case['fetch_width']})", "/".join(case["sweeps"]))
             print(f"PLAN ONLY: {len(selected)} of {len(cases)} cases, through {args.stop_after}.")
             return 0
 
@@ -438,7 +447,7 @@ def main():
                 save_rollup(root, matrix, cases, results, failures)
                 if failure and not args.continue_on_error:
                     break
-        print(f"P1_SUMMARY={root / 'summary.json'}")
+        print(f"EXPERIMENT_SUMMARY={root / 'summary.json'}")
         return int(failed_this_run)
     except (OSError, ValueError, KeyError) as error:
         print(str(error), file=sys.stderr)

@@ -203,7 +203,8 @@ def write_json(path, data):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--power-run-dir", required=True, type=Path)
+    parser.add_argument("--power-run-dir", "--m3-run-dir", dest="power_run_dir", required=True, type=Path,
+                        help="Directory containing a completed McPAT run")
     parser.add_argument("--outdir", type=Path, help="New directory; existing paths are refused")
     parser.add_argument("--hotspot", type=Path, default=ROOT / "external/hotspot/hotspot")
     parser.add_argument("--timeout-seconds", type=int, default=60)

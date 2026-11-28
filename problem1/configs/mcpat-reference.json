@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "purpose": "First single-core blackscholes McPAT integration with declared circuit proxies",
-  "scope": "corrected_m2_blackscholes_simsmall_c1w4_only",
+  "scope": "blackscholes_simsmall_single_core_width4",
   "technology": {
     "node_nm": 45,
     "device_type": 0,
@@ -16,7 +16,7 @@
   "mcpat_opt_for_clk": 1,
   "cpu": {
     "schema_version": 1,
-    "model_id": "m3-x86-o3-c1w4-native-mcpat-v1",
+    "model_id": "mcpat-x86-out-of-order-core-v1",
     "scope": "audited_single_core_x86_c1_w4_pilot_only",
     "model_kind": "declared_comparative_analytical_model",
     "source_pins": {
@@ -441,7 +441,7 @@
   },
   "uncore": {
     "version": 1,
-    "scope": "corrected_m2_blackscholes_simsmall_c1w4_only",
+    "scope": "blackscholes_simsmall_single_core_width4",
     "on_chip_voltage_v": 1.0,
     "device_type": 0,
     "cache_activity": "checked_architectural_demand_request_surrogate",

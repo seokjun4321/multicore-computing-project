@@ -6,9 +6,6 @@
   "second_run": "blackscholes_c4_w4",
   "configuration_count": 5,
   "unique_run_count": 20,
-  "current_milestone": "Modified-L2 blackscholes/c1_w4 raw ROI, McPAT and HotSpot PASS. Full-sweep results are recorded in results/experiment-matrix/summary.json.",
-  "first_pilot_profile": "configs/workload-shared-cache.json",
-  "first_pilot_profile_scope": "Validated blackscholes/c1_w4 reference, also used as the template for the other cases.",
   "normalization": {
     "core": {
       "baseline": "c1_w4",
@@ -20,10 +17,6 @@
     }
   },
   "temperature_metric": "Maximum steady-state temperature over silicon blocks, in degrees Celsius, under sustained ROI-average power.",
-  "unresolved_before_full_sweep": [
-    "Complete full-system O3 runs on all hardware/workload combinations, including multicore bootstrap and correct whole benchmark ROI.",
-    "Validate the multicore core/cache activity and NoC mappings against measured ROI output."
-  ],
   "configurations": [
     {
       "id": "c1_w4",
@@ -379,5 +372,12 @@
     }
   ],
   "updated_on": "2026-11-21",
-  "result_directory_note": "The matrix runner records unique attempts and preserves raw stage results. See results/experiment-matrix."
+  "result_directory_note": "The result_directory field is a historical case label. The runner writes each attempt under the selected results directory, using the case id and a unique attempt directory.",
+  "reference_results": {
+    "summary": "report/results/summary.json",
+    "audit": "report/results/audit.json",
+    "verified_cases": 20
+  },
+  "reference_profile": "configs/workload-shared-cache.json",
+  "reference_profile_scope": "Validated blackscholes/c1_w4 reference, also used as the template for the other cases."
 }

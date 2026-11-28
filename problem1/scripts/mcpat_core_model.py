@@ -86,7 +86,7 @@ def default_policy():
     """
     return {
         "schema_version": 1,
-        "model_id": "m3-x86-o3-c1w4-native-mcpat-v1",
+        "model_id": "mcpat-x86-out-of-order-core-v1",
         "scope": "audited_single_core_x86_c1_w4_pilot_only",
         "model_kind": "declared_comparative_analytical_model",
         "source_pins": {"gem5": GEM5_PIN, "mcpat": MCPAT_PIN},

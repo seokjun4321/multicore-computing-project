@@ -43,7 +43,7 @@ def default_policy(l2_pipeline=False):
         "schema_version": 1,
         "purpose": ("McPAT integration for the pipelined L2 with declared circuit proxies"
                     if l2_pipeline else "First single-core blackscholes McPAT integration with declared circuit proxies"),
-        "scope": "pipelined_l2_simsmall" if l2_pipeline else "corrected_m2_blackscholes_simsmall_c1w4_only",
+        "scope": "pipelined_l2_simsmall" if l2_pipeline else "blackscholes_simsmall_single_core_width4",
         "technology": {"node_nm": 45, "device_type": 0, "voltage_v": 1.0,
                        "leakage_temperature_k": 350, "interconnect_projection_type": 1,
                        "longer_channel_device": 0, "power_gating": 0},
@@ -66,9 +66,18 @@ def write_json(path, value):
 
 
 def validate_policy(policy):
-    # Deliberately bounded first implementation: changes need a versioned model review.
-    require(policy in (default_policy(), default_policy(l2_pipeline=True)),
-            "Model differs from the reviewed pilot contract; do not silently change physical assumptions")
+    """Accept only the reviewed physical policy, including its original recorded spelling."""
+    for pipelined in (False, True):
+        current = default_policy(pipelined)
+        if policy == current:
+            return current
+        archived = default_policy(pipelined)
+        archived["cpu"]["model_id"] = "m3-x86-o3-c1w4-native-mcpat-v1"
+        if not pipelined:
+            archived["scope"] = archived["uncore"]["scope"] = "corrected_m2_blackscholes_simsmall_c1w4_only"
+        if policy == archived:
+            return current
+    raise ValueError("Unsupported McPAT policy: expected an exact reviewed model")
 
 
 def make_timebase(report, policy):
@@ -218,8 +227,7 @@ def main(argv=None):
     parser.add_argument("--run", action="store_true", help="Audit, generate XML, and execute McPAT; never runs gem5")
     args = parser.parse_args(argv)
     policy_path = args.model.expanduser().resolve()
-    policy = strict_json(policy_path)
-    validate_policy(policy)
+    policy = validate_policy(strict_json(policy_path))
     require(args.timeout_seconds > 0, "Timeout must be positive")
     print("POWER MODEL PARAMETER STAGE: 45 nm HP, 1.0 V, 350 K, no power gating/long-channel; declared proxies.")
     print("McPAT estimates based on audited full-system O3 activity.")
@@ -266,7 +274,7 @@ def main(argv=None):
                    ROOT / "scripts/audit_gem5_evidence.py", ROOT / "scripts/gem5_measurement_contract.py",
                    ROOT / "scripts/build_shared_cache_model.py",
                    ROOT / "scripts/gem5_stats_reset.py", ROOT / "scripts/run_boot_inventory.py",
-                   ROOT / "scripts/run_gem5_workload.py", MCPAT_PATCH]
+                   ROOT / "scripts/run_gem5_workload.py", MCPAT_PATCH, ROOT / "scripts/evidence_files.py"]
     hashes = {str(path): sha256(path) for path in input_paths}
     for i, path in enumerate(input_paths):
         shutil.copyfile(path, output / "inputs" / ("{:02d}-".format(i) + path.name))

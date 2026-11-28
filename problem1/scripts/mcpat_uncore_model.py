@@ -60,7 +60,7 @@ def default_policy(l2_pipeline=False) -> dict:
     """Return all physical choices needed by this limited uncore model."""
     return {
         "version": 1,
-        "scope": "pipelined_l2_simsmall" if l2_pipeline else "corrected_m2_blackscholes_simsmall_c1w4_only",
+        "scope": "pipelined_l2_simsmall" if l2_pipeline else "blackscholes_simsmall_single_core_width4",
         "on_chip_voltage_v": 1.0,
         "device_type": 0,
         "cache_activity": "checked_architectural_demand_request_surrogate",

@@ -132,7 +132,7 @@ def verify_raw_outputs(stages, case, hash_file):
     require(source.resolve() == gem5 and experiment["benchmark"] == case["benchmark"]
             and experiment["roi_stats_sha256"] == roi["roi_measurement"]["roi_stats_sha256"],
             "McPAT evidence does not identify the audited gem5 run")
-    mcpat.validate_policy(policy)
+    policy = mcpat.validate_policy(policy)
     blocks = mcpat.read_stat_blocks(gem5 / "roi_stats.txt")
     require(len(blocks) == 1, "Expected precisely one McPAT input statistics block")
     stats, raw = blocks[0]
@@ -252,11 +252,11 @@ def main():
                 json.dump(result, output, indent=2, ensure_ascii=False, allow_nan=False)
                 output.write("\n")
     except DATA_ERRORS as error:
-        print("P1_MATRIX_VERIFICATION=FAIL", file=sys.stderr)
+        print("EXPERIMENT_VERIFICATION=FAIL", file=sys.stderr)
         print(error, file=sys.stderr)
         return 1
-    print(f"P1_MATRIX_VERIFICATION={result['status']}")
-    print(f"P1_VERIFIED_CASES={result['verified_cases']}/{result['total_cases']}")
+    print(f"EXPERIMENT_VERIFICATION={result['status']}")
+    print(f"VERIFIED_CASES={result['verified_cases']}/{result['total_cases']}")
     for error in result["errors"]:
         print(error, file=sys.stderr)
     return {"PASS": 0, "FAIL": 1, "INCOMPLETE": 2}[result["status"]]

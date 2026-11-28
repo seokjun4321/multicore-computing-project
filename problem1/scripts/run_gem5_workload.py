@@ -15,7 +15,7 @@ import tempfile
 import time
 
 from gem5_measurement_contract import (
-    GEM5_COMMIT, MATRIX_PURPOSE, ROOT, THREADED_BOOT_STRATEGY, add_matrix_arguments, inspect_configuration,
+    ARCHIVED_MATRIX_PURPOSE, GEM5_COMMIT, MATRIX_PURPOSE, ROOT, THREADED_BOOT_STRATEGY, add_matrix_arguments, inspect_configuration,
     matrix_profile, project_path, read_json, render_guest_script, require, resources,
     select_roi_stats, sha256, validate_events, write_json,
 )
@@ -34,31 +34,36 @@ REQUIRED_GUEST_CHECKS = {
 }
 
 
-def inspect_guest(path):
+def inspect_guest(path, *, archived=False):
     lines = path.read_text(encoding="utf-8", errors="replace").replace("\r", "").splitlines()
-    markers = Counter(line for line in lines if line.startswith("M2_") and "\t" not in line)
+    expected, other = ("M2_", "WORKLOAD_") if archived else ("WORKLOAD_", "M2_")
+    require(not any(line.startswith(other) for line in lines),
+            f"Guest console uses a marker outside its recorded format: {path}")
+    if archived:
+        lines = ["WORKLOAD_" + line[len(expected):] if line.startswith(expected) else line for line in lines]
+    markers = Counter(line for line in lines if line.startswith("WORKLOAD_") and "\t" not in line)
     checks, info = [], {}
     for line in lines:
         fields = line.split("\t", 3)
-        if len(fields) == 4 and fields[0] == "M2_CHECK":
+        if len(fields) == 4 and fields[0] == "WORKLOAD_CHECK":
             checks.append({"name": fields[1], "status": fields[2], "detail": fields[3]})
-        elif len(fields) >= 3 and fields[0] == "M2_INFO":
+        elif len(fields) >= 3 and fields[0] == "WORKLOAD_INFO":
             info.setdefault(fields[1], []).append("\t".join(fields[2:]))
     return {"path": str(path), "markers": dict(markers), "checks": checks, "info": info}
 
 
 def guest_errors(guest, profile=None):
     if guest is None:
-        return ["Expected exactly one console containing M2_GUEST_BEGIN"]
+        return ["Expected exactly one console containing WORKLOAD_GUEST_BEGIN"]
     errors, markers = [], guest["markers"]
-    for name in ("M2_GUEST_BEGIN", "M2_SWITCH_REQUEST=1", "M2_BENCHMARK_EXIT_CODE=0",
-                 "M2_GUEST_ERROR_COUNT=0", "M2_GUEST_STATUS=PASS", "M2_GUEST_END"):
+    for name in ("WORKLOAD_GUEST_BEGIN", "WORKLOAD_SWITCH_REQUEST=1", "WORKLOAD_BENCHMARK_EXIT_CODE=0",
+                 "WORKLOAD_GUEST_ERROR_COUNT=0", "WORKLOAD_GUEST_STATUS=PASS", "WORKLOAD_GUEST_END"):
         if markers.get(name) != 1:
             errors.append("Missing or duplicate guest marker: " + name)
     for name in markers:
-        if name.startswith("M2_GUEST_STATUS=") and name != "M2_GUEST_STATUS=PASS":
+        if name.startswith("WORKLOAD_GUEST_STATUS=") and name != "WORKLOAD_GUEST_STATUS=PASS":
             errors.append("Guest reported failure: " + name)
-        if name.startswith("M2_BENCHMARK_EXIT_CODE=") and name != "M2_BENCHMARK_EXIT_CODE=0":
+        if name.startswith("WORKLOAD_BENCHMARK_EXIT_CODE=") and name != "WORKLOAD_BENCHMARK_EXIT_CODE=0":
             errors.append("Benchmark did not return zero: " + name)
     counts = Counter(item["name"] for item in guest["checks"])
     if any(count != 1 for count in counts.values()):
@@ -68,7 +73,7 @@ def guest_errors(guest, profile=None):
     for item in guest["checks"]:
         if item["status"] != "PASS":
             errors.append("Guest check failed: " + item["name"] + ": " + item["detail"])
-    matrix = profile is not None and profile["purpose"] == MATRIX_PURPOSE
+    matrix = profile is not None and profile["purpose"] in (MATRIX_PURPOSE, ARCHIVED_MATRIX_PURPOSE)
     benchmark = profile["workload"]["benchmark"] if matrix else "blackscholes"
     workers = str(profile["workload"]["workers"]) if matrix else "1"
     arguments = {
@@ -128,7 +133,7 @@ def run_gem5(command, output, deadline):
             while process.poll() is None:
                 display_updates(logfile_path, positions)
                 for console in output.glob("*.device"):
-                    display_updates(console, positions, ("M2_", "[PARSEC]", "PARSEC Benchmark Suite"))
+                    display_updates(console, positions, ("WORKLOAD_", "[PARSEC]", "PARSEC Benchmark Suite"))
                 now = time.monotonic()
                 peak_rss = max(peak_rss, current_rss_bytes(process.pid))
                 if now > deadline:
@@ -149,7 +154,7 @@ def run_gem5(command, output, deadline):
         returncode = process.wait()
     display_updates(logfile_path, positions)
     for console in output.glob("*.device"):
-        display_updates(console, positions, ("M2_", "[PARSEC]", "PARSEC Benchmark Suite"))
+        display_updates(console, positions, ("WORKLOAD_", "[PARSEC]", "PARSEC Benchmark Suite"))
     return returncode, stop_reason, time.monotonic() - started, peak_rss
 
 
@@ -271,11 +276,14 @@ def analyze(output, profile, returncode, stop_reason, host_elapsed, peak_rss, in
         write_json(output / reset_name, network_reset)
     except (OSError, ValueError, TypeError, KeyError) as error:
         errors.append("Network reset evidence: " + str(error))
-    consoles = [inspect_guest(path) for path in sorted(output.rglob("*.device"))]
-    candidates = [item for item in consoles if item["markers"].get("M2_GUEST_BEGIN", 0)]
+    archived = not (output / "gem5-request.json").is_file()
+    consoles = [inspect_guest(path, archived=archived) for path in sorted(output.rglob("*.device"))]
+    candidates = [item for item in consoles if item["markers"].get("WORKLOAD_GUEST_BEGIN", 0)]
     if len(candidates) == 1:
         guest = candidates[0]
     errors.extend(guest_errors(guest, profile))
+    if archived and guest:
+        guest["markers"] = {key.replace("WORKLOAD_", "M2_", 1): value for key, value in guest["markers"].items()}
     for path_string, initial_hash in inputs.items():
         path = Path(path_string)
         try:
@@ -350,6 +358,7 @@ def main():
             ROOT / "external/gem5/src/mem/ruby/protocol/MESI_Two_Level-L2cache.sm",
             project_path(profile["execution"]["l2_build_manifest"]),
         ])
+    paths.append(ROOT / "scripts/evidence_files.py")
     for path in paths:
         require(path.is_file(), "Required input missing: " + str(path))
     shell_check = subprocess.run(["bash", "-n", str(guest_path)], check=False)
