@@ -2,7 +2,7 @@
 
 성균관대학교 멀티코어컴퓨팅 Project 1의 실험 코드와 결과입니다. gem5에서 네 개의 프로그램을 실행하고, 같은 측정 구간의 하드웨어 활동을 McPAT과 HotSpot에 전달해 실행 시간, 칩 평균 전력, 최고 정상상태 온도를 구합니다.
 
-[보고서 초안](problem1/report/보고서-초안.md) · [20개 구성의 결과표](problem1/report/results/summary.csv) · [성능·전력·온도 도표](problem1/report/figures/performance-power-temperature.pdf) · [구성요소별 전력 도표](problem1/report/figures/component-power.pdf) · [구현 안내서](docs/implementation-guide.md)
+[보고서 초안](problem1/report/보고서-초안.md) · [20개 구성의 결과표](problem1/report/results/summary.csv) · [성능·전력·온도 도표](problem1/report/figures/performance-power-temperature.pdf) · [구성요소별 전력 도표](problem1/report/figures/component-power.pdf) · [글루코드의 원리와 파일 위치](#글루코드의-원리와-파일-위치) · [구현 안내서](docs/implementation-guide.md)
 
 ## 실험 구성
 
@@ -153,16 +153,19 @@ python3 problem1/scripts/plot_results.py \
   --outdir problem1/results/reference-figures
 ```
 
-## 구현 구조
+## 글루코드의 원리와 파일 위치
 
-| 단계 | 입력과 처리 | 주요 코드 |
+글루코드는 gem5, McPAT, HotSpot을 차례로 실행하고 한 도구의 출력을 다음 도구가 읽을 수 있는 입력으로 변환하는 코드입니다. 3절의 첫 실험 명령이 호출하는 진입점은 [problem1/scripts/run_experiments.py](problem1/scripts/run_experiments.py)입니다. 이 파일의 `build_command` 함수는 선택한 실험의 gem5 결과 폴더를 McPAT 변환기에 `--evidence-dir`로 전달하고, 이어서 McPAT 결과 폴더를 HotSpot 변환기에 `--power-run-dir`로 전달합니다.
+
+| 단계 | 입력을 어떻게 처리하고 무엇을 전달하는가 | 구현 파일 |
 | --- | --- | --- |
-| 성능 측정 | gem5로 Linux를 부팅하고 비순차 실행 코어로 전환합니다. 벤치마크의 시작 신호에서 통계를 초기화하고 종료 신호에서 실행 시간, 코어별 명령·사이클, 캐시·온칩 네트워크 활동을 저장합니다. | [시스템 구성](problem1/configs/configure_workload_simulation.py) · [실행 및 통계 수집](problem1/scripts/run_gem5_workload.py) |
-| 전력 계산 | 같은 구간의 활동 계수와 하드웨어 구성을 McPAT 입력으로 변환합니다. 실행 중 동적 전력과 누설 전력을 합산해 칩 평균 전력을 구합니다. | [전력 계산](problem1/scripts/run_mcpat.py) · [코어 통계 변환](problem1/scripts/mcpat_core_model.py) · [캐시·네트워크 통계 변환](problem1/scripts/mcpat_uncore_model.py) |
-| 온도 계산 | McPAT의 블록별 면적과 전력으로 HotSpot 배치도와 전력 입력을 만듭니다. 동일한 냉각 조건에서 계산한 실리콘 블록 중 가장 높은 정상상태 온도를 기록합니다. | [온도 계산](problem1/scripts/run_hotspot.py) · [냉각 조건](problem1/configs/thermal-model.config) |
-| 실험 관리 | 조합마다 세 단계를 연결하고 결과를 표로 모읍니다. 별도 검증 스크립트가 원시 파일과 요약값을 대조합니다. | [실험 실행](problem1/scripts/run_experiments.py) · [결과 검증](problem1/scripts/verify_experiments.py) · [테스트](problem1/tests/) |
+| 벤치마크 → gem5 측정 통계 | 게스트에서 PARSEC 프로그램을 실행합니다. gem5는 비순차 실행 코어에서 측정 시작 신호(`WORKBEGIN`)를 받으면 통계를 초기화하고, 종료 신호(`WORKEND`)에서 저장합니다. 실행 스크립트는 전체 `stats.txt`에서 이 구간만 골라 `roi_stats.txt`에 쓰고 실행 시간과 코어별 명령·사이클을 `gem5-summary.json`에 기록합니다. | [게스트 실행](problem1/scripts/run_guest_benchmark.sh) · [gem5 구성과 측정 신호 처리](problem1/configs/configure_workload_simulation.py) · [통계 수집](problem1/scripts/run_gem5_workload.py) |
+| gem5 통계 → McPAT 전력 | 하드웨어 구성(`config.json`)과 같은 구간의 코어·캐시·온칩 네트워크 활동(`roi_stats.txt`)을 McPAT 입력인 `input.xml`로 바꿉니다. 항목별 변환 근거는 `mapping.json`에 남깁니다. McPAT 출력(`mcpat.txt`)에서 실행 중 동적 전력과 누설 전력을 합산해 칩 평균 전력을 `power-summary.json`에 기록합니다. | [McPAT 변환 및 실행](problem1/scripts/run_mcpat.py) · [코어 항목 변환](problem1/scripts/mcpat_core_model.py) · [캐시·네트워크 항목 변환](problem1/scripts/mcpat_uncore_model.py) · [전력 출력 해석](problem1/scripts/mcpat_output_parser.py) |
+| McPAT 전력 → HotSpot 온도 | `mcpat.txt`의 블록별 면적으로 칩 배치도(`chip.flp`)를 만들고, 같은 블록 순서로 구간 평균 전력(`power.ptrace`)을 씁니다. 블록 전력의 합이 칩 평균 전력과 일치하는지 확인한 뒤 공통 냉각 조건으로 HotSpot을 실행합니다. `steady.txt`에서 실리콘 블록의 최고 정상상태 온도를 찾아 섭씨로 바꾸고 `thermal-summary.json`에 기록합니다. | [HotSpot 입력 생성 및 결과 해석](problem1/scripts/run_hotspot.py) · [냉각 조건](problem1/configs/thermal-model.config) |
 
-제출용 연결 코드와 검증된 결과를 묶는 명령은 다음과 같습니다.
+첫 실험에서 이 과정을 추적하려면 3절의 `attempt-*/manifest.json`을 엽니다. 각 단계의 `directory`가 위 표의 파일이 저장된 폴더입니다. [결과 검증 코드](problem1/scripts/verify_experiments.py)는 원시 출력과 요약값을 대조합니다. [검증 테스트](problem1/tests/)와 [제출용 코드 파일 목록](problem1/scripts/package_submission.py)도 저장소에 포함되어 있습니다.
+
+제출용 글루코드와 검증된 결과는 다음 명령으로 묶습니다.
 
 ```bash
 mkdir -p problem1/results
