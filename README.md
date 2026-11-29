@@ -59,7 +59,7 @@ PY
 
 ## 2. 도구와 입력 파일 설치
 
-새로 복제한 환경에서 다음 명령을 한 번 실행합니다. 내려받는 대상은 gem5 24.1.0.3, McPAT 1.3, HotSpot 7.0의 고정 소스와 PARSEC가 설치된 x86 Linux 디스크 이미지 및 커널입니다. 실제 파일은 `problem1/external/`에 저장됩니다. [도구 버전](problem1/sources.lock.json) · [입력 파일과 체크섬](problem1/resources.lock.json)
+gem5 실행 파일과 게스트 디스크가 없는 새 복사본에서 시작합니다. 아래 명령은 gem5 24.1.0.3, McPAT 1.3, HotSpot 7.0의 고정 소스와 게스트 Linux 커널을 받습니다. PARSEC가 설치된 디스크 이미지는 공식 서버에서 압축 파일 약 8.08 GB를 받아 24 GiB로 풉니다. 실제 파일은 `problem1/external/`에 저장됩니다. [도구 버전](problem1/sources.lock.json) · [입력 파일과 체크섬](problem1/resources.lock.json)
 
 ```bash
 python3 problem1/scripts/fetch_sources.py
@@ -81,6 +81,10 @@ make -C problem1/external/hotspot -j1 SUPERLU=0
 bash problem1/patches/hotspot-warning-fix/apply-hotspot-warning-fix.sh problem1/external/hotspot
 ```
 
+gem5 컴파일 도중 WSL이나 컴퓨터가 재시작되면 같은 저장소 폴더로 돌아와 중단된 빌드 명령을 다시 실행합니다. 다운로드가 끝난 커널과 디스크는 그대로 사용합니다. SCons는 종료 시점에 저장된 빌드 기록에 따라 일부 소스를 다시 컴파일할 수 있습니다.
+
+Ubuntu 24.04.4의 빈 복사본에서 확인한 소요 시간은 커널·디스크 다운로드 및 검증 31분 30초, WSL 재시작 후 성공한 첫 gem5 빌드 약 71분, 공유 캐시 패치 재빌드 4분 37초였습니다. 첫 빌드 시간은 중단된 이전 시도에서 쓴 시간을 제외한 값입니다. [새 설치 검증 기록](problem1/validation/first-run-from-source.json)
+
 설치가 끝나면 다음 명령으로 실험용 gem5 빌드를 확인합니다. 다음 실험부터는 3절에서 시작합니다. 패치를 적용한 소스에서 `fetch_sources.py`를 다시 실행하면 기존 변경을 감지해 중단합니다.
 
 ```bash
@@ -100,7 +104,7 @@ python3 problem1/scripts/run_experiments.py --run --case blackscholes_1core_widt
 
 실행 중 진행 상태를 확인하려면 다른 Ubuntu 터미널에서 `tail -f` 뒤에 실행기가 출력한 `gem5.log` 경로를 붙입니다. `GEM5_RUNNING`은 호스트에서 시뮬레이터가 계속 실행 중이라는 표시입니다.
 
-실행이 끝나면 터미널의 `EXPERIMENT_SUMMARY`가 결과표 경로를 표시합니다. 다음 명령으로 완료 상태와 세 측정값을 확인합니다. 결과표와 저장 폴더는 기존 데이터와 대조할 수 있도록 이 조합의 식별자 `blackscholes_c1_w4`를 사용합니다. `c1`은 1코어, `w4`는 폭 4를 뜻합니다. 새 결과 폴더에서 시작했다면 완료 조합은 `1/20`이며 다른 19개는 대기 상태입니다. 비교용 기준값은 **시뮬레이션 측정 구간 0.0298602초, 칩 평균 전력 43.27 W, 최고 정상상태 온도 56.24 °C**입니다. 새 복사본으로 점검한 실행에서는 0.0298529초, 43.2703 W, 56.24 °C가 나왔습니다. 첫 실행의 성공 여부는 아래 명령이 확인하는 `complete` 상태와 4절의 원자료 검증 결과로 판단합니다. [기준 결과표](problem1/report/results/summary.csv)
+실행이 끝나면 터미널의 `EXPERIMENT_SUMMARY`가 결과표 경로를 표시합니다. 다음 명령으로 완료 상태와 세 측정값을 확인합니다. 결과표와 저장 폴더는 기존 데이터와 대조할 수 있도록 이 조합의 식별자 `blackscholes_c1_w4`를 사용합니다. `c1`은 1코어, `w4`는 폭 4를 뜻합니다. 새 결과 폴더에서 시작했다면 완료 조합은 `1/20`이며 다른 19개는 대기 상태입니다. 비교용 기준값은 **시뮬레이션 측정 구간 0.0298602초, 칩 평균 전력 43.27 W, 최고 정상상태 온도 56.24 °C**입니다. 빈 복사본에서 직접 빌드한 도구와 새 디스크로 실행한 결과는 0.0298569초, 43.2662 W, 56.24 °C였습니다. 이 단일 명령으로 성능·전력·온도 세 단계가 한 번에 완료됐으며, 실제 소요 시간은 14분 49초였습니다. 첫 실행의 성공 여부는 아래 명령이 확인하는 `complete` 상태와 4절의 원자료 검증 결과로 판단합니다. [기준 결과표](problem1/report/results/summary.csv)
 
 ```bash
 python3 - <<'PY'

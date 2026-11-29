@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-11-28T16:55:05.192928+00:00",
+  "completed_utc": "2026-11-29T07:33:30.985319+00:00",
+  "tested_project_commit": "2a4f8f9ba290577bc6c5859d0f58d23ad0fd50c4",
+  "host": {
+    "system": "Ubuntu 24.04.4 LTS on WSL 2",
+    "architecture": "x86_64",
+    "python": "3.12.3",
+    "build_jobs": 2,
+    "kvm_api_version": 12,
+    "created_test_vm": true
+  },
+  "initial_state": {
+    "fresh_github_clone": true,
+    "absent_paths_relative_to_problem1": [
+      "external",
+      "results",
+      "external/gem5/build/X86/gem5.opt",
+      "external/resources/parsec.img",
+      "external/resources/parsec.img.gz",
+      "external/resources/vmlinux-4.19.83"
+    ],
+    "compiler_cache_used": false
+  },
+  "input_downloads": {
+    "disk": {
+      "filename": "parsec.img",
+      "url": "https://dist.gem5.org/dist/v22-1/images/x86/ubuntu-18-04/parsec.img.gz",
+      "download_size_bytes": 8084838113,
+      "size_bytes": 25769803776,
+      "sha256": "581f15b067019245377fa0a03ead430b9ce6cbc9674148aa9fbd5c091e3489b5"
+    },
+    "kernel": {
+      "filename": "vmlinux-4.19.83",
+      "url": "https://dist.gem5.org/dist/v22-1/kernels/x86/static/vmlinux-4.19.83",
+      "download_size_bytes": 24487616,
+      "size_bytes": 24487616,
+      "sha256": "f1a296c98297e5b04b621ca0ad0eeddd2a916153613ffd5e5fd629deff5dcfc2"
+    }
+  },
+  "download_and_verification_seconds": 1890.338,
+  "gem5": {
+    "version": "24.1.0.3",
+    "source_commit": "b9da2bfe1e21f6efa2730edd4e80e58c5d965458",
+    "first_build": {
+      "status": "BUILT",
+      "binary_sha256": "e47724b7c2a9d10067a258f84a6928be06ac89739a6e1ba3e491998d554d95fe",
+      "build_log_sha256": "b92876d5e10a36058700bc546822374af3c3f8b7f39c1c54418fe68586084501",
+      "interrupted_by_wsl_restart": true,
+      "successful_invocation_seconds": 4233.586
+    },
+    "shared_cache_build": {
+      "status": "COMPLETE",
+      "binary_sha256": "40971a18d9d144a640565397d3a3ebff50f8111b4e19b37eb7b6ea8d4df2ae65",
+      "build_log_sha256": "29274dcb095a775e2675ee4f330c83587fefed82aaa0b3354d957cf1034b1a20",
+      "command_seconds": 277.05
+    }
+  },
+  "first_experiment": {
+    "arguments": [
+      "python3",
+      "problem1/scripts/run_experiments.py",
+      "--run",
+      "--case",
+      "blackscholes_1core_width4",
+      "--results-dir",
+      "problem1/results/reproduced"
+    ],
+    "elapsed_seconds": 888.988,
+    "attempts": 1,
+    "imported_stages": [],
+    "stages": {
+      "gem5": {
+        "status": "PASS",
+        "executable": "problem1/external/gem5/build/X86/gem5.opt",
+        "executable_sha256": "40971a18d9d144a640565397d3a3ebff50f8111b4e19b37eb7b6ea8d4df2ae65"
+      },
+      "mcpat": {
+        "status": "PASS",
+        "executable": "problem1/external/mcpat/mcpat",
+        "executable_sha256": "4f62145efae9199896b9ea75b698d3ae8b77ef5ee33eccaa67733dba52e31307"
+      },
+      "hotspot": {
+        "status": "PASS",
+        "executable": "problem1/external/hotspot/hotspot",
+        "executable_sha256": "69fef1d08ade807c7818759193ec9bfdb3396ba22716e9ffa5b8e810f6fa65e8"
+      }
+    },
+    "measurements": {
+      "id": "blackscholes_c1_w4",
+      "roi_seconds": 0.029856892887,
+      "architectural_ipc": 1.5196606067741416,
+      "average_power_w": 43.2662,
+      "steady_state_temperature_c": 56.24
+    }
+  },
+  "independent_verification": {
+    "case_status": "PASS",
+    "complete_cases": 1,
+    "pending_cases": 19,
+    "matrix_status": "INCOMPLETE",
+    "errors": [],
+    "summary_sha256": "d2a8f5a8347ef201464158af60f91dcf995f37a7a5e4acde99bbef757e2aa6b4",
+    "summary_csv_sha256": "4a4ac688a8681cf70250fae104c0d4b73e0298948ae14a316d1cf94c476d805a",
+    "audit_sha256": "5655ec9292b2a20be39887926d736cfc40b5ff2358550a3bbd204cdec4f3142c"
+  }
+}
