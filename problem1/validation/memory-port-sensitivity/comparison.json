@@ -1,0 +1,78 @@
+{
+  "case": "blackscholes_c1_w4",
+  "status": "PASS",
+  "baseline_ports": 4,
+  "variant_ports": 2,
+  "baseline": {
+    "chip_area_mm2": 156.301,
+    "chip_runtime_dynamic_w": 22.9505,
+    "chip_static_leakage_w": 20.3156,
+    "chip_average_power_w": 43.2661,
+    "l1i_area_mm2": 3.55385,
+    "l1i_runtime_dynamic_w": 0.548143,
+    "l1d_area_mm2": 46.9943,
+    "l1d_runtime_dynamic_w": 10.9829,
+    "peak_silicon_block": "core0_logic",
+    "peak_steady_temperature_c": 56.24
+  },
+  "variant": {
+    "chip_area_mm2": 117.29,
+    "chip_runtime_dynamic_w": 15.1762,
+    "chip_static_leakage_w": 17.29367,
+    "chip_average_power_w": 32.46987,
+    "l1i_area_mm2": 3.55385,
+    "l1i_runtime_dynamic_w": 0.548143,
+    "l1d_area_mm2": 13.3012,
+    "l1d_runtime_dynamic_w": 3.64239,
+    "peak_silicon_block": "core0_logic",
+    "peak_steady_temperature_c": 55.19
+  },
+  "difference": {
+    "l1d_area_mm2": -33.6931,
+    "l1d_runtime_dynamic_w": -7.34051,
+    "l1i_area_mm2": 0.0,
+    "l1i_runtime_dynamic_w": 0.0,
+    "chip_area_mm2": -39.011,
+    "chip_runtime_dynamic_w": -7.7743,
+    "chip_static_leakage_w": -3.02193,
+    "chip_average_power_w": -10.79623,
+    "peak_steady_temperature_c": -1.05
+  },
+  "difference_definition": "Variant minus baseline, in each metric's stated unit.",
+  "roi_seconds": 0.02986019991,
+  "architectural_ipc": 1.5195431996118254,
+  "verified_equal_sha256": {
+    "gem5_roi_sha256": "687d0a4cdecb8d9411ec5924be475b354269945efc90cc6c360a785a9ed85045",
+    "gem5_config_sha256": "49a6eff4070670c157a37dc80cb972238e8d117ffb9798b9a20f053d68b2960d",
+    "mcpat_binary_sha256": "4f62145efae9199896b9ea75b698d3ae8b77ef5ee33eccaa67733dba52e31307",
+    "hotspot_binary_sha256": "69fef1d08ade807c7818759193ec9bfdb3396ba22716e9ffa5b8e810f6fa65e8",
+    "cooling_config_sha256": "60d076fb975c6afedc162cc66761082cd2dc31815e2f6690601e1f8917d29da0"
+  },
+  "xml_sha256": {
+    "baseline": "6ab9229ccc50423cf33b17f5ae14b04298060b4c271bffe91cf51bbc32651f87",
+    "variant": "dabbbd39b00fd6961a4bb140037bf04fc31fa61f87200ac13eba39c62f017f7a"
+  },
+  "archive_sha256": "f148dc3e3c98857004f697379eb2a99f90603533318dec1fc6e21ceb6773123f",
+  "stderr": {
+    "baseline": {
+      "mcpat": "",
+      "hotspot": "Computing steady-state temperatures..."
+    },
+    "variant": {
+      "mcpat": "",
+      "hotspot": "Computing steady-state temperatures..."
+    }
+  },
+  "checks": [
+    "archive checksum list",
+    "published 20-case CSV and JSON",
+    "sole XML byte change under core0",
+    "original gem5 configuration, audited ROI and per-core activity",
+    "native executable hashes and options",
+    "unchanged cooling configuration",
+    "native return codes, warnings and stage file hashes",
+    "raw McPAT component and chip power",
+    "trace power and floorplan area conservation",
+    "peak silicon temperature from steady.txt"
+  ]
+}

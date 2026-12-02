@@ -15,6 +15,8 @@
 
 공통인 4코어·폭 4를 한 번씩 실행하므로 프로그램별 5개, 총 20개 조합입니다. 속도 향상은 기준 실행 시간을 비교 대상 실행 시간으로 나눈 값입니다. [실험 설정](problem1/configs/experiments.json)
 
+본 실험의 20개 구성은 McPAT 메모리 포트 4개를 사용합니다. [보조 실험 · blackscholes 1코어·폭 4에서 메모리 포트 4개와 2개 비교](problem1/validation/memory-port-sensitivity/)
+
 ## 1. 실행 환경 준비
 
 실험에는 x86-64 Linux, Python 3.11 이상, 게스트 Linux를 부팅할 수 있는 커널 가상화 장치(KVM)가 필요합니다. 기준 실험은 Windows의 Linux용 하위 시스템(WSL 2)에서 Ubuntu 24.04와 Python 3.12.3으로 실행했습니다. Windows에 Ubuntu가 없으면 관리자 PowerShell에서 `wsl --install -d Ubuntu-24.04`를 실행하고 안내에 따라 재부팅한 뒤 Ubuntu를 열어 사용자 계정을 만듭니다. 이후 명령은 모두 Ubuntu의 Bash에서 실행합니다. [Microsoft WSL 설치 안내](https://learn.microsoft.com/ko-kr/windows/wsl/install)

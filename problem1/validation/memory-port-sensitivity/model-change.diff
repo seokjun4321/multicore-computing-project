@@ -1,0 +1,66 @@
+--- a/problem1/scripts/mcpat_core_model.py
++++ b/problem1/scripts/mcpat_core_model.py
+@@ -86,7 +86,7 @@
+     """
+     return {
+         "schema_version": 1,
+-        "model_id": "mcpat-x86-out-of-order-core-v1",
++        "model_id": "mcpat-x86-out-of-order-core-v1-ports2-sensitivity",
+         "scope": "audited_single_core_x86_c1_w4_pilot_only",
+         "model_kind": "declared_comparative_analytical_model",
+         "source_pins": {"gem5": GEM5_PIN, "mcpat": MCPAT_PIN},
+@@ -206,7 +206,7 @@
+             "cdb_alu_accesses": "int_regfile_writes - mul_accesses; require nonnegative",
+             "cdb_fpu_accesses": "float_regfile_writes",
+             "instruction_buffer_size": "max(ceil(fetchQueueSize / peak_issue_width), minimum_physical_bundles=16)",
+-            "memory_ports": "count of shared MemRead+MemWrite FU slots; not cache request cap",
++            "memory_ports": "Fixed two physical McPAT memory ports for this sensitivity case; the four gem5 memory execution slots and measured activity remain unchanged.",
+         },
+         "assumptions": [
+             "The global 45 nm HP, 1.0 V, 350 K reference is fixed and analytical; it is not the host CPU or HotSpot ambient. Caller must enforce these global values.",
+@@ -363,12 +363,12 @@
+     params["ALU_per_core"] = sum(f["count"] for f in expected_fu if f["bucket"] == "ALU")
+     params["MUL_per_core"] = sum(f["count"] for f in expected_fu if f["bucket"] == "MUL")
+     params["FPU_per_core"] = sum(f["count"] for f in expected_fu if f["bucket"] == "FPU")
+-    params["memory_ports"] = sum(f["count"] for f in expected_fu if f["bucket"] == "memory")
++    params["memory_ports"] = 2
+     _require(params["instruction_window_size"] + params["fp_instruction_window_size"] == cpu["numIQEntries"], "IQ entry conservation failed")
+     note("fp_issue_width", params["fp_issue_width"], "declared_proxy", {cpu_path + ".issueWidth": cpu["issueWidth"]}, "Native FP class width also sizes FP decode/ports; does not establish independent integer+FP total issue bandwidth.")
+     ib_row_bytes = (params["instruction_length"] * params["peak_issue_width"] + 7) // 8
+     note("instruction_buffer_size", params["instruction_buffer_size"], "declared_cacti_minimum_array_padding", {cpu_path + ".fetchQueueSize": cpu["fetchQueueSize"], "native_bundle_width": params["peak_issue_width"], "logical_bundles": logical_ib_bundles, "logical_uops": cpu["fetchQueueSize"], "logical_bytes": cpu["fetchQueueSize"] * params["instruction_length"] // 8, "physical_bundles": physical_ib_bundles, "physical_slots": physical_ib_bundles * params["peak_issue_width"], "physical_bytes": physical_ib_bundles * ib_row_bytes, "minimum_physical_bundles": policy["instruction_buffer_representation"]["minimum_physical_bundles"], "event_count_scaling": "none"}, "max(ceil(fetchQueueSize/peak_issue_width),16) bundles. Native full-row output implies Nspd_min=1; CACTI rejects fewer than 16 SRAM rows. Explicit extra modeled storage; actual gem5 queue stays 32 and event counts are unchanged. Not a calibrated or conservative error bound.")
+-    note("functional_unit_counts", {k: params[k] for k in ("ALU_per_core", "MUL_per_core", "FPU_per_core", "memory_ports")}, "declared_proxy_high_uncertainty", {"configured_fu_pool": expected_fu}, "Shared SIMD assigned once to FPU-equivalent bucket; generic native circuits are not calibrated to gem5 functional units.")
++    note("functional_unit_counts", {k: params[k] for k in ("ALU_per_core", "MUL_per_core", "FPU_per_core", "memory_ports")}, "declared_proxy_high_uncertainty", {"configured_fu_pool": expected_fu}, "Two physical memory ports are assumed for this sensitivity case. Shared SIMD assigned once to FPU-equivalent bucket; generic native circuits are not calibrated to gem5 functional units.")
+ 
+     required_time = ("xml_clock_mhz", "total_cycles", "roi_seconds", "cycle_scale", "actual_elapsed_cycles")
+     _require(all(key in timebase for key in required_time), "Incomplete common timebase")
+@@ -399,6 +399,10 @@
+     _require(reported_busy <= elapsed + 1, "Busy cycles exceed wall-clock ROI cycles")
+     native_busy = min(reported_busy * scale, native_cycles)
+     native_idle = native_cycles - native_busy
++    # Preserve the original single-core run's Decimal precision in the native XML.
++    archived_idle = Decimal(idle + quiesce) * scale
++    _require(archived_idle == native_idle, "Archived and current idle-cycle totals disagree")
++    native_idle = archived_idle
+     _require(native_busy + native_idle == native_cycles, "Native busy/idle cycle partition mismatch")
+     core_stats = {"total_cycles": _text(native_cycles), "busy_cycles": _text(native_busy), "idle_cycles": _text(native_idle)}
+     note("timebase", dict(core_stats, clock_rate=int(mhz), roi_seconds=_text(roi_seconds)), "derived_exact_time", {"simTicks": sim_ticks, "simFreq": sim_freq, "clock_period_ticks": period, "numCycles": num_cycles, "idleCycles": idle, "quiesceCycles": quiesce, "actual_elapsed_cycles": _text(elapsed), "cycle_scale": _text(scale)}, "Common wall-clock time; busy cycles are clocked minus idle, capped at one boundary cycle. Remaining time is modeled idle. Event counts are unchanged.")
+--- a/problem1/configs/mcpat-shared-cache.json
++++ b/problem1/configs/mcpat-shared-cache.json
+@@ -16,7 +16,7 @@
+   "mcpat_opt_for_clk": 1,
+   "cpu": {
+     "schema_version": 1,
+-    "model_id": "mcpat-x86-out-of-order-core-v1",
++    "model_id": "mcpat-x86-out-of-order-core-v1-ports2-sensitivity",
+     "scope": "audited_single_core_x86_c1_w4_pilot_only",
+     "model_kind": "declared_comparative_analytical_model",
+     "source_pins": {
+@@ -407,7 +407,7 @@
+       "cdb_alu_accesses": "int_regfile_writes - mul_accesses; require nonnegative",
+       "cdb_fpu_accesses": "float_regfile_writes",
+       "instruction_buffer_size": "max(ceil(fetchQueueSize / peak_issue_width), minimum_physical_bundles=16)",
+-      "memory_ports": "count of shared MemRead+MemWrite FU slots; not cache request cap"
++      "memory_ports": "Fixed two physical McPAT memory ports for this sensitivity case; the four gem5 memory execution slots and measured activity remain unchanged."
+     },
+     "assumptions": [
+       "The global 45 nm HP, 1.0 V, 350 K reference is fixed and analytical; it is not the host CPU or HotSpot ambient. Caller must enforce these global values.",

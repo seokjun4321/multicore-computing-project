@@ -1,0 +1,237 @@
+<?xml version='1.0' encoding='utf-8'?>
+<component id="root" name="root">
+  <component id="system" name="system">
+    <param name="number_of_cores" value="1" />
+    <param name="number_of_L1Directories" value="1" />
+    <param name="number_of_L2Directories" value="0" />
+    <param name="number_of_L2s" value="1" />
+    <param name="Private_L2" value="0" />
+    <param name="number_of_L3s" value="0" />
+    <param name="number_of_NoCs" value="1" />
+    <param name="homogeneous_cores" value="0" />
+    <param name="homogeneous_L2s" value="1" />
+    <param name="homogeneous_L1Directories" value="1" />
+    <param name="homogeneous_L2Directories" value="0" />
+    <param name="homogeneous_L3s" value="0" />
+    <param name="homogeneous_ccs" value="0" />
+    <param name="homogeneous_NoCs" value="1" />
+    <param name="core_tech_node" value="45" />
+    <param name="target_core_clockrate" value="3003" />
+    <param name="temperature" value="350" />
+    <param name="number_cache_levels" value="2" />
+    <param name="interconnect_projection_type" value="1" />
+    <param name="device_type" value="0" />
+    <param name="longer_channel_device" value="0" />
+    <param name="power_gating" value="0" />
+    <param name="machine_bits" value="64" />
+    <param name="virtual_address_width" value="48" />
+    <param name="physical_address_width" value="48" />
+    <param name="virtual_memory_page_size" value="4096" />
+    <stat name="total_cycles" value="89670180.32973000000" />
+    <component id="system.core0" name="core0">
+      <param name="vdd" value="1.0" />
+      <param name="power_gating_vcc" value="-1" />
+      <param name="opt_local" value="0" />
+      <param name="instruction_length" value="32" />
+      <param name="opcode_width" value="16" />
+      <param name="x86" value="1" />
+      <param name="micro_opcode_width" value="8" />
+      <param name="machine_type" value="0" />
+      <param name="number_instruction_fetch_ports" value="1" />
+      <param name="prediction_width" value="1" />
+      <param name="pipelines_per_core" value="1,1" />
+      <param name="pipeline_depth" value="12,12" />
+      <param name="instruction_window_scheme" value="0" />
+      <param name="instruction_window_size" value="32" />
+      <param name="fp_instruction_window_size" value="32" />
+      <param name="archi_Regs_IRF_size" value="38" />
+      <param name="archi_Regs_FRF_size" value="48" />
+      <param name="rename_scheme" value="0" />
+      <param name="checkpoint_depth" value="0" />
+      <param name="register_windows_size" value="0" />
+      <param name="number_hardware_threads" value="1" />
+      <param name="fetch_width" value="4" />
+      <param name="decode_width" value="8" />
+      <param name="issue_width" value="4" />
+      <param name="peak_issue_width" value="4" />
+      <param name="commit_width" value="4" />
+      <param name="ROB_size" value="192" />
+      <param name="phy_Regs_IRF_size" value="256" />
+      <param name="phy_Regs_FRF_size" value="256" />
+      <param name="load_buffer_size" value="32" />
+      <param name="store_buffer_size" value="32" />
+      <param name="fp_issue_width" value="4" />
+      <param name="instruction_buffer_size" value="16" />
+      <param name="RAS_size" value="16" />
+      <param name="ALU_per_core" value="6" />
+      <param name="MUL_per_core" value="2" />
+      <param name="FPU_per_core" value="10" />
+      <param name="memory_ports" value="4" />
+      <param name="clock_rate" value="3003" />
+      <stat name="total_cycles" value="89670180.32973000000" />
+      <stat name="busy_cycles" value="89417079.58283100000000000000" />
+      <stat name="idle_cycles" value="253100.7468990000000000000000" />
+      <stat name="ROB_reads" value="293795230" />
+      <stat name="ROB_writes" value="509936388" />
+      <stat name="inst_window_reads" value="264372235" />
+      <stat name="inst_window_writes" value="89255724" />
+      <stat name="inst_window_wakeup_accesses" value="87316942" />
+      <stat name="fp_inst_window_reads" value="334683383" />
+      <stat name="fp_inst_window_writes" value="168807833" />
+      <stat name="fp_inst_window_wakeup_accesses" value="166077415" />
+      <stat name="rename_reads" value="114444234" />
+      <stat name="fp_rename_reads" value="258123369" />
+      <stat name="int_regfile_reads" value="114171613" />
+      <stat name="int_regfile_writes" value="74780412" />
+      <stat name="float_regfile_reads" value="256150002" />
+      <stat name="float_regfile_writes" value="155230518" />
+      <stat name="committed_instructions" value="251399977" />
+      <stat name="committed_int_instructions" value="126672400" />
+      <stat name="committed_fp_instructions" value="165090427" />
+      <stat name="total_instructions" value="256027101" />
+      <stat name="rename_writes" value="74780412" />
+      <stat name="fp_rename_writes" value="155230518" />
+      <stat name="load_instructions" value="39762420" />
+      <stat name="store_instructions" value="8319450" />
+      <stat name="branch_instructions" value="5023322" />
+      <stat name="branch_mispredictions" value="146113" />
+      <stat name="function_calls" value="1753383.5" />
+      <stat name="ialu_accesses" value="91028707" />
+      <stat name="mul_accesses" value="3853" />
+      <stat name="fpu_accesses" value="115515081" />
+      <stat name="cdb_mul_accesses" value="3853" />
+      <stat name="cdb_alu_accesses" value="74776559" />
+      <stat name="cdb_fpu_accesses" value="155230518" />
+      <stat name="pipeline_duty_cycle" value="1" />
+      <stat name="IFU_duty_cycle" value="1" />
+      <stat name="LSU_duty_cycle" value="1" />
+      <stat name="MemManU_I_duty_cycle" value="1" />
+      <stat name="MemManU_D_duty_cycle" value="1" />
+      <stat name="ALU_duty_cycle" value="1" />
+      <stat name="MUL_duty_cycle" value="1" />
+      <stat name="FPU_duty_cycle" value="1" />
+      <stat name="ALU_cdb_duty_cycle" value="1" />
+      <stat name="MUL_cdb_duty_cycle" value="1" />
+      <stat name="FPU_cdb_duty_cycle" value="1" />
+      <stat name="BR_duty_cycle" value="1" />
+      <component id="system.core0.predictor" name="predictor">
+        <param name="local_predictor_size" value="11,2" />
+        <param name="local_predictor_entries" value="2048" />
+        <param name="global_predictor_entries" value="8192" />
+        <param name="global_predictor_bits" value="2" />
+        <param name="chooser_predictor_entries" value="8192" />
+        <param name="chooser_predictor_bits" value="2" />
+        <stat name="predictor_accesses" value="5023322" />
+      </component>
+      <component id="system.core0.BTB" name="BTB">
+        <param name="BTB_config" value="32768,8,1,1,1,1" />
+        <stat name="read_accesses" value="10398301" />
+        <stat name="write_accesses" value="78059" />
+      </component>
+      <component id="system.core0.itlb" name="itlb">
+        <param name="number_entries" value="64" />
+        <stat name="total_accesses" value="16369791" />
+        <stat name="total_misses" value="423" />
+        <stat name="total_hits" value="16369368" />
+      </component>
+      <component id="system.core0.dtlb" name="dtlb">
+        <param name="number_entries" value="64" />
+        <stat name="total_accesses" value="48088164" />
+        <stat name="total_misses" value="6199" />
+        <stat name="total_hits" value="48081965" />
+      </component>
+      <component id="system.core0.icache" name="icache">
+        <param name="icache_config" value="32768,64,8,1,1,1,512,0" />
+        <param name="buffer_sizes" value="16,16,16,16" />
+        <stat name="read_accesses" value="16368070" />
+        <stat name="read_misses" value="6848" />
+      </component>
+      <component id="system.core0.dcache" name="dcache">
+        <param name="dcache_config" value="32768,64,8,1,1,1,512,1" />
+        <param name="buffer_sizes" value="16,16,16,16" />
+        <stat name="read_accesses" value="34780883" />
+        <stat name="write_accesses" value="8243839" />
+        <stat name="read_misses" value="161997" />
+        <stat name="write_misses" value="28243" />
+      </component>
+    </component>
+    <component id="system.L1Directory0" name="L1Directory0">
+      <param name="clockrate" value="3003" />
+      <param name="vdd" value="1.0" />
+      <param name="power_gating_vcc" value="-1" />
+      <param name="device_type" value="0" />
+      <param name="Directory_type" value="1" />
+      <param name="Dir_config" value="262144,8,16,1,1,6" />
+      <param name="buffer_sizes" value="16,16,16,16" />
+      <stat name="read_accesses" value="593744" />
+      <stat name="write_accesses" value="593744" />
+      <stat name="read_misses" value="0" />
+      <stat name="write_misses" value="0" />
+      <stat name="duty_cycle" value="1.0" />
+    </component>
+    <component id="system.L20" name="L20">
+      <param name="clockrate" value="3003" />
+      <param name="vdd" value="1.0" />
+      <param name="power_gating_vcc" value="-1" />
+      <param name="device_type" value="0" />
+      <param name="L2_config" value="2097152,64,16,1,1,10,512,1" />
+      <param name="buffer_sizes" value="16,16,16,16" />
+      <param name="merged_dir" value="0" />
+      <stat name="read_accesses" value="168845" />
+      <stat name="write_accesses" value="28243" />
+      <stat name="read_misses" value="1692" />
+      <stat name="write_misses" value="781" />
+      <stat name="duty_cycle" value="1.0" />
+    </component>
+    <component id="system.NoC0" name="noc0">
+      <param name="clockrate" value="3003" />
+      <param name="vdd" value="1.0" />
+      <param name="power_gating_vcc" value="-1" />
+      <param name="type" value="1" />
+      <param name="horizontal_nodes" value="5" />
+      <param name="vertical_nodes" value="1" />
+      <param name="has_global_link" value="1" />
+      <param name="link_throughput" value="1" />
+      <param name="link_latency" value="1" />
+      <param name="input_ports" value="5" />
+      <param name="output_ports" value="5" />
+      <param name="virtual_channel_per_port" value="3" />
+      <param name="input_buffer_entries_per_vc" value="8" />
+      <param name="flit_bits" value="128" />
+      <param name="chip_coverage" value="1.0" />
+      <param name="link_routing_over_percentage" value="0.5" />
+      <stat name="total_accesses" value="3789843" />
+      <stat name="duty_cycle" value="1.0" />
+    </component>
+    <component id="system.mc" name="mc">
+      <param name="type" value="0" />
+      <param name="mc_clock" value="800" />
+      <param name="vdd" value="1.0" />
+      <param name="power_gating_vcc" value="-1" />
+      <param name="peak_transfer_rate" value="12800" />
+      <param name="block_size" value="64" />
+      <param name="number_mcs" value="1" />
+      <param name="memory_channels_per_mc" value="1" />
+      <param name="number_ranks" value="2" />
+      <param name="withPHY" value="1" />
+      <param name="req_window_size_per_channel" value="96" />
+      <param name="IO_buffer_size_per_channel" value="64" />
+      <param name="databus_width" value="64" />
+      <param name="addressbus_width" value="48" />
+      <param name="LVDS" value="0" />
+      <stat name="memory_accesses" value="5578" />
+      <stat name="memory_reads" value="2499" />
+      <stat name="memory_writes" value="3079" />
+    </component>
+    <component id="system.niu" name="niu">
+      <param name="number_units" value="0" />
+    </component>
+    <component id="system.pcie" name="pcie">
+      <param name="number_units" value="0" />
+      <param name="num_channels" value="0" />
+    </component>
+    <component id="system.flashc" name="flashc">
+      <param name="number_flashcs" value="0" />
+    </component>
+  </component>
+</component>
